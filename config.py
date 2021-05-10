@@ -66,12 +66,16 @@ def Get_Err(data,process):
     :param process: Number of process
     :return: Error description
     """
-
-    err = ErrorList("Errors/error_p"+str(process)+".csv")
+    err_df = ErrorList("Errors/error_p"+str(process)+".csv")
     try:
-        return err.iat[int(data-1),1]    #Decrement value to compansate counting from 0 
+        rows = err_df.loc[err_df['Index'] == data]
+        if len(rows) == 1:
+            return rows['ErrorEng'].iat[0]
+        else:
+            raise ConfigError()
     except Exception as e:
-        raise ConfigError(f"Error in Get_Err({data}): Could not find an error at this location in csv file")
+        raise ConfigError(f"Error in Get_Err({data}): Could not find an error with given code in csv file")
+
 #
 def FolderChk(path):
     """
@@ -144,7 +148,7 @@ def WriteRow(data,processNo,model="533"):
 
     systemName = platform.system()
     if systemName == "Windows":
-        DefaultPath = "C:/ShareData/Process{}/EasyProgram/Production inf/1AA-SA0533A/ProdLog".format(processNo)
+        DefaultPath = "C:/ShareData/Process{}/EasyProgram/Production inf/1AA-SA00533A/ProdLog".format(processNo)
     elif systemName == "Darwin":  # Mac
         DefaultPath = "/Users/げんちゃん/Server"
     else:  # Linux
