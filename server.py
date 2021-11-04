@@ -6,6 +6,7 @@ import logging
 import os
 from pathlib import Path
 from utils import *
+from modules import config
 
 HOST = '0.0.0.0'
 PORT = 49901
@@ -87,7 +88,7 @@ class ThreadedServer(object):
 
             reply = int.to_bytes(123, length=6, byteorder='little', signed=False)
             try:  # Select which machine sent data and decode them
-                if b'\r' in data:
+                if config.ROBOT_SELECTED:
                     # The robot sends \r delimiter and it must receive the same delimiter back at the end of the message
                     reply = b'OK\r'
                     data = binary_string_to_tuple(data, 4, '\r')

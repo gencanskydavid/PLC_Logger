@@ -1,0 +1,3 @@
+# Set ROBOT_SELECTED flag to TRUE when a ROBOT is connected
+# Set ROBOT_SELECTED flag to FALSE when a PLC is connected
+ROBOT_SELECTED: True
