@@ -107,7 +107,7 @@ class ThreadedServer(object):
                                                  4,
                                                  byteorder=structures.DEVICE_DATA["byteorder"],
                                                  signed=structures.DEVICE_DATA["signed"])
-                print(f"Data from PLC: {data}")
+                #print(f"Data from PLC: {data}")
             except Exception as e:
                 logging.error("An unexpected error has happened in utils.py")
                 logging.error(e, exc_info=True)
