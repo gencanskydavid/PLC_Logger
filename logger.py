@@ -157,16 +157,19 @@ class Info(object):
         """
         text = f"{self.time},{self.event_code},{self.event_text}"
 
-        if self.event_code == "E03":
-            error = self._error_description()
-            text += "," + error + "," + "1"
-            print(f"{self.process_text} had error: {error}")
-        else:
-            print (text)
+        if self.event_code in structures.EVENT_PRINT_LIST:
+            if self.event_code == "E03":
+                error = self._error_description()
+                text += "," + error + "," + "1"
+                print(f"{self.process_text} had error: {error}")
 
-        if self.event_code == "D16":
-            text += "," + self.data
-            print(f"{self.process_text} log message: {self.data}")
+            elif self.event_code == "D16":
+                text += "," + self.data
+                print(f"{self.process_text} log message: {self.data}")
+            else:
+                print (text)
+
+
 
         logging.info(f"{self.process_text} had event: {self.event_text}")
         return text

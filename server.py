@@ -6,6 +6,7 @@ import logging
 import os
 from pathlib import Path
 from utils import *
+import structures
 
 HOST = '0.0.0.0'
 PORT = 50000
@@ -89,22 +90,24 @@ class ThreadedServer(object):
 
             reply = int.to_bytes(123, length=6, byteorder='little', signed=False)
             try:  # Select which machine sent data and decode them
-                #if b'\r' in data:
-                    # The robot sends \r delimiter and it must receive the same delimiter back at the end of the message
-                #    reply = b'OK\r'
-                #    data = binary_string_to_tuple(data, 4, '\r')
-                #   print (f"Data from Robot: {data}")
-                #else: # PLC
-                """
-                print (f"Raw data from PLC: {data} ")
-                """
-                data2 = int.from_bytes(data, byteorder="little",signed = false)
-                print (f"Int from bytes: {data2}")
-                data = int.from_bytes(data,byteorder="big",signed = TRUE)
-                """
-                data = binary_bytes_to_tuple(data, 4, byteorder="big")
-                """
-                print (f"Data from PLC: {data}")
+                # Robot
+                if structures.DEVICE_DATA["encoding"] == "string":
+                    # The robot sends a delimiter and it must receive the same delimiter back at the end of the message
+                    reply = 'OK' + structures.DEVICE_DATA["delimiter"]
+                    reply = reply.encode(encoding='ascii')
+                    data = binary_string_to_tuple(data, 4, structures.DEVICE_DATA["delimiter"])
+                # PLC
+                else:
+                    reply = int.to_bytes(123,
+                                         length=6,
+                                         byteorder=structures.DEVICE_DATA["byteorder"],
+                                         signed=structures.DEVICE_DATA["signed"])
+
+                    data = binary_bytes_to_tuple(data,
+                                                 4,
+                                                 byteorder=structures.DEVICE_DATA["byteorder"],
+                                                 signed=structures.DEVICE_DATA["signed"])
+                print(f"Data from PLC: {data}")
             except Exception as e:
                 logging.error("An unexpected error has happened in utils.py")
                 logging.error(e, exc_info=True)

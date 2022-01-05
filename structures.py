@@ -1,4 +1,29 @@
-#
+############################################
+# Device data settings
+############################################
+# Please specify following settings based on settings of connected device
+
+# Sample settings for Mitsubishi PLC
+# DEVICE_DATA = {
+#     "encoding": "bytes",
+#     "byteorder": "little",
+#     "signed": False,
+# }
+
+# Sample settings for Omron PLC
+# DEVICE_DATA = {
+#     "encoding": "bytes",
+#     "byteorder": "big",
+#     "signed": True,
+# }
+
+# Sample settings for ROBOT
+DEVICE_DATA = {
+    "encoding": "string",
+    "delimiter": "\r"
+}
+############################################
+
 PROCESS_TEXT_DIC = {
 1:"Unit1_Glue",
 2:"Unit2_Reflector",
@@ -33,6 +58,8 @@ EVENT_CODE_DIC = {
 36:"E2",
 37:"E03",
 }
+# Here specify the list of event codes which should be printed in the console
+EVENT_PRINT_LIST = ["E03"]
 #
 EVENT_TEXT_DIC = {
 1:"Mass Production Start",
@@ -82,4 +109,6 @@ MODEL_TEXT_DIC = {
 25:"G020",
 26:"H020",
 }
+
+
 

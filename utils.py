@@ -17,6 +17,7 @@ def get_date(mode):
         raise ValueError(f"Invalid mode selected in utils get_date function: {mode}")
 
 
+
 def binary_bytes_to_tuple(raw, length, byteorder='little', signed=False):
     """
     Splits binary bytes to words.
