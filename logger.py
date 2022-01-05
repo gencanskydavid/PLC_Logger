@@ -165,11 +165,11 @@ class Info(object):
         elif self.event_code == "D16":
             text = f"{text},{self.data}"
             description = f"{self.process_text} log message: {self.data}"
-        elif self.event_code == "D06":
-            text = f"{text},{self.data}"
-            description = text
         elif self.event_code == "B1":
             text = f"{text},{'Auto' if self.data == 1 else 'Manual'}"
+            description = text
+        elif self.event_code == "D06" or "B0":
+            text = f"{text},{self.data}"
             description = text
 
         logging.info(f"{self.process_text} had event: {self.event_text}")
