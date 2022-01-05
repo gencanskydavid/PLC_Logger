@@ -158,6 +158,7 @@ class Info(object):
         text = f"{self.time},{self.event_code},{self.event_text}"
         description = text
 
+
         if self.event_code == "E03":
             error = self._error_description()
             text += "," + error + "," + "1"
@@ -168,7 +169,7 @@ class Info(object):
         elif self.event_code == "B1":
             text = f"{text},{'Auto' if self.data == 1 else 'Manual'}"
             description = text
-        elif self.event_code == "D06" or "B0":
+        elif self.event_code == "D06" or self.event_code == "B0":
             text = f"{text},{self.data}"
             description = text
 
