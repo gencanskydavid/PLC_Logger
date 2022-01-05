@@ -8,7 +8,7 @@ import pandas as pd
 import os
 from utils import *
 
-DEFAULT_MODEL = "1AA-SA00533A"
+#DEFAULT_MODEL = "1AA-SA00533A"
 ENCODING = 'utf-16'
 
 # Check the platform
@@ -63,11 +63,10 @@ class Info(object):
             raise LoggerError(f"Received data could not been converted to int: {e}")
 
         self.process_text = self._process_text()
-
         self.event_text = self._event_text()
         self.event_code = self._event_code()
-
-        self.model_text = DEFAULT_MODEL  # TODO
+        self.model_text = self._model_text()
+        #self.model_text = DEFAULT_MODEL  # TODO
 
     def _process_text(self):
         """
@@ -106,6 +105,19 @@ class Info(object):
         except KeyError:
             raise LoggerError(f"Event code with number ({self.event}) is not defined")
 
+    def _model_text(self):
+        """
+        Looks for model text in dictionary
+        If nothing was found then the default value is returned
+
+        :return: String
+        """
+        try:
+            return structures.MODEL_TEXT_DIC[self.model]
+        except KeyError:
+            print(f"Model with number ({self.model}) is not defined")
+            return f"Model {self.model}"
+        
     def _error_description(self):
         """
         Looks for error description based on given error number (data)
@@ -149,6 +161,8 @@ class Info(object):
             error = self._error_description()
             text += "," + error + "," + "1"
             print(f"{self.process_text} had error: {error}")
+        else:
+            print (text)
 
         if self.event_code == "D16":
             text += "," + self.data
@@ -156,7 +170,6 @@ class Info(object):
 
         logging.info(f"{self.process_text} had event: {self.event_text}")
         return text
-
 
 class Logger(object):
     def __init__(self, info):

@@ -6,10 +6,9 @@ import logging
 import os
 from pathlib import Path
 from utils import *
-from modules import config
 
 HOST = '0.0.0.0'
-PORT = 49901
+PORT = 50000
 
 
 class ThreadedServer(object):
@@ -49,11 +48,13 @@ class ThreadedServer(object):
         while True:
             try:
                 client, address = self.ServerSocket.accept()
-                print(f"Connected to: {address[0]}:{address[1]}")
+                # print(f"Connected to: {address[0]}:{address[1]}")
                 threading.Thread(target=self.listen_to_client, args=(client,)).start()
                 logging.info(f"New connection added {client}")
+                """
                 print(f"Number active of threads: {threading.active_count()}")
                 print(f"List of threads: {threading.enumerate()}")
+                """
             except socket.error as e:
                 print(str(e))
                 time.sleep(2)
@@ -88,12 +89,22 @@ class ThreadedServer(object):
 
             reply = int.to_bytes(123, length=6, byteorder='little', signed=False)
             try:  # Select which machine sent data and decode them
-                if config.ROBOT_SELECTED:
+                #if b'\r' in data:
                     # The robot sends \r delimiter and it must receive the same delimiter back at the end of the message
-                    reply = b'OK\r'
-                    data = binary_string_to_tuple(data, 4, '\r')
-                else: # PLC
-                    data = binary_bytes_to_tuple(data, 4)
+                #    reply = b'OK\r'
+                #    data = binary_string_to_tuple(data, 4, '\r')
+                #   print (f"Data from Robot: {data}")
+                #else: # PLC
+                """
+                print (f"Raw data from PLC: {data} ")
+                """
+                data2 = int.from_bytes(data, byteorder="little",signed = false)
+                print (f"Int from bytes: {data2}")
+                data = int.from_bytes(data,byteorder="big",signed = TRUE)
+                """
+                data = binary_bytes_to_tuple(data, 4, byteorder="big")
+                """
+                print (f"Data from PLC: {data}")
             except Exception as e:
                 logging.error("An unexpected error has happened in utils.py")
                 logging.error(e, exc_info=True)

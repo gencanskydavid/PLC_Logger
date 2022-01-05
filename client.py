@@ -3,7 +3,7 @@ import socket
 
 ClientSocket = socket.socket()
 host = '127.0.0.1'
-port = 49901
+port = 40003
 
 print('Waiting for connection')
 try:
