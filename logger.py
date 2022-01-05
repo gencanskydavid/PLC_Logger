@@ -156,22 +156,25 @@ class Info(object):
         :return: String which will be saved with Logger
         """
         text = f"{self.time},{self.event_code},{self.event_text}"
+        description = text
 
-        if self.event_code in structures.EVENT_PRINT_LIST:
-            if self.event_code == "E03":
-                error = self._error_description()
-                text += "," + error + "," + "1"
-                print(f"{self.process_text} had error: {error}")
-
-            elif self.event_code == "D16":
-                text += "," + self.data
-                print(f"{self.process_text} log message: {self.data}")
-            else:
-                print (text)
-
-
+        if self.event_code == "E03":
+            error = self._error_description()
+            text += "," + error + "," + "1"
+            description = f"{self.process_text} had error: {error}"
+        elif self.event_code == "D16":
+            text = f"{text},{self.data}"
+            description = f"{self.process_text} log message: {self.data}"
+        elif self.event_code == "D06":
+            text = f"{text},{self.data}"
+            description = text
+        elif self.event_code == "B1":
+            text = f"{text},{'Auto' if self.data == 1 else 'Manual'}"
+            description = text
 
         logging.info(f"{self.process_text} had event: {self.event_text}")
+        if self.event_code in structures.EVENT_PRINT_LIST:
+            print(description)
         return text
 
 class Logger(object):

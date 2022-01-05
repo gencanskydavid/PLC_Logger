@@ -11,17 +11,17 @@
 # }
 
 # Sample settings for Omron PLC
-# DEVICE_DATA = {
-#     "encoding": "bytes",
-#     "byteorder": "big",
-#     "signed": True,
-# }
+DEVICE_DATA = {
+    "encoding": "bytes",
+    "byteorder": "big",
+    "signed": True,
+}
 
 # Sample settings for ROBOT
-DEVICE_DATA = {
-    "encoding": "string",
-    "delimiter": "\r"
-}
+# DEVICE_DATA = {
+#     "encoding": "string",
+#     "delimiter": "\r"
+# }
 ############################################
 
 PROCESS_TEXT_DIC = {
