@@ -1,24 +1,18 @@
-#python3
 import socket
 import time
-from config import *
+import logger
 import threading
 import logging
+import os
+from pathlib import Path
+from utils import *
+import structures
 
-#Initialization of logging into log fie
-logging.basicConfig(filename='sys_log/'+GetDate("file")+'.log', encoding = 'utf-8', level=logging.DEBUG, format='%(asctime)s %(message)s')
-
-def ParsePLCResponse(aData):
-    # read and split data from client
-    # first: error no., second: process, third: model no.
-    errorNo = int.from_bytes(aData[0:2], byteorder='little', signed=False)
-    processNo = int.from_bytes(aData[2:4], byteorder='little', signed=False)
-    modelNo = int.from_bytes(aData[4:6], byteorder='little', signed=False)
-    #print(f"Parsed data- ErrorNo: {errorNo}; ProcessNo: {processNo}; ModelNo: {modelNo}")
-    return errorNo,processNo,modelNo
+HOST = '0.0.0.0'
+PORT = 50000
 
 
-class ThreadedServer():
+class ThreadedServer(object):
     def __init__(self, host, port):
         """
         Init server
@@ -31,20 +25,22 @@ class ThreadedServer():
         self.port = port
         self.ServerSocket = socket.socket()
 
-        # try to bind the socket
+        # Bind the socket
         try:
-            #self.ServerSocket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            self.ServerSocket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
             self.ServerSocket.bind((host, port))
-            logging.info("Socket was binded %s",port)
+            logging.info(f"Socket was bound {port}")
         except socket.error as e:
-            logging.error(e,exc_info=True)
+            logging.error(e, exc_info=True)
             print(str(e))
 
     def listen(self):
         """
-        This function listens for new clients
-        If a new client is found then a new thread is started
-        The new thread calls listenClient function
+        This function listens for new clients.
+        If a new client is found then a new thread is started.
+        The new thread calls listenClient function.
+
+        :return: None
         """
 
         print('Waiting for a Connection..')
@@ -53,69 +49,94 @@ class ThreadedServer():
         while True:
             try:
                 client, address = self.ServerSocket.accept()
-                print(f"Connected to: {address[0]}:{address[1]}")
-                threading.Thread(target=self.listenClient, args=(client,)).start()
-                logging.info("New connection added %s",client)
+                # print(f"Connected to: {address[0]}:{address[1]}")
+                threading.Thread(target=self.listen_to_client, args=(client,)).start()
+                logging.info(f"New connection added {client}")
+                """
                 print(f"Number active of threads: {threading.active_count()}")
                 print(f"List of threads: {threading.enumerate()}")
+                """
             except socket.error as e:
                 print(str(e))
                 time.sleep(2)
                 logging.error(e, exc_info=True)
-        self.ServerSocket.close()
 
-    def listenClient(self, connection):
+    def listen_to_client(self, connection):
         """
         This function runs for each connected client
         It serves to receive data, process data and send a response back to client
 
         :param connection: Client's socket
+        :return: None
         """
+
         while True:
             data = None
-
-            try: # receive data
-                data = connection.recv(6)
-                logging.info("Received data: %s Lenght of data: %s",data,len(data))
+            try:  # Receive data
+                data = connection.recv(128)
+                logging.info(f"Received data: {data}, Length of data: {len(data)}")
             except socket.error as e:
-                logging.info("Could not received data from PLC, given data %s",data)
+                logging.error(f"Could not receive data, given data {data}")
                 logging.error(e, exc_info=True)
-                print("Could not receive data from PLC")
+                print("Could not receive data")
                 break
-            #print(f"Received data: {data}")
-            data_parsed = ParsePLCResponse(data)  # words to tuple (ErrorNo,ProcessNo,ModelNo)
 
-            try: # process data
-                LineOfLog = CreateRow(Get_Err(data_parsed[0],data_parsed[1]))
-                WriteRow(LineOfLog, data_parsed[1])
-                process = Get_Machine_From_Process(data_parsed[1])
-                print (str(process)+" had error: "+LineOfLog)
+            logging.debug(f"Received data: {data}")
+
+            if not data:  # No data received
+                logging.error("Data were not received, check data!")
+                logging.debug(f"Given data: {data}")
+                break
+
+            reply = int.to_bytes(123, length=6, byteorder='little', signed=False)
+            try:  # Select which machine sent data and decode them
+                # Robot
+                if structures.DEVICE_DATA["encoding"] == "string":
+                    # The robot sends a delimiter and it must receive the same delimiter back at the end of the message
+                    reply = 'OK' + structures.DEVICE_DATA["delimiter"]
+                    reply = reply.encode(encoding='ascii')
+                    data = binary_string_to_tuple(data, 4, structures.DEVICE_DATA["delimiter"])
+                # PLC
+                else:
+                    reply = int.to_bytes(123,
+                                         length=6,
+                                         byteorder=structures.DEVICE_DATA["byteorder"],
+                                         signed=structures.DEVICE_DATA["signed"])
+
+                    data = binary_bytes_to_tuple(data,
+                                                 4,
+                                                 byteorder=structures.DEVICE_DATA["byteorder"],
+                                                 signed=structures.DEVICE_DATA["signed"])
+                #print(f"Data from PLC: {data}")
             except Exception as e:
-                logging.info('Something happened in Config.py')
+                logging.error("An unexpected error has happened in utils.py")
+                logging.error(e, exc_info=True)
+
+            try:  # Log received data
+                info = logger.Info(data)
+                logger.Logger(info)
+            except logger.LoggerError:
+                pass
+            except Exception as e:
+                logging.error('Unexpected error has happened in logger.py')
                 logging.error(e, exc_info=True)
                 print(e)
                 time.sleep(0.1)
 
-            # send a response
-            reply = int.to_bytes(123, length=6, byteorder='little', signed=False)  # debug
-            if not data:
-                logging.info("Data was not correct, check data!")
-                logging.debug("Given data:%s",data)
-                break
-            #print(f"Server response: {reply}")
             connection.send(reply)
-            logging.info("Reply from server to PLC was %s",reply)
+            logging.info(f"Reply from server to was {reply}")
 
         connection.close()
-        logging.debug("Connection was closed")
+        logging.info("Connection was closed")
 
 
 if __name__ == "__main__":
-    HOST = '0.0.0.0'
-    PORT = 4097
+    # Create sys_log folder in script directory if it does not exists
+    logger_dir = os.path.dirname(os.path.realpath(__file__)) + '/sys_log/'
+    Path(logger_dir).mkdir(parents=True, exist_ok=True)
+    # Initialization of logging
+    logging.basicConfig(filename=logger_dir + get_date("file") + '.log', level=logging.DEBUG,
+                        format='%(asctime)s %(message)s')
 
-    server = ThreadedServer(HOST,PORT)
+    server = ThreadedServer(HOST, PORT)
     server.listen()
-
-
-
