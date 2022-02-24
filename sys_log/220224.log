@@ -1,0 +1,24 @@
+2022-02-24 14:59:25,879 Socket was bound 50000
+2022-02-24 14:59:25,880 Waiting for connection
+2022-02-24 14:59:34,077 New connection added <socket.socket fd=852, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 50000), raddr=('127.0.0.1', 54400)>
+2022-02-24 14:59:36,981 Received data: b'\x00\x01\x00\x01\x00%\x00\x01', Length of data: 8
+2022-02-24 14:59:36,981 Received data: b'\x00\x01\x00\x01\x00%\x00\x01'
+2022-02-24 14:59:36,982 Event info with number (0) is not defined
+Traceback (most recent call last):
+  File "C:\Users\alcz22009162\Documents\git\a\PLC_Logger\modules\logger.py", line 92, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+KeyError: 0
+2022-02-24 14:59:36,982 Reply from server to was b'{\x00\x00\x00\x00\x00'
+2022-02-24 15:31:39,386 Socket was bound 50000
+2022-02-24 15:31:39,388 Waiting for connection
+2022-02-24 15:31:39,542 New connection added <socket.socket fd=1696, family=AddressFamily.AF_INET, type=SocketKind.SOCK_STREAM, proto=0, laddr=('127.0.0.1', 50000), raddr=('127.0.0.1', 54774)>
+2022-02-24 15:31:41,582 Received data: b'\x00\x08\r!', Length of data: 4
+2022-02-24 15:31:41,583 Received data: b'\x00\x08\r!'
+2022-02-24 15:31:41,584 Unit8_LightGuideA had event: 1 cycle start
+2022-02-24 15:31:41,589 Reply from server to was b'{\x00\x00\x00\x00\x00'
+2022-02-24 15:31:43,847 Could not receive data, given data None
+2022-02-24 15:31:43,848 [WinError 10054] Stávající pøipojení bylo vynucenì ukonèeno vzdáleným hostitelem
+Traceback (most recent call last):
+  File "server.py", line 75, in listen_to_client
+ConnectionResetError: [WinError 10054] Stávající pøipojení bylo vynucenì ukonèeno vzdáleným hostitelem
+2022-02-24 15:31:43,854 Connection was closed
