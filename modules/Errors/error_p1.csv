@@ -1,0 +1,149 @@
+1,MC8 Robot Error,#E7AB1F,No,None,,,0,0,0,0
+2,MC8 Robot Warning,#E7AB1F,No,None,,,0,0,0,0
+3,Immedate Stop,#E7AB1F,No,None,,,0,0,0,0
+4,Unit1_Error 4,#E7AB1F,No,None,,,0,0,0,0
+5,Unit1_Error 5,#E7AB1F,No,None,,,0,0,0,0
+6,Unit1_Error 6,#E7AB1F,No,None,,,0,0,0,0
+7,Unit1_Error 7,#E7AB1F,No,None,,,0,0,0,0
+8,Unit1_Error 8,#E7AB1F,No,None,,,0,0,0,0
+9,Unit1_Error 9,#E7AB1F,No,None,,,0,0,0,0
+10,Unit1_Error 10,#E7AB1F,No,None,,,0,0,0,0
+11,Unit1_Error 11,#E7AB1F,No,None,,,0,0,0,0
+12,Unit1_Error 12,#E7AB1F,No,None,,,0,0,0,0
+13,Unit1_Error 13,#E7AB1F,No,None,,,0,0,0,0
+14,Unit1_Error 14,#E7AB1F,No,None,,,0,0,0,0
+15,Unit1_Error 15,#E7AB1F,No,None,,,0,0,0,0
+16,Unit1_Error 16,#E7AB1F,No,None,,,0,0,0,0
+17,Unit1_Error 17,#E7AB1F,No,None,,,0,0,0,0
+18,Home Position Error,#E7AB1F,No,None,,,0,0,0,0
+19,Model Select Error,#E7AB1F,No,None,,,0,0,0,0
+20,Unit1_Error 20,#E7AB1F,No,None,,,0,0,0,0
+21,Unit1_Error 21,#E7AB1F,No,None,,,0,0,0,0
+22,Frame_Supply_Ready Error,#E7AB1F,No,None,,,0,0,0,0
+23,Frame_Supply_Busy Error,#E7AB1F,No,None,,,0,0,0,0
+24,Frame_Supply_Reply Error,#E7AB1F,No,None,,,0,0,0,0
+25,Unit1_Error 25,#E7AB1F,No,None,,,0,0,0,0
+26,Unit1_Error 26,#E7AB1F,No,None,,,0,0,0,0
+27,Frame_Detect Error,#E7AB1F,No,None,,,0,0,0,0
+28,Adhesive_Cylinder Error,#E7AB1F,No,None,,,0,0,0,0
+29,Adhesive_Pressure Error,#E7AB1F,No,None,,,0,0,0,0
+30,Adhesive_amount Error,#E7AB1F,No,None,,,0,0,0,0
+31,Dispenser_Busy Error ,#E7AB1F,No,None,,,0,0,0,0
+32,Dispenser_Ready Error,#E7AB1F,No,None,,,0,0,0,0
+33,IV2prg_Change_Ready Error,#E7AB1F,No,None,,,0,0,0,0
+34,IV2prg_Change_Busy Error,#E7AB1F,No,None,,,0,0,0,0
+35,IV2_Trgger_Ready Error,#E7AB1F,No,None,,,0,0,0,0
+36,IV2_Trgger_Busy Error,#E7AB1F,No,None,,,0,0,0,0
+37,IV2_Trgger_OK Error,#E7AB1F,No,None,,,0,0,0,0
+38,Unit1_Error 38,#E7AB1F,No,None,,,0,0,0,0
+39,Unit1_Error 39,#E7AB1F,No,None,,,0,0,0,0
+40,Unit1_Error 40,#E7AB1F,No,None,,,0,0,0,0
+41,Unit1_Error 41,#FF0B17,No,None,,,0,0,0,0
+42,Plate_Supply Error,#FF0B17,No,None,,,0,0,0,0
+43,Plate_Supply_Ready Erorr,#FF0B17,No,None,,,0,0,0,0
+44,Plate_Supply_Busy Error,#FF0B17,No,None,,,0,0,0,0
+45,Plate_Arrival Error,#FF0B17,No,None,,,0,0,0,0
+46,Plate_Detection Error,#FF0B17,No,None,,,0,0,0,0
+47,Plate_Head_Cylinder Error,#FF0B17,No,None,,,0,0,0,0
+48,Plate_Chuck Error,#FF0B17,No,None,,,0,0,0,0
+49,Plate_Chuck_Press Error,#FF0B17,No,None,,,0,0,0,0
+50,Plate_0deg Error,#FF0B17,No,None,,,0,0,0,0
+51,Plate_180deg Error,#FF0B17,No,None,,,0,0,0,0
+52,Unit1_Error 52,#FF0B17,No,None,,,0,0,0,0
+53,Unit1_Error 53,#FF0B17,No,None,,,0,0,0,0
+54,Unit1_Error 54,#FF0B17,No,None,,,0,0,0,0
+55,Unit1_Error 55,#FF0B17,No,None,,,0,0,0,0
+56,Unit1_Error 56,#FF0B17,No,None,,,0,0,0,0
+57,Unit1_Error 57,#FF0B17,No,None,,,0,0,0,0
+58,Unit1_Error 58,#FF0B17,No,None,,,0,0,0,0
+59,Unit1_Error 59,#FF0B17,No,None,,,0,0,0,0
+60,Unit1_Error 60,#FF0B17,No,None,,,0,0,0,0
+61,Unit1_Error 61,#FF0B17,No,None,,,0,0,0,0
+62,Unit1_Error 62,#FF0B17,No,None,,,0,0,0,0
+63,Unit1_Error 63,#FF0B17,No,None,,,0,0,0,0
+64,Unit1_Error 64,#FF0B17,No,None,,,0,0,0,0
+65,Unit1_Error 65,#FF0B17,No,None,,,0,0,0,0
+66,Unit1_Error 66,#FF0B17,No,None,,,0,0,0,0
+67,Unit1_Error 67,#FF0B17,No,None,,,0,0,0,0
+68,Frame transfer CY Forward Error _Unit1,#FF0B17,No,None,,,0,0,0,0
+69,Frame Transfer chuck CY Down Error,#FF0B17,No,None,,,0,0,0,0
+70,Frame Transfer chuck CY Close Error,#FF0B17,No,None,,,0,0,0,0
+71,Frame Transfer chuck CY Close Pressure Error,#FF0B17,No,None,,,0,0,0,0
+72,Frame Transfer chuck CY Up Error,#FF0B17,No,None,,,0,0,0,0
+73,Frame transfer CY Back Error,#FF0B17,No,None,,,0,0,0,0
+74,Frame Transfer chuck CY Open Error,#FF0B17,No,None,,,0,0,0,0
+75,Frame model check NG(IV10),#FF0B17,No,None,,,0,0,0,0
+76,Frame Pickup NG(Frame transfer),#FF0B17,No,None,,,0,0,0,0
+77,Frame Place NG(Frame transfer),#FF0B17,No,None,,,0,0,0,0
+78,Unit1_Error 78,#FF0B17,No,None,,,0,0,0,0
+79,Unit1_Error 79,#FF0B17,No,None,,,0,0,0,0
+80,Unit1_Error 80,#FF0B17,No,None,,,0,0,0,0
+81,Unit1_Error 81,#FF0B17,No,None,,,0,0,0,0
+82,Unit1_Error 82,#FF0B17,No,None,,,0,0,0,0
+83,Unit1_Error 83,#FF0B17,No,None,,,0,0,0,0
+84,Plate transfer CY Forward Error,#FF0B17,No,None,,,0,0,0,0
+85,Plate lock CY Forward Error,#FF0B17,No,None,,,0,0,0,0
+86,Plate transfer CY Forward Error,#FF0B17,No,None,,,0,0,0,0
+87,Plate lock CY Back Error,#FF0B17,No,None,,,0,0,0,0
+88,Plate transfer NG,#FF0B17,No,None,,,0,0,0,0
+89,Unit1_Error 89,#FF0B17,No,None,,,0,0,0,0
+90,Unit1_Error 90,#FF0B17,No,None,,,0,0,0,0
+91,Unit1_Error 91,#FF0B17,No,None,,,0,0,0,0
+92,IV2 Programe change Error _Frame variety check,#FF0B17,No,None,,,0,0,0,0
+93,IV2 Trigger Error _Frame variety check,#FF0B17,No,None,,,0,0,0,0
+94,Unit1_Error 94,#FF0B17,No,None,,,0,0,0,0
+95,Unit1_Error 95,#FF0B17,No,None,,,0,0,0,0
+96,IV2 Programe change Error_Glue check,#FF0B17,No,None,,,0,0,0,0
+97,IV2 Trigger Error_Glue check,#FF0B17,No,None,,,0,0,0,0
+98,Unit1_Error 98,#FF0B17,No,None,,,0,0,0,0
+99,Unit1_Error 99,#FF0B17,No,None,,,0,0,0,0
+100,Unit1_Error 100,#FF0B17,No,None,,,0,0,0,0
+101,Unit1_Error 101,#FF0B17,No,None,,,0,0,0,0
+102,Unit1_Error 102,#FF0B17,No,None,,,0,0,0,0
+103,Unit1_Error 103,#FF0B17,No,None,,,0,0,0,0
+104,Unit1_Error 104,#FF0B17,No,None,,,0,0,0,0
+105,Unit1_Error 105,#FF0B17,No,None,,,0,0,0,0
+106,Unit1_Error 106,#FF0B17,No,None,,,0,0,0,0
+107,Unit1_Error 107,#FF0B17,No,None,,,0,0,0,0
+108,Unit1_Error 108,#FF0B17,No,None,,,0,0,0,0
+109,Unit1_Error 109,#FF0B17,No,None,,,0,0,0,0
+110,Unit1_Error 110,#FF0B17,No,None,,,0,0,0,0
+111,Unit1_Error 111,#FF0B17,No,None,,,0,0,0,0
+112,Unit1_Error 112,#FF0B17,No,None,,,0,0,0,0
+113,Unit1_Error 113,#FF0B17,No,None,,,0,0,0,0
+114,Unit1_Error 114,#FF0B17,No,None,,,0,0,0,0
+115,Unit1_Error 115,#FF0B17,No,None,,,0,0,0,0
+116,Unit1_Error 116,#FF0B17,No,None,,,0,0,0,0
+117,Unit1_Error 117,#FF0B17,No,None,,,0,0,0,0
+118,Unit1_Error 118,#FF0B17,No,None,,,0,0,0,0
+119,Unit1_Error 119,#FF0B17,No,None,,,0,0,0,0
+120,Unit1_Error 120,#FF0B17,No,None,,,0,0,0,0
+121,Unit1_Error 121,#FF0B17,No,None,,,0,0,0,0
+122,Unit1_Error 122,#FF0B17,No,None,,,0,0,0,0
+123,Unit1_Error 123,#FF0B17,No,None,,,0,0,0,0
+124,Unit1_Error 124,#FF0B17,No,None,,,0,0,0,0
+125,Unit1_Error 125,#FF0B17,No,None,,,0,0,0,0
+126,Unit1_Error 126,#FF0B17,No,None,,,0,0,0,0
+127,Unit1_Error 127,#FF0B17,No,None,,,0,0,0,0
+128,Unit1_Error 128,#FF0B17,No,None,,,0,0,0,0
+129,Unit1_Error 129,#FF0B17,No,None,,,0,0,0,0
+130,Unit1_Error 130,#FF0B17,No,None,,,0,0,0,0
+131,Unit1_Error 131,#FF0B17,No,None,,,0,0,0,0
+132,Unit1_Error 132,#FF0B17,No,None,,,0,0,0,0
+133,Unit1_Error 133,#FF0B17,No,None,,,0,0,0,0
+134,Unit1_Error 134,#FF0B17,No,None,,,0,0,0,0
+135,Unit1_Error 135,#FF0B17,No,None,,,0,0,0,0
+136,Unit1_Error 136,#FF0B17,No,None,,,0,0,0,0
+137,Unit1_Error 137,#FF0B17,No,None,,,0,0,0,0
+138,Unit1_Error 138,#FF0B17,No,None,,,0,0,0,0
+139,Unit1_Error 139,#FF0B17,No,None,,,0,0,0,0
+140,Unit1_Error 140,#FF0B17,No,None,,,0,0,0,0
+141,Unit1_Error 141,#FF0B17,No,None,,,0,0,0,0
+142,Unit1_Error 142,#FF0B17,No,None,,,0,0,0,0
+143,Unit1_Error 143,#FF0B17,No,None,,,0,0,0,0
+144,Unit1_Error 144,#FF0B17,No,None,,,0,0,0,0
+145,Unit1_Error 145,#FF0B17,No,None,,,0,0,0,0
+146,Unit1_Error 146,#FF0B17,No,None,,,0,0,0,0
+147,Unit1_Error 147,#FF0B17,No,None,,,0,0,0,0
+148,Unit1_Error 148,#FF0B17,No,None,,,0,0,0,0
+149,Unit1_Error 149,#FF0B17,No,None,,,0,0,0,0

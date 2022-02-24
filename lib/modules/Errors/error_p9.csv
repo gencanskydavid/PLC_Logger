@@ -1,0 +1,149 @@
+1,RC8 Robot Error,#E7AB1F,No,None,,,0,0,0,0
+2,RC8 Robot Warning,#E7AB1F,No,None,,,0,0,0,0
+3,Immedate Stop,#E7AB1F,No,None,,,0,0,0,0
+4,Error4,#E7AB1F,No,None,,,0,0,0,0
+5,Error5,#E7AB1F,No,None,,,0,0,0,0
+6,Error6,#E7AB1F,No,None,,,0,0,0,0
+7,Error7,#E7AB1F,No,None,,,0,0,0,0
+8,Error8,#E7AB1F,No,None,,,0,0,0,0
+9,Error9,#E7AB1F,No,None,,,0,0,0,0
+10,Error10,#E7AB1F,No,None,,,0,0,0,0
+11,Error11,#E7AB1F,No,None,,,0,0,0,0
+12,Error12,#E7AB1F,No,None,,,0,0,0,0
+13,Error13,#E7AB1F,No,None,,,0,0,0,0
+14,Error14,#E7AB1F,No,None,,,0,0,0,0
+15,Error15,#E7AB1F,No,None,,,0,0,0,0
+16,Error16,#E7AB1F,No,None,,,0,0,0,0
+17,Error17,#E7AB1F,No,None,,,0,0,0,0
+18,Home position error,#E7AB1F,No,None,,,0,0,0,0
+19,Model setting error,#E7AB1F,No,None,,,0,0,0,0
+20,Error20,#E7AB1F,No,None,,,0,0,0,0
+21,Error21,#E7AB1F,No,None,,,0,0,0,0
+22,FrameChuck_Up/Down Error,#E7AB1F,No,None,,,0,0,0,0
+23,Frame chuck Open/Close Error,#E7AB1F,No,None,,,0,0,0,0
+24,Frame chuck press Error,#E7AB1F,No,None,,,0,0,0,0
+25,Frame existence check Error,#E7AB1F,No,None,,,0,0,0,0
+26,Work existence check Error(Frame Transport),#E7AB1F,No,None,,,0,0,0,0
+27,Work existence check Error(Workbench),#E7AB1F,No,None,,,0,0,0,0
+28,Error28,#E7AB1F,No,None,,,0,0,0,0
+29,Light guige B arrival sensor error,#E7AB1F,No,None,,,0,0,0,0
+30,Light guige B chuck CY-Up/Down Error,#E7AB1F,No,None,,,0,0,0,0
+31,Light guige B vacuum press sensor Error,#E7AB1F,No,None,,,0,0,0,0
+32,Light guige B stopper sensor check error,#E7AB1F,No,None,,,0,0,0,0
+33,Error33,#E7AB1F,No,None,,,0,0,0,0
+34,Error34,#E7AB1F,No,None,,,0,0,0,0
+35,Light guige C arrival sensor error,#E7AB1F,No,None,,,0,0,0,0
+36,Light guige C chuck CY-Up/Down Error,#E7AB1F,No,None,,,0,0,0,0
+37,Light guige C vacuum press sensor Error,#E7AB1F,No,None,,,0,0,0,0
+38,Light guige C stopper sensor check error,#E7AB1F,No,None,,,0,0,0,0
+39,Error39,#E7AB1F,No,None,,,0,0,0,0
+40,Error40,#E7AB1F,No,None,,,0,0,0,0
+41,Light guige D Feeder Ready flag ON Timeout,#FF0B17,No,None,,,0,0,0,0
+42,Light guige D Feeder No reply,#FF0B17,No,None,,,0,0,0,0
+43,Light guige D Feeder Error,#FF0B17,No,None,,,0,0,0,0
+44,Light guige D chuck CY-Up/Down Error,#FF0B17,No,None,,,0,0,0,0
+45,Light guige D vacuum press sensor Error,#FF0B17,No,None,,,0,0,0,0
+46,Light guige D Nozzle rise permission flag ON timeout,#FF0B17,No,None,,,0,0,0,0
+47,Error47,#FF0B17,No,None,,,0,0,0,0
+48,Error48,#FF0B17,No,None,,,0,0,0,0
+49,Error49,#FF0B17,No,None,,,0,0,0,0
+50,Error50,#FF0B17,No,None,,,0,0,0,0
+51,Error51,#FF0B17,No,None,,,0,0,0,0
+52,Error52,#FF0B17,No,None,,,0,0,0,0
+53,Error53,#FF0B17,No,None,,,0,0,0,0
+54,Error54,#FF0B17,No,None,,,0,0,0,0
+55,Error55,#FF0B17,No,None,,,0,0,0,0
+56,Error56,#FF0B17,No,None,,,0,0,0,0
+57,Error57,#FF0B17,No,None,,,0,0,0,0
+58,Error58,#FF0B17,No,None,,,0,0,0,0
+59,Error59,#FF0B17,No,None,,,0,0,0,0
+60,Error60,#FF0B17,No,None,,,0,0,0,0
+61,Error61,#FF0B17,No,None,,,0,0,0,0
+62,Error62,#FF0B17,No,None,,,0,0,0,0
+63,Error63,#FF0B17,No,None,,,0,0,0,0
+64,Error64,#FF0B17,No,None,,,0,0,0,0
+65,Error65,#FF0B17,No,None,,,0,0,0,0
+66,Error66,#FF0B17,No,None,,,0,0,0,0
+67,Error67,#FF0B17,No,None,,,0,0,0,0
+68,Light guide D Escape stopper Forward Error,#FF0B17,No,None,,,0,0,0,0
+69,Light guide D Escape Chuck Close Error,#FF0B17,No,None,,,0,0,0,0
+70,Light guide D Escape Chuck Close Pressure Error,#FF0B17,No,None,,,0,0,0,0
+71,Light guide D Escape 90deg Error,#FF0B17,No,None,,,0,0,0,0
+72,Light guide D Escape Chuck Open Error,#FF0B17,No,None,,,0,0,0,0
+73,Light guide D Escape 0deg Error,#FF0B17,No,None,,,0,0,0,0
+74,Light guide D Escape stopper Back Error,#FF0B17,No,None,,,0,0,0,0
+75,Error75,#FF0B17,No,None,,,0,0,0,0
+76,Error76,#FF0B17,No,None,,,0,0,0,0
+77,Error77,#FF0B17,No,None,,,0,0,0,0
+78,Error78,#FF0B17,No,None,,,0,0,0,0
+79,Error79,#FF0B17,No,None,,,0,0,0,0
+80,Error80,#FF0B17,No,None,,,0,0,0,0
+81,Error81,#FF0B17,No,None,,,0,0,0,0
+82,Error82,#FF0B17,No,None,,,0,0,0,0
+83,Error83,#FF0B17,No,None,,,0,0,0,0
+84,Error84,#FF0B17,No,None,,,0,0,0,0
+85,Error85,#FF0B17,No,None,,,0,0,0,0
+86,Error86,#FF0B17,No,None,,,0,0,0,0
+87,Error87,#FF0B17,No,None,,,0,0,0,0
+88,Error88,#FF0B17,No,None,,,0,0,0,0
+89,Error89,#FF0B17,No,None,,,0,0,0,0
+90,Error90,#FF0B17,No,None,,,0,0,0,0
+91,Error91,#FF0B17,No,None,,,0,0,0,0
+92,Error92,#FF0B17,No,None,,,0,0,0,0
+93,Error93,#FF0B17,No,None,,,0,0,0,0
+94,Error94,#FF0B17,No,None,,,0,0,0,0
+95,Error95,#FF0B17,No,None,,,0,0,0,0
+96,Error96,#FF0B17,No,None,,,0,0,0,0
+97,Error97,#FF0B17,No,None,,,0,0,0,0
+98,Error98,#FF0B17,No,None,,,0,0,0,0
+99,Error99,#FF0B17,No,None,,,0,0,0,0
+100,Error100,#FF0B17,No,None,,,0,0,0,0
+101,Error101,#FF0B17,No,None,,,0,0,0,0
+102,Error102,#FF0B17,No,None,,,0,0,0,0
+103,Error103,#FF0B17,No,None,,,0,0,0,0
+104,Error104,#FF0B17,No,None,,,0,0,0,0
+105,Error105,#FF0B17,No,None,,,0,0,0,0
+106,Error106,#FF0B17,No,None,,,0,0,0,0
+107,Error107,#FF0B17,No,None,,,0,0,0,0
+108,Error108,#FF0B17,No,None,,,0,0,0,0
+109,Error109,#FF0B17,No,None,,,0,0,0,0
+110,Error110,#FF0B17,No,None,,,0,0,0,0
+111,Error111,#FF0B17,No,None,,,0,0,0,0
+112,Error112,#FF0B17,No,None,,,0,0,0,0
+113,Error113,#FF0B17,No,None,,,0,0,0,0
+114,Error114,#FF0B17,No,None,,,0,0,0,0
+115,Error115,#FF0B17,No,None,,,0,0,0,0
+116,Error116,#FF0B17,No,None,,,0,0,0,0
+117,Error117,#FF0B17,No,None,,,0,0,0,0
+118,Error118,#FF0B17,No,None,,,0,0,0,0
+119,Error119,#FF0B17,No,None,,,0,0,0,0
+120,Error120,#FF0B17,No,None,,,0,0,0,0
+121,Error121,#FF0B17,No,None,,,0,0,0,0
+122,Error122,#FF0B17,No,None,,,0,0,0,0
+123,Error123,#FF0B17,No,None,,,0,0,0,0
+124,Error124,#FF0B17,No,None,,,0,0,0,0
+125,Error125,#FF0B17,No,None,,,0,0,0,0
+126,Error126,#FF0B17,No,None,,,0,0,0,0
+127,Error127,#FF0B17,No,None,,,0,0,0,0
+128,Error128,#FF0B17,No,None,,,0,0,0,0
+129,Error129,#FF0B17,No,None,,,0,0,0,0
+130,Error130,#FF0B17,No,None,,,0,0,0,0
+131,Error131,#FF0B17,No,None,,,0,0,0,0
+132,Error132,#FF0B17,No,None,,,0,0,0,0
+133,Error133,#FF0B17,No,None,,,0,0,0,0
+134,Error134,#FF0B17,No,None,,,0,0,0,0
+135,Error135,#FF0B17,No,None,,,0,0,0,0
+136,Error136,#FF0B17,No,None,,,0,0,0,0
+137,Error137,#FF0B17,No,None,,,0,0,0,0
+138,Error138,#FF0B17,No,None,,,0,0,0,0
+139,Error139,#FF0B17,No,None,,,0,0,0,0
+140,Error140,#FF0B17,No,None,,,0,0,0,0
+141,Error141,#FF0B17,No,None,,,0,0,0,0
+142,Error142,#FF0B17,No,None,,,0,0,0,0
+143,Error143,#FF0B17,No,None,,,0,0,0,0
+144,Error144,#FF0B17,No,None,,,0,0,0,0
+145,Error145,#FF0B17,No,None,,,0,0,0,0
+146,Error146,#FF0B17,No,None,,,0,0,0,0
+147,Error147,#FF0B17,No,None,,,0,0,0,0
+148,Error148,#FF0B17,No,None,,,0,0,0,0
+149,Error149,#FF0B17,No,None,,,0,0,0,0
