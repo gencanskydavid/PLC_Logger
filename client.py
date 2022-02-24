@@ -21,12 +21,8 @@ while True:
         Cmd = ",".join(str(d) for d in data)
         Cmd += '\r'
         Cmd = Cmd.encode(encoding='ascii')
-    elif settings.DEVICE == "omron_plc":
-        Cmd = b"".join(int.to_bytes(d,
-                                    length=2,
-                                    byteorder="little",
-                                    signed=False)
-                       for d in data)
+    elif settings.DEVICE == "plc_omron":
+        Cmd = b'\x00\x08\r!'
     else:
         Cmd = b"".join(int.to_bytes(d,
                                     length=2,

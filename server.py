@@ -99,7 +99,7 @@ class ThreadedServer(object):
 
                 # OMRON PLC
                 elif settings.DEVICE == "plc_omron":
-                    reply = int.to_bytes(123, length=6)
+                    reply = int.to_bytes(123, length=6, byteorder="little", signed=False)
                     # Data are in correct format
 
                 # MITSUBISHI/PANASONIC PLC
