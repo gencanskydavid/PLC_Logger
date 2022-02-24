@@ -1,12 +1,11 @@
 import socket
 import time
-import logger
+from modules import logger, config
 import threading
 import logging
 import os
 from pathlib import Path
-from utils import *
-import structures
+from modules.utils import *
 
 HOST = '0.0.0.0'
 PORT = 50000
@@ -91,23 +90,30 @@ class ThreadedServer(object):
             reply = int.to_bytes(123, length=6, byteorder='little', signed=False)
             try:  # Select which machine sent data and decode them
                 # Robot
-                if structures.DEVICE_DATA["encoding"] == "string":
+                if config.DEVICE == "robot":
                     # The robot sends a delimiter and it must receive the same delimiter back at the end of the message
-                    reply = 'OK' + structures.DEVICE_DATA["delimiter"]
+                    delimiter = "\r"
+                    reply = 'OK' + delimiter
                     reply = reply.encode(encoding='ascii')
-                    data = binary_string_to_tuple(data, 4, structures.DEVICE_DATA["delimiter"])
-                # PLC
+                    data = binary_string_to_tuple(data, 4, delimiter)
+
+                # OMRON PLC
+                elif config.DEVICE == "plc_omron":
+                    reply = int.to_bytes(123, length=6)
+                    # Data are in correct format
+
+                # MITSUBISHI/PANASONIC PLC
                 else:
                     reply = int.to_bytes(123,
                                          length=6,
-                                         byteorder=structures.DEVICE_DATA["byteorder"],
-                                         signed=structures.DEVICE_DATA["signed"])
+                                         byteorder="little",
+                                         signed=False)
 
                     data = binary_bytes_to_tuple(data,
                                                  4,
-                                                 byteorder=structures.DEVICE_DATA["byteorder"],
-                                                 signed=structures.DEVICE_DATA["signed"])
-                #print(f"Data from PLC: {data}")
+                                                 byteorder="little",
+                                                 signed=False)
+
             except Exception as e:
                 logging.error("An unexpected error has happened in utils.py")
                 logging.error(e, exc_info=True)

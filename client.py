@@ -1,6 +1,5 @@
 import socket
-import structures
-
+from modules import config
 
 ClientSocket = socket.socket()
 host = '127.0.0.1'
@@ -18,18 +17,24 @@ while True:
                          "no., fourth: model no.]:")
     userList = input_string.split()
     data = [int(i) for i in userList]
-    if structures.DEVICE_DATA["encoding"] == "string":
+    if config.DEVICE == "robot":
         Cmd = ",".join(str(d) for d in data)
-        Cmd += structures.DEVICE_DATA["delimiter"]
+        Cmd += '\r'
         Cmd = Cmd.encode(encoding='ascii')
+    elif config.DEVICE == "omron_plc":
+        Cmd = b"".join(int.to_bytes(d,
+                                    length=2,
+                                    byteorder="little",
+                                    signed=False)
+                       for d in data)
     else:
         Cmd = b"".join(int.to_bytes(d,
                                     length=2,
-                                    byteorder=structures.DEVICE_DATA["byteorder"],
-                                    signed=structures.DEVICE_DATA["signed"])
+                                    byteorder="little",
+                                    signed=False)
                        for d in data)
 
-        print("Send: ", Cmd)
+    print("Send: ", Cmd)
     ClientSocket.send(Cmd)
     Response = ClientSocket.recv(6)
     print("Response: ", Response)

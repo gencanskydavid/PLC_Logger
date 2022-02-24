@@ -3,10 +3,10 @@ import platform
 import sys
 import logging
 from pathlib import Path
-import structures
+from modules import config
 import pandas as pd
 import os
-from utils import *
+from modules.utils import *
 
 #DEFAULT_MODEL = "1AA-SA00533A"
 ENCODING = 'utf-16'
@@ -76,7 +76,7 @@ class Info(object):
         :return: String
         """
         try:
-            return structures.PROCESS_TEXT_DIC[self.process]
+            return config.PROCESS_TEXT_DIC[self.process]
         except KeyError:
             print(f"Machine with process number ({self.process}) is not defined")
             return f"Process {self.process}"
@@ -89,7 +89,7 @@ class Info(object):
         :return: String
         """
         try:
-            return structures.EVENT_TEXT_DIC[self.event]
+            return config.EVENT_TEXT_DIC[self.event]
         except KeyError:
             raise LoggerError(f"Event info with number ({self.event}) is not defined")
 
@@ -101,7 +101,7 @@ class Info(object):
         :return: String
         """
         try:
-            return structures.EVENT_CODE_DIC[self.event]
+            return config.EVENT_CODE_DIC[self.event]
         except KeyError:
             raise LoggerError(f"Event code with number ({self.event}) is not defined")
 
@@ -113,7 +113,7 @@ class Info(object):
         :return: String
         """
         try:
-            return structures.MODEL_TEXT_DIC[self.model]
+            return config.MODEL_TEXT_DIC[self.model]
         except KeyError:
             print(f"Model with number ({self.model}) is not defined")
             return f"Model {self.model}"
@@ -162,7 +162,7 @@ class Info(object):
         if self.event_code == "E03":
             error = self._error_description()
             text += "," + error + "," + "1"
-            description = f"{self.process_text} had error: {error}"
+            description = f"{self.time} : {self.process_text} had error: {error}, {self.model_text}"
         elif self.event_code == "D16":
             text = f"{text},{self.data}"
             description = f"{self.process_text} log message: {self.data}"
@@ -174,7 +174,7 @@ class Info(object):
             description = text
 
         logging.info(f"{self.process_text} had event: {self.event_text}")
-        if self.event_code in structures.EVENT_PRINT_LIST:
+        if self.event_code in config.EVENT_PRINT_LIST:
             print(description)
         return text
 
