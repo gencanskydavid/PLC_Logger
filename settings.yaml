@@ -3,13 +3,13 @@
 # Please specify following settings based on settings of connected device
 # The following devices may be selected:
 # "robot" for Denso Robot which sends data in ascii format
-# "omron_plc" for Omron PLC which sends bytes of data
+# "plc_omron"for Omron PLC which sends bytes of data
 # "panasonic_plc" for Panasonic PLC and Mitsubishi PLC which send words of data
 
 # For example:
-#DEVICE: "omron_plc"
+#DEVICE: "plc_omron"
 ############################################
-DEVICE: "omron_plc"
+DEVICE: "plc_omron"
 
 ############################################
 # PROCESS TEXT settings
