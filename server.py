@@ -1,6 +1,6 @@
 import socket
 import time
-from modules import logger, config
+from modules import logger, settings
 import threading
 import logging
 import os
@@ -90,7 +90,7 @@ class ThreadedServer(object):
             reply = int.to_bytes(123, length=6, byteorder='little', signed=False)
             try:  # Select which machine sent data and decode them
                 # Robot
-                if config.DEVICE == "robot":
+                if settings.DEVICE == "robot":
                     # The robot sends a delimiter and it must receive the same delimiter back at the end of the message
                     delimiter = "\r"
                     reply = 'OK' + delimiter
@@ -98,7 +98,7 @@ class ThreadedServer(object):
                     data = binary_string_to_tuple(data, 4, delimiter)
 
                 # OMRON PLC
-                elif config.DEVICE == "plc_omron":
+                elif settings.DEVICE == "plc_omron":
                     reply = int.to_bytes(123, length=6)
                     # Data are in correct format
 

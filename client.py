@@ -1,5 +1,5 @@
 import socket
-from modules import config
+from modules import settings
 
 ClientSocket = socket.socket()
 host = '127.0.0.1'
@@ -17,11 +17,11 @@ while True:
                          "no., fourth: model no.]:")
     userList = input_string.split()
     data = [int(i) for i in userList]
-    if config.DEVICE == "robot":
+    if settings.DEVICE == "robot":
         Cmd = ",".join(str(d) for d in data)
         Cmd += '\r'
         Cmd = Cmd.encode(encoding='ascii')
-    elif config.DEVICE == "omron_plc":
+    elif settings.DEVICE == "omron_plc":
         Cmd = b"".join(int.to_bytes(d,
                                     length=2,
                                     byteorder="little",

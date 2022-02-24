@@ -3,7 +3,7 @@ import platform
 import sys
 import logging
 from pathlib import Path
-from modules import config
+from modules import settings
 import pandas as pd
 import os
 from modules.utils import *
@@ -76,7 +76,7 @@ class Info(object):
         :return: String
         """
         try:
-            return config.PROCESS_TEXT_DIC[self.process]
+            return settings.PROCESS_TEXT_DIC[self.process]
         except KeyError:
             print(f"Machine with process number ({self.process}) is not defined")
             return f"Process {self.process}"
@@ -89,7 +89,7 @@ class Info(object):
         :return: String
         """
         try:
-            return config.EVENT_TEXT_DIC[self.event]
+            return settings.EVENT_TEXT_DIC[self.event]
         except KeyError:
             raise LoggerError(f"Event info with number ({self.event}) is not defined")
 
@@ -101,7 +101,7 @@ class Info(object):
         :return: String
         """
         try:
-            return config.EVENT_CODE_DIC[self.event]
+            return settings.EVENT_CODE_DIC[self.event]
         except KeyError:
             raise LoggerError(f"Event code with number ({self.event}) is not defined")
 
@@ -113,7 +113,7 @@ class Info(object):
         :return: String
         """
         try:
-            return config.MODEL_TEXT_DIC[self.model]
+            return settings.MODEL_TEXT_DIC[self.model]
         except KeyError:
             print(f"Model with number ({self.model}) is not defined")
             return f"Model {self.model}"
@@ -174,7 +174,7 @@ class Info(object):
             description = text
 
         logging.info(f"{self.process_text} had event: {self.event_text}")
-        if self.event_code in config.EVENT_PRINT_LIST:
+        if self.event_code in settings.EVENT_PRINT_LIST:
             print(description)
         return text
 

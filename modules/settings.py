@@ -2,7 +2,7 @@ import yaml
 import os
 import sys
 
-CONFIG_PATH = os.path.abspath(os.path.dirname(sys.argv[0]))  + "\config.yaml"
+CONFIG_PATH = os.path.abspath(os.path.dirname(sys.argv[0]))  + "\settings.yaml"
 
 
 class ConfigError(Exception):
@@ -12,7 +12,7 @@ try:
     with open(CONFIG_PATH, 'r') as stream:
         config = yaml.safe_load(stream)
 except FileNotFoundError as e:
-    raise ConfigError("config.yaml could not been found.")
+    raise ConfigError("settings.yaml could not been found.")
 except Exception as e:
     raise ConfigError(e)
 

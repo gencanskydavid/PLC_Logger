@@ -5,7 +5,7 @@ from cx_Freeze import setup, Executable
 
 build_exe_options = {"packages": ["pandas", "numpy", "sys", "os", "yaml"],
                      "excludes": ["tkinter"],
-                     "include_files": ["config.yaml", "modules"]}
+                     "include_files": ["settings.yaml", "modules"]}
 
 
 setup(
