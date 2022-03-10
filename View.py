@@ -134,18 +134,33 @@ class Dialog(QDialog):
             print("No data")
             return
 
-        fig, ax = plt.subplots(figsize=(12, 5))
-        self.model.df_info_errors['param1'].value_counts().plot(kind='bar', title='Errors', ylabel='Frequency [-]')
-        ax.set_xticklabels(ax.get_xticklabels(), rotation=20)
+        color_map = plt.cm.Set2.colors
 
         fig, ax = plt.subplots(figsize=(12, 5))
-        self.model.df_info_errors['model'].value_counts().plot(kind='bar', title='Errors by models', ylabel='Errors [-]')
-        ax.set_xticklabels(ax.get_xticklabels(), rotation=20)
+        #TODO: Keep only x biggest and the rest show as Others
+        self.model.df_info_errors['param1'].value_counts().head(20).plot(kind='bar',
+                                                                         title='Errors',
+                                                                         ylabel='Frequency [-]',
+                                                                         color=color_map)
+
+        ax.set_xticklabels(ax.get_xticklabels(), rotation=20, wrap=True, ha='center', va='center')
+        ax.title.set_size(30)
 
         fig, ax = plt.subplots(figsize=(12, 5))
-        self.model.df_info_errors['process'].value_counts().plot(kind='bar', title='Errors by processes',
-                                                               ylabel='Errors [-]')
+        self.model.df_info_errors['model'].value_counts().plot(kind='bar',
+                                                               title='Errors by models',
+                                                               ylabel='Frequency [-]',
+                                                               color=color_map)
         ax.set_xticklabels(ax.get_xticklabels(), rotation=20)
+        ax.title.set_size(30)
+
+        fig, ax = plt.subplots(figsize=(12, 5))
+        self.model.df_info_errors['process'].value_counts().plot(kind='bar',
+                                                                 title='Errors by processes',
+                                                                 ylabel='Frequency [-]',
+                                                                 color=color_map)
+        ax.set_xticklabels(ax.get_xticklabels(), rotation=20)
+        ax.title.set_size(30)
 
         plt.show()
 
