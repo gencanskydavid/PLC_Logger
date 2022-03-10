@@ -13,6 +13,7 @@ from PyQt5.QtWidgets import QVBoxLayout
 
 from Model import Model
 import matplotlib.pyplot as plt
+import pandas as pd
 
 
 class QCheckableListView(QListWidget):
@@ -96,7 +97,7 @@ class Dialog(QDialog):
         self.ui_button_model_uncheck.clicked.connect(self.ui_list_model.uncheck_all)
         formLayout.addRow(self.ui_button_model_select, self.ui_button_model_uncheck)
 
-        # # Shift Filter - TODO
+        # TODO Shift Filter
         # self.ui_list_shift = QCheckableListView()
         # formLayout.addRow("Shift Filter:", self.ui_list_shift)
         # for i in self.model.shifts:
@@ -137,14 +138,24 @@ class Dialog(QDialog):
         color_map = plt.cm.Set2.colors
 
         fig, ax = plt.subplots(figsize=(12, 5))
-        #TODO: Keep only x biggest and the rest show as Others
-        self.model.df_info_errors['param1'].value_counts().head(20).plot(kind='bar',
-                                                                         title='Errors',
-                                                                         ylabel='Frequency [-]',
-                                                                         color=color_map)
+
+        # TODO move logic to Model component
+        # Keep only first N labels, the rest are shown as Others, so it can fit the Window
+        first_n = 10
+        df_error_counts = self.model.df_info_errors['param1'].value_counts()
+        others = df_error_counts.iloc[first_n:].sum()
+
+        # Do not show an empty bar if the count of labels is less than N
+        if others:
+            others = pd.Series(others)
+            others.index = ["Others"]
+            df_error_counts = pd.concat([df_error_counts.iloc[:first_n], others])
+
+        df_error_counts.plot(kind='bar',title='Errors',ylabel='Frequency [-]',color=color_map)
 
         ax.set_xticklabels(ax.get_xticklabels(), rotation=20, wrap=True, ha='center', va='center')
         ax.title.set_size(30)
+        ax.bar_label(ax.containers[0])
 
         fig, ax = plt.subplots(figsize=(12, 5))
         self.model.df_info_errors['model'].value_counts().plot(kind='bar',
@@ -153,6 +164,7 @@ class Dialog(QDialog):
                                                                color=color_map)
         ax.set_xticklabels(ax.get_xticklabels(), rotation=20)
         ax.title.set_size(30)
+        ax.bar_label(ax.containers[0])
 
         fig, ax = plt.subplots(figsize=(12, 5))
         self.model.df_info_errors['process'].value_counts().plot(kind='bar',
@@ -161,6 +173,7 @@ class Dialog(QDialog):
                                                                  color=color_map)
         ax.set_xticklabels(ax.get_xticklabels(), rotation=20)
         ax.title.set_size(30)
+        ax.bar_label(ax.containers[0])
 
         plt.show()
 

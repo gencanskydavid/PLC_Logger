@@ -63,7 +63,7 @@ class Model(object):
         self.files_filter_date()
         self.files_filter_process()
         self.files_filter_model()
-        #self.files_filter_shift() #Todo
+        #self.files_filter_shift() #TODO files_filter_shift
         self.files_load()
 
     def files_filter_date(self):
@@ -82,7 +82,6 @@ class Model(object):
             self.df_files = self.df_files[~self.df_files['process'].isin(self.process_filter)]
 
     def files_filter_shift(self):
-        #TODO
         pass
 
     def files_load(self):
