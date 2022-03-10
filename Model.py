@@ -99,6 +99,7 @@ class Model(object):
                              na_values=["Nan", "None"])
             df["model"] = row[1].model  # Keep model info from files df
             df["process"] = row[1].process  # Keep process info from files df
+            df["date"] = pd.to_datetime(df['date'], format="%y/%m/%d %H:%M:%S") # Convert date to datetime
             dfs.append(df)
 
         if dfs:
