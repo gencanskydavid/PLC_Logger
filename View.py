@@ -1,0 +1,160 @@
+import sys
+
+from PyQt5.QtCore import QDateTime
+from PyQt5.QtCore import Qt
+from PyQt5.QtWidgets import QApplication
+from PyQt5.QtWidgets import QDateEdit
+from PyQt5.QtWidgets import QDialog
+from PyQt5.QtWidgets import QFormLayout
+from PyQt5.QtWidgets import QListWidget
+from PyQt5.QtWidgets import QListWidgetItem
+from PyQt5.QtWidgets import QPushButton
+from PyQt5.QtWidgets import QVBoxLayout
+
+from Model import Model
+import matplotlib.pyplot as plt
+
+
+class QCheckableListView(QListWidget):
+    def __init__(self):
+        super().__init__()
+
+    def list_all_unchecked(self):
+        unchecked_list = []
+        for i in range(self.count()):
+            # print(self.item(i).text())
+            if self.item(i).checkState() == Qt.Unchecked:
+                unchecked_list.append(self.item(i).text())
+        return unchecked_list
+
+    def select_all(self):
+        for i in range(self.count()):
+            self.item(i).setCheckState(Qt.Checked)
+
+    def uncheck_all(self):
+        for i in range(self.count()):
+            self.item(i).setCheckState(Qt.Unchecked)
+
+
+class Dialog(QDialog):
+    """Dialog."""
+
+    def __init__(self, parent=None):
+        #
+        super().__init__(parent)
+        self.setWindowTitle('Logger Viewer')
+        dlgLayout = QVBoxLayout()
+        formLayout = QFormLayout()
+        dlgLayout.addLayout(formLayout)
+        self.setLayout(dlgLayout)
+
+        # Model init
+        self.model = Model()
+        print(self.model.df_process_unique)
+
+        # Start Date
+        self.ui_start_date = QDateEdit(calendarPopup=True)
+        self.ui_start_date.setDateTime(QDateTime.currentDateTime().addDays(0))
+        self.ui_start_date.dateChanged.connect(self.start_date_changed)
+        self.model.set_start_date(self.ui_start_date.text())
+        formLayout.addRow('Start date:', self.ui_start_date)
+
+        # End Date
+        self.ui_end_date = QDateEdit(calendarPopup=True)
+        self.ui_end_date.setDateTime(QDateTime.currentDateTime())
+        self.ui_end_date.dateChanged.connect(self.end_date_changed)
+        self.model.set_end_date(self.ui_end_date.text())
+        formLayout.addRow('End date:', self.ui_end_date)
+
+        # Process Filter
+        self.ui_list_process = QCheckableListView()
+        formLayout.addRow("Process Filter:", self.ui_list_process)
+        for i in self.model.df_process_unique:
+            item = QListWidgetItem(i)
+            item.setCheckState(Qt.Checked)
+            self.ui_list_process.addItem(item)
+
+        # Button Select All/Uncheck All
+        self.ui_button_process_select = QPushButton('Select All', self)
+        self.ui_button_process_select.clicked.connect(self.ui_list_process.select_all)
+        self.ui_button_process_uncheck = QPushButton('Uncheck All', self)
+        self.ui_button_process_uncheck.clicked.connect(self.ui_list_process.uncheck_all)
+        formLayout.addRow(self.ui_button_process_select, self.ui_button_process_uncheck)
+
+        # Model Filter
+        self.ui_list_model = QCheckableListView()
+        formLayout.addRow("Model Filter:", self.ui_list_model)
+        for i in self.model.df_model_unique:
+            item = QListWidgetItem(i)
+            item.setCheckState(Qt.Checked)
+            self.ui_list_model.addItem(item)
+
+        # Button Select All/Uncheck All
+        self.ui_button_model_select = QPushButton('Select All', self)
+        self.ui_button_model_select.clicked.connect(self.ui_list_model.select_all)
+        self.ui_button_model_uncheck = QPushButton('Uncheck All', self)
+        self.ui_button_model_uncheck.clicked.connect(self.ui_list_model.uncheck_all)
+        formLayout.addRow(self.ui_button_model_select, self.ui_button_model_uncheck)
+
+        # # Shift Filter - TODO
+        # self.ui_list_shift = QCheckableListView()
+        # formLayout.addRow("Shift Filter:", self.ui_list_shift)
+        # for i in self.model.shifts:
+        #     print(i)
+        #     item = QListWidgetItem(i)
+        #     item.setCheckState(Qt.Checked)
+        #     self.ui_list_shift.addItem(item)
+
+        # Button Load
+        self.ui_button_load = QPushButton('Load Data', self)
+        self.ui_button_load.clicked.connect(self.button_load_click)
+        formLayout.addRow(self.ui_button_load)
+
+    def button_load_click(self):
+        self.model.model_filter = self.ui_list_model.list_all_unchecked()
+        self.model.process_filter = self.ui_list_process.list_all_unchecked()
+        print("Model filter", self.model.model_filter)
+        print("Process filter", self.model.process_filter)
+
+        self.model.load()
+        self.plot_data()
+
+    def start_date_changed(self):
+        self.model.set_start_date(self.ui_start_date.text())
+        # print("Start date Changed:", self.model.start_date)
+
+    def end_date_changed(self):
+        self.model.set_end_date(self.ui_end_date.text())
+        # print("End date Changed:", self.model.end_date)
+
+    def plot_data(self):
+        plt.close('all')  # Close all figures
+
+        if self.model.df_info_errors is None:
+            print("No data")
+            return
+
+        fig, ax = plt.subplots(figsize=(12, 5))
+        self.model.df_info_errors['param1'].value_counts().plot(kind='bar', title='Errors', ylabel='Frequency [-]')
+        ax.set_xticklabels(ax.get_xticklabels(), rotation=20)
+
+        fig, ax = plt.subplots(figsize=(12, 5))
+        self.model.df_info_errors['model'].value_counts().plot(kind='bar', title='Errors by models', ylabel='Errors [-]')
+        ax.set_xticklabels(ax.get_xticklabels(), rotation=20)
+
+        fig, ax = plt.subplots(figsize=(12, 5))
+        self.model.df_info_errors['process'].value_counts().plot(kind='bar', title='Errors by processes',
+                                                               ylabel='Errors [-]')
+        ax.set_xticklabels(ax.get_xticklabels(), rotation=20)
+
+        plt.show()
+
+
+if __name__ == '__main__':
+    try:
+        app = QApplication(sys.argv)
+        dlg = Dialog()
+        dlg.show()
+        sys.exit(app.exec_())
+    except Exception as e:
+        print(e)
