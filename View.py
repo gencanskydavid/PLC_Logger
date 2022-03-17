@@ -173,7 +173,6 @@ class Dialog(QDialog):
 
         color_map = plt.cm.Set2.colors
 
-        fig, ax = plt.subplots(figsize=(12, 5))
 
         # TODO move logic to Model component
         # Keep only first N labels, the rest are shown as Others, so it can fit the Window
@@ -187,6 +186,7 @@ class Dialog(QDialog):
             others.index = ["Others"]
             df_error_counts = pd.concat([df_error_counts.iloc[:first_n], others])
 
+        fig, ax = plt.subplots(figsize=(12, 5))
         df_error_counts.plot(kind='bar',title='Errors',ylabel='Frequency [-]',color=color_map)
 
         ax.set_xticklabels(ax.get_xticklabels(), rotation=-20, wrap=True, ha='left', va='center')
@@ -199,7 +199,7 @@ class Dialog(QDialog):
                                                                title='Errors by models',
                                                                ylabel='Frequency [-]',
                                                                color=color_map)
-        ax.set_xticklabels(ax.get_xticklabels(), rotation=-20)
+        ax.set_xticklabels(ax.get_xticklabels(), rotation=-20, wrap=True, ha='left', va='center')
         ax.title.set_size(30)
         ax.bar_label(ax.containers[0])
 
@@ -208,7 +208,7 @@ class Dialog(QDialog):
                                                                  title='Errors by processes',
                                                                  ylabel='Frequency [-]',
                                                                  color=color_map)
-        ax.set_xticklabels(ax.get_xticklabels(), rotation=-20)
+        ax.set_xticklabels(ax.get_xticklabels(), rotation=-20, wrap=True, ha='left', va='center')
         ax.title.set_size(30)
         ax.bar_label(ax.containers[0])
 
