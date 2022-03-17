@@ -11,7 +11,7 @@ from PyQt5.QtWidgets import QListWidgetItem
 from PyQt5.QtWidgets import QPushButton
 from PyQt5.QtWidgets import QVBoxLayout
 
-from Model import Model
+from modules import model
 import matplotlib.pyplot as plt
 import pandas as pd
 
@@ -50,11 +50,12 @@ class Dialog(QDialog):
         self.setLayout(dlgLayout)
 
         # Model init
-        self.model = Model()
+        self.model = model.Model()
         print(self.model.df_process_unique)
 
         # Start Date
         self.ui_start_date = QDateEdit(calendarPopup=True)
+        self.ui_start_date.setDisplayFormat("dd.MM.yyyy")
         self.ui_start_date.setDateTime(QDateTime.currentDateTime().addDays(0))
         self.ui_start_date.dateChanged.connect(self.start_date_changed)
         self.model.set_start_date(self.ui_start_date.text())
@@ -62,6 +63,7 @@ class Dialog(QDialog):
 
         # End Date
         self.ui_end_date = QDateEdit(calendarPopup=True)
+        self.ui_end_date.setDisplayFormat("dd.MM.yyyy")
         self.ui_end_date.setDateTime(QDateTime.currentDateTime())
         self.ui_end_date.dateChanged.connect(self.end_date_changed)
         self.model.set_end_date(self.ui_end_date.text())
@@ -122,11 +124,11 @@ class Dialog(QDialog):
 
     def start_date_changed(self):
         self.model.set_start_date(self.ui_start_date.text())
-        # print("Start date Changed:", self.model.start_date)
+        #print("Start date Changed:", self.model.start_date)
 
     def end_date_changed(self):
         self.model.set_end_date(self.ui_end_date.text())
-        # print("End date Changed:", self.model.end_date)
+        #print("End date Changed:", self.model.end_date)
 
     def plot_data(self):
         plt.close('all')  # Close all figures

@@ -43,7 +43,6 @@ class Model(object):
 
     def files_extract_info(self):
         if self.files is not None:
-            print("ff")
             # Extract information from files
             columns = ["path", "date", "model", "process"]
             df_files = pd.DataFrame(self.files)
