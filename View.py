@@ -189,16 +189,17 @@ class Dialog(QDialog):
 
         df_error_counts.plot(kind='bar',title='Errors',ylabel='Frequency [-]',color=color_map)
 
-        ax.set_xticklabels(ax.get_xticklabels(), rotation=20, wrap=True, ha='center', va='center')
+        ax.set_xticklabels(ax.get_xticklabels(), rotation=-20, wrap=True, ha='left', va='center')
         ax.title.set_size(30)
         ax.bar_label(ax.containers[0])
+        fig.align_labels()
 
         fig, ax = plt.subplots(figsize=(12, 5))
         self.model.df_info_errors['model'].value_counts().plot(kind='bar',
                                                                title='Errors by models',
                                                                ylabel='Frequency [-]',
                                                                color=color_map)
-        ax.set_xticklabels(ax.get_xticklabels(), rotation=20)
+        ax.set_xticklabels(ax.get_xticklabels(), rotation=-20)
         ax.title.set_size(30)
         ax.bar_label(ax.containers[0])
 
@@ -207,7 +208,7 @@ class Dialog(QDialog):
                                                                  title='Errors by processes',
                                                                  ylabel='Frequency [-]',
                                                                  color=color_map)
-        ax.set_xticklabels(ax.get_xticklabels(), rotation=20)
+        ax.set_xticklabels(ax.get_xticklabels(), rotation=-20)
         ax.title.set_size(30)
         ax.bar_label(ax.containers[0])
 
