@@ -35,7 +35,6 @@ class Model(object):
         if os.path.isdir(self.path):
             path = os.path.join(self.path, r'Process*\EasyProgram\Production inf\*\ProdLog\*\*.csv')
             self.files = glob.glob(path, recursive=True)
-            print(self.files)
         else:
             self.files = None
 
