@@ -6,6 +6,7 @@
 import glob
 from datetime import datetime
 import pandas as pd
+import os.path
 
 #Morning shift 6:00 - 14:00 (5:45 - 13:45)
 #Afternoon shift 14:00 - 21:59 (13:45 - 21:45)
@@ -13,19 +14,29 @@ import pandas as pd
 
 class Model(object):
     def __init__(self):
+        self.path = "C:\ShareData"
         self.shifts = ["afternoon", "morning", "night"]
+        self.files = None
         self.df_files = None
         self.model_filter = None
         self.process_filter = None
         self.df_process_unique = []
         self.df_model_unique = []
+        self.df_info = None
+        self.df_info_errors = None
 
+    def change_path(self, path):
+        self.path = path
         self.files_find()
         self.files_extract_info()
 
     def files_find(self):
         # Find all csv files in specified path
-        self.files = glob.glob(r"C:\ShareData\Process*\EasyProgram\Production inf\*\ProdLog\*\*.csv", recursive=True)
+        if os.path.isdir(self.path):
+            path = os.path.join(self.path, r'Process*\EasyProgram\Production inf\*\ProdLog\*\*.csv')
+            self.files = glob.glob(path, recursive=True)
+        else:
+            self.files = None
 
     def set_start_date(self, start_date):
         # Set to midnight to show all records from that day
@@ -53,6 +64,10 @@ class Model(object):
             self.df_files = df_files
             self.df_process_unique = self.df_files["process"].unique().tolist()
             self.df_model_unique = self.df_files["model"].unique().tolist()
+        else:
+            self.df_files = None
+            self.df_process_unique = []
+            self.df_model_unique = []
 
     def load(self):
         self.files_extract_info()

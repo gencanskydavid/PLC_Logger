@@ -10,15 +10,43 @@ from PyQt5.QtWidgets import QListWidget
 from PyQt5.QtWidgets import QListWidgetItem
 from PyQt5.QtWidgets import QPushButton
 from PyQt5.QtWidgets import QVBoxLayout
+from PyQt5.QtWidgets import QFileDialog
+from PyQt5.QtWidgets import QLineEdit
 
 from modules import model
 import matplotlib.pyplot as plt
 import pandas as pd
 
 
+class PathLineEdit(QLineEdit):
+
+    def __init__(self, parent):
+        super(PathLineEdit, self).__init__(parent)
+        self.parentWindow = parent
+
+    def mousePressEvent(self, event):
+        selection = self.getDirectory()
+        if selection: # User did not escaped dialog
+            self.setText(selection)
+        # self.parentWindow.mousePressEvent(event)
+
+    def getDirectory(self):
+        return QFileDialog.getExistingDirectory(self, caption="Select a root folder for Logger")
+
+
 class QCheckableListView(QListWidget):
     def __init__(self):
         super().__init__()
+
+    def add_items(self, item_list):
+        for it in item_list:
+            item = QListWidgetItem(it)
+            item.setCheckState(Qt.Checked)
+            self.addItem(item)
+
+    def update_items(self, item_list):
+        self.clear()
+        self.add_items(item_list)
 
     def list_all_unchecked(self):
         unchecked_list = []
@@ -51,7 +79,10 @@ class Dialog(QDialog):
 
         # Model init
         self.model = model.Model()
-        print(self.model.df_process_unique)
+
+        # File path
+        self.ui_path_line = PathLineEdit(self)
+        formLayout.addRow('Root folder:', self.ui_path_line)
 
         # Start Date
         self.ui_start_date = QDateEdit(calendarPopup=True)
@@ -72,10 +103,6 @@ class Dialog(QDialog):
         # Process Filter
         self.ui_list_process = QCheckableListView()
         formLayout.addRow("Process Filter:", self.ui_list_process)
-        for i in self.model.df_process_unique:
-            item = QListWidgetItem(i)
-            item.setCheckState(Qt.Checked)
-            self.ui_list_process.addItem(item)
 
         # Button Select All/Uncheck All
         self.ui_button_process_select = QPushButton('Select All', self)
@@ -87,10 +114,7 @@ class Dialog(QDialog):
         # Model Filter
         self.ui_list_model = QCheckableListView()
         formLayout.addRow("Model Filter:", self.ui_list_model)
-        for i in self.model.df_model_unique:
-            item = QListWidgetItem(i)
-            item.setCheckState(Qt.Checked)
-            self.ui_list_model.addItem(item)
+
 
         # Button Select All/Uncheck All
         self.ui_button_model_select = QPushButton('Select All', self)
@@ -112,6 +136,16 @@ class Dialog(QDialog):
         self.ui_button_load = QPushButton('Load Data', self)
         self.ui_button_load.clicked.connect(self.button_load_click)
         formLayout.addRow(self.ui_button_load)
+
+        # Signals
+        # Path was changed
+        self.ui_path_line.textChanged.connect(self.file_path_edited)
+        self.ui_path_line.setText(self.model.path)
+
+    def file_path_edited(self):
+        self.model.change_path(self.ui_path_line.text())
+        self.ui_list_process.update_items(self.model.df_process_unique)
+        self.ui_list_model.update_items(self.model.df_model_unique)
 
     def button_load_click(self):
         self.model.model_filter = self.ui_list_model.list_all_unchecked()
