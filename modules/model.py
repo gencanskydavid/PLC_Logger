@@ -16,7 +16,7 @@ class Model(object):
     def __init__(self):
         self.path = "C:\ShareData"
         self.shifts = ["afternoon", "morning", "night"]
-        self.files = None
+        self.files = []
         self.df_files = None
         self.model_filter = None
         self.process_filter = None
@@ -35,6 +35,7 @@ class Model(object):
         if os.path.isdir(self.path):
             path = os.path.join(self.path, r'Process*\EasyProgram\Production inf\*\ProdLog\*\*.csv')
             self.files = glob.glob(path, recursive=True)
+            print(self.files)
         else:
             self.files = None
 
@@ -51,7 +52,7 @@ class Model(object):
         #self.files_extract_info()
 
     def files_extract_info(self):
-        if self.files is not None:
+        if self.files:
             # Extract information from files
             columns = ["path", "date", "model", "process"]
             df_files = pd.DataFrame(self.files)
