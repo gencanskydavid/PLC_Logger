@@ -6,7 +6,6 @@
 import glob
 from datetime import datetime
 import pandas as pd
-import numpy as np
 
 #Morning shift 6:00 - 14:00 (5:45 - 13:45)
 #Afternoon shift 14:00 - 21:59 (13:45 - 21:45)
@@ -15,7 +14,6 @@ import numpy as np
 class Model(object):
     def __init__(self):
         self.shifts = ["afternoon", "morning", "night"]
-        #self.plot_colors = np.arrange(100)
         self.df_files = None
         self.model_filter = None
         self.process_filter = None
