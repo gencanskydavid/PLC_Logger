@@ -8,6 +8,8 @@ import pandas as pd
 import os
 from modules.utils import *
 
+PATH = os.path.abspath(os.path.dirname(sys.argv[0]))
+
 #DEFAULT_MODEL = "1AA-SA00533A"
 ENCODING = 'utf-16'
 
@@ -125,8 +127,7 @@ class Info(object):
 
         :return: String
         """
-        script_dir = os.path.dirname(os.path.realpath(__file__))
-        path = f"{script_dir}/Errors/error_p{self.process}.csv"
+        path = f"{PATH}/Errors/error_p{self.process}.csv"
 
         header = ['Index', 'ErrorEng', 'ErrorCz', 'Data4', 'Data5', 'Data6', 'Data7', 'Data8', 'Data9', 'Data10',
                   'Data11']
