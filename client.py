@@ -22,7 +22,11 @@ while True:
         Cmd += '\r'
         Cmd = Cmd.encode(encoding='ascii')
     elif settings.DEVICE == "plc_omron":
-        Cmd = b'\x00\x08\r!'
+        Cmd = b"".join(int.to_bytes(d,
+                                    length=1,
+                                    byteorder="little",
+                                    signed=False)
+                       for d in data)
     else:
         Cmd = b"".join(int.to_bytes(d,
                                     length=2,
