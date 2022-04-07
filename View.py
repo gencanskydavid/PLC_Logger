@@ -24,10 +24,16 @@ class PathLineEdit(QLineEdit):
         super(PathLineEdit, self).__init__(parent)
         self.parentWindow = parent
 
+
     def mousePressEvent(self, event):
         selection = self.getDirectory()
         if selection: # User did not escaped dialog
             self.setText(selection)
+        else:
+            path = self.text()
+            self.clear()
+            self.setText(path)
+
         # self.parentWindow.mousePressEvent(event)
 
     def getDirectory(self):
@@ -143,9 +149,10 @@ class Dialog(QDialog):
         self.ui_path_line.setText(self.model.path)
 
     def file_path_edited(self):
-        self.model.change_path(self.ui_path_line.text())
-        self.ui_list_process.update_items(self.model.df_process_unique)
-        self.ui_list_model.update_items(self.model.df_model_unique)
+        if self.ui_path_line.text():
+            self.model.change_path(self.ui_path_line.text())
+            self.ui_list_process.update_items(self.model.df_process_unique)
+            self.ui_list_model.update_items(self.model.df_model_unique)
 
     def button_load_click(self):
         self.model.model_filter = self.ui_list_model.list_all_unchecked()

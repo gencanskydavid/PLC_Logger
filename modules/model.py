@@ -70,6 +70,7 @@ class Model(object):
             self.df_model_unique = []
 
     def load(self):
+        self.files_find()
         self.files_extract_info()
         #Todo apply filters in one method?
         self.files_filter_date()
