@@ -51,8 +51,14 @@ class QCheckableListView(QListWidget):
             self.addItem(item)
 
     def update_items(self, item_list):
+        # Keeps check state of previous items
+        prev_text = [self.item(i).text() for i in range(self.count())]
+        prev_check = [self.item(i).checkState() for i in range(self.count())]
         self.clear()
-        self.add_items(item_list)
+        for it in item_list:
+            item = QListWidgetItem(it)
+            item.setCheckState(prev_check[prev_text.index(it)] if it in prev_text else Qt.Checked)
+            self.addItem(item)
 
     def list_all_unchecked(self):
         unchecked_list = []
@@ -159,8 +165,9 @@ class Dialog(QDialog):
         self.model.process_filter = self.ui_list_process.list_all_unchecked()
         print("Model filter", self.model.model_filter)
         print("Process filter", self.model.process_filter)
-
         self.model.load()
+        self.ui_list_process.update_items(self.model.df_process_unique)
+        self.ui_list_model.update_items(self.model.df_model_unique)
         self.plot_data()
 
     def start_date_changed(self):
