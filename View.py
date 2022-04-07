@@ -232,6 +232,7 @@ class Dialog(QDialog):
 if __name__ == '__main__':
     try:
         app = QApplication(sys.argv)
+        app.setAttribute(Qt.AA_DisableWindowContextHelpButton)
         dlg = Dialog()
         dlg.show()
         sys.exit(app.exec_())
