@@ -8,8 +8,10 @@
 
 # For example:
 #DEVICE: "plc_omron"
+#PORT: "4050" Port where server will listen
 ############################################
 DEVICE: "plc_omron"
+PORT: 4097
 
 ############################################
 # PROCESS TEXT settings

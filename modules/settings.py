@@ -58,6 +58,13 @@ except KeyError as e:
 except Exception as e:
     raise ConfigError("EVENT_TEXT_DIC setting could not been loaded. Check the config file")
 
+try:
+    PORT = config["PORT"]
+except KeyError as e:
+    raise ConfigError("PORT setting is not defined in config file. Check the config file")
+except Exception as e:
+    raise ConfigError("PORT setting could not been loaded. Check the config file")    
+
 
 print("Config has been successfully loaded.")
 print("")

@@ -8,7 +8,7 @@ from pathlib import Path
 from modules.utils import *
 
 HOST = '0.0.0.0'
-PORT = 50000
+#PORT = 55000
 
 
 class ThreadedServer(object):
@@ -144,5 +144,5 @@ if __name__ == "__main__":
     logging.basicConfig(filename=logger_dir + get_date("file") + '.log', level=logging.DEBUG,
                         format='%(asctime)s %(message)s')
 
-    server = ThreadedServer(HOST, PORT)
+    server = ThreadedServer(HOST, settings.PORT)
     server.listen()
