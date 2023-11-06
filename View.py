@@ -16,6 +16,7 @@ from PyQt5.QtWidgets import QLineEdit
 from modules import model
 import matplotlib.pyplot as plt
 import pandas as pd
+import traceback
 
 
 class PathLineEdit(QLineEdit):
@@ -161,14 +162,17 @@ class Dialog(QDialog):
             self.ui_list_model.update_items(self.model.df_model_unique)
 
     def button_load_click(self):
-        self.model.model_filter = self.ui_list_model.list_all_unchecked()
-        self.model.process_filter = self.ui_list_process.list_all_unchecked()
-        print("Model filter", self.model.model_filter)
-        print("Process filter", self.model.process_filter)
-        self.model.load()
-        self.ui_list_process.update_items(self.model.df_process_unique)
-        self.ui_list_model.update_items(self.model.df_model_unique)
-        self.plot_data()
+        try:
+            self.model.model_filter = self.ui_list_model.list_all_unchecked()
+            self.model.process_filter = self.ui_list_process.list_all_unchecked()
+            print("Model filter", self.model.model_filter)
+            print("Process filter", self.model.process_filter)
+            self.model.load()
+            self.ui_list_process.update_items(self.model.df_process_unique)
+            self.ui_list_model.update_items(self.model.df_model_unique)
+            self.plot_data()
+        except:
+            print (traceback.format_exc())
 
     def start_date_changed(self):
         self.model.set_start_date(self.ui_start_date.text())

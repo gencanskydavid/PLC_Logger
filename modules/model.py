@@ -104,7 +104,7 @@ class Model(object):
         if self.df_files is None:
             return
         dfs = []
-        names = ["date", "event_code", "event_text", "param1", "param2"]
+        names = ["date", "event_code", "event_text", "param1", "param2","param3"]
 
         for row in self.df_files.iterrows():
             path = '\\'.join(row[1]["path"])  # Build path from list
