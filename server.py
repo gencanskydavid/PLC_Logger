@@ -11,7 +11,7 @@ HOST = '0.0.0.0'
 #PORT = 55000
 
 
-class LogginServer(object):
+class LoggingServer(object):
     def __init__(self, host, port):
         """
         Init server
@@ -151,5 +151,5 @@ if __name__ == "__main__":
     icon.run_detached()
     #End of new part#
 
-    server = LogginServer(HOST, settings.PORT)
+    server = LoggingServer(HOST, settings.PORT)
     server.listen()
