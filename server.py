@@ -11,7 +11,7 @@ HOST = '0.0.0.0'
 #PORT = 55000
 
 
-class ThreadedServer(object):
+class LogginServer(object):
     def __init__(self, host, port):
         """
         Init server
@@ -49,7 +49,8 @@ class ThreadedServer(object):
             try:
                 client, address = self.ServerSocket.accept()
                 # print(f"Connected to: {address[0]}:{address[1]}")
-                threading.Thread(target=self.listen_to_client, args=(client,)).start()
+                self.listen_to_client(client,)
+                #threading.Thread(target=self.listen_to_client, args=(client,)).start()
                 logging.info(f"New connection added {client}")
                 """
                 print(f"Number active of threads: {threading.active_count()}")
@@ -143,6 +144,12 @@ if __name__ == "__main__":
     # Initialization of logging
     logging.basicConfig(filename=logger_dir + get_date("file") + '.log', level=logging.DEBUG,
                         format='%(asctime)s %(message)s')
+    
+    #New part#
+    # In order for the icon to be displayed, you must provide an icon
+    # To finally show you icon, call run
+    icon.run_detached()
+    #End of new part#
 
-    server = ThreadedServer(HOST, settings.PORT)
+    server = LogginServer(HOST, settings.PORT)
     server.listen()

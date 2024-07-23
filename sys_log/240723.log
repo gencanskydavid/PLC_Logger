@@ -1,0 +1,395 @@
+2024-07-23 10:55:19,261 Socket was bound 4097
+2024-07-23 10:55:19,261 Waiting for connection
+2024-07-23 12:02:04,242 Importing BlpImagePlugin
+2024-07-23 12:02:04,242 Importing BmpImagePlugin
+2024-07-23 12:02:04,243 Importing BufrStubImagePlugin
+2024-07-23 12:02:04,243 Importing CurImagePlugin
+2024-07-23 12:02:04,244 Importing DcxImagePlugin
+2024-07-23 12:02:04,245 Importing DdsImagePlugin
+2024-07-23 12:02:04,248 Importing EpsImagePlugin
+2024-07-23 12:02:04,249 Importing FitsImagePlugin
+2024-07-23 12:02:04,250 Importing FliImagePlugin
+2024-07-23 12:02:04,251 Importing FpxImagePlugin
+2024-07-23 12:02:04,252 Image: failed to import FpxImagePlugin: No module named 'olefile'
+2024-07-23 12:02:04,252 Importing FtexImagePlugin
+2024-07-23 12:02:04,253 Importing GbrImagePlugin
+2024-07-23 12:02:04,254 Importing GifImagePlugin
+2024-07-23 12:02:04,254 Importing GribStubImagePlugin
+2024-07-23 12:02:04,254 Importing Hdf5StubImagePlugin
+2024-07-23 12:02:04,255 Importing IcnsImagePlugin
+2024-07-23 12:02:04,257 Importing IcoImagePlugin
+2024-07-23 12:02:04,258 Importing ImImagePlugin
+2024-07-23 12:02:04,259 Importing ImtImagePlugin
+2024-07-23 12:02:04,260 Importing IptcImagePlugin
+2024-07-23 12:02:04,261 Importing JpegImagePlugin
+2024-07-23 12:02:04,261 Importing Jpeg2KImagePlugin
+2024-07-23 12:02:04,261 Importing McIdasImagePlugin
+2024-07-23 12:02:04,261 Importing MicImagePlugin
+2024-07-23 12:02:04,262 Image: failed to import MicImagePlugin: No module named 'olefile'
+2024-07-23 12:02:04,262 Importing MpegImagePlugin
+2024-07-23 12:02:04,264 Importing MpoImagePlugin
+2024-07-23 12:02:04,267 Importing MspImagePlugin
+2024-07-23 12:02:04,267 Importing PalmImagePlugin
+2024-07-23 12:02:04,269 Importing PcdImagePlugin
+2024-07-23 12:02:04,269 Importing PcxImagePlugin
+2024-07-23 12:02:04,269 Importing PdfImagePlugin
+2024-07-23 12:02:04,272 Importing PixarImagePlugin
+2024-07-23 12:02:04,272 Importing PngImagePlugin
+2024-07-23 12:02:04,272 Importing PpmImagePlugin
+2024-07-23 12:02:04,272 Importing PsdImagePlugin
+2024-07-23 12:02:04,272 Importing QoiImagePlugin
+2024-07-23 12:02:04,277 Importing SgiImagePlugin
+2024-07-23 12:02:04,277 Importing SpiderImagePlugin
+2024-07-23 12:02:04,277 Importing SunImagePlugin
+2024-07-23 12:02:04,277 Importing TgaImagePlugin
+2024-07-23 12:02:04,280 Importing TiffImagePlugin
+2024-07-23 12:02:04,280 Importing WebPImagePlugin
+2024-07-23 12:02:04,284 Importing WmfImagePlugin
+2024-07-23 12:02:04,284 Importing XbmImagePlugin
+2024-07-23 12:02:04,293 Importing XpmImagePlugin
+2024-07-23 12:02:04,293 Importing XVThumbImagePlugin
+2024-07-23 12:03:48,161 Socket was bound 4097
+2024-07-23 12:03:48,163 Waiting for connection
+2024-07-23 12:03:48,176 Importing BlpImagePlugin
+2024-07-23 12:03:48,176 Importing BmpImagePlugin
+2024-07-23 12:03:48,176 Importing BufrStubImagePlugin
+2024-07-23 12:03:48,176 Importing CurImagePlugin
+2024-07-23 12:03:48,176 Importing DcxImagePlugin
+2024-07-23 12:03:48,179 Importing DdsImagePlugin
+2024-07-23 12:03:48,181 Importing EpsImagePlugin
+2024-07-23 12:03:48,181 Importing FitsImagePlugin
+2024-07-23 12:03:48,181 Importing FliImagePlugin
+2024-07-23 12:03:48,181 Importing FpxImagePlugin
+2024-07-23 12:03:48,181 Image: failed to import FpxImagePlugin: No module named 'olefile'
+2024-07-23 12:03:48,181 Importing FtexImagePlugin
+2024-07-23 12:03:48,181 Importing GbrImagePlugin
+2024-07-23 12:03:48,181 Importing GifImagePlugin
+2024-07-23 12:03:48,181 Importing GribStubImagePlugin
+2024-07-23 12:03:48,181 Importing Hdf5StubImagePlugin
+2024-07-23 12:03:48,181 Importing IcnsImagePlugin
+2024-07-23 12:03:48,181 Importing IcoImagePlugin
+2024-07-23 12:03:48,181 Importing ImImagePlugin
+2024-07-23 12:03:48,181 Importing ImtImagePlugin
+2024-07-23 12:03:48,181 Importing IptcImagePlugin
+2024-07-23 12:03:48,181 Importing JpegImagePlugin
+2024-07-23 12:03:48,181 Importing Jpeg2KImagePlugin
+2024-07-23 12:03:48,181 Importing McIdasImagePlugin
+2024-07-23 12:03:48,181 Importing MicImagePlugin
+2024-07-23 12:03:48,181 Image: failed to import MicImagePlugin: No module named 'olefile'
+2024-07-23 12:03:48,181 Importing MpegImagePlugin
+2024-07-23 12:03:48,181 Importing MpoImagePlugin
+2024-07-23 12:03:48,181 Importing MspImagePlugin
+2024-07-23 12:03:48,181 Importing PalmImagePlugin
+2024-07-23 12:03:48,195 Importing PcdImagePlugin
+2024-07-23 12:03:48,195 Importing PcxImagePlugin
+2024-07-23 12:03:48,195 Importing PdfImagePlugin
+2024-07-23 12:03:48,199 Importing PixarImagePlugin
+2024-07-23 12:03:48,199 Importing PngImagePlugin
+2024-07-23 12:03:48,199 Importing PpmImagePlugin
+2024-07-23 12:03:48,199 Importing PsdImagePlugin
+2024-07-23 12:03:48,202 Importing QoiImagePlugin
+2024-07-23 12:03:48,202 Importing SgiImagePlugin
+2024-07-23 12:03:48,202 Importing SpiderImagePlugin
+2024-07-23 12:03:48,203 Importing SunImagePlugin
+2024-07-23 12:03:48,203 Importing TgaImagePlugin
+2024-07-23 12:03:48,203 Importing TiffImagePlugin
+2024-07-23 12:03:48,203 Importing WebPImagePlugin
+2024-07-23 12:03:48,203 Importing WmfImagePlugin
+2024-07-23 12:03:48,203 Importing XbmImagePlugin
+2024-07-23 12:03:48,203 Importing XpmImagePlugin
+2024-07-23 12:03:48,203 Importing XVThumbImagePlugin
+2024-07-23 14:12:54,940 Socket was bound 4097
+2024-07-23 14:12:54,940 Waiting for connection
+2024-07-23 14:12:54,956 Importing BlpImagePlugin
+2024-07-23 14:12:54,956 Importing BmpImagePlugin
+2024-07-23 14:12:54,956 Importing BufrStubImagePlugin
+2024-07-23 14:12:54,956 Importing CurImagePlugin
+2024-07-23 14:12:54,956 Importing DcxImagePlugin
+2024-07-23 14:12:54,958 Importing DdsImagePlugin
+2024-07-23 14:12:54,958 Importing EpsImagePlugin
+2024-07-23 14:12:54,958 Importing FitsImagePlugin
+2024-07-23 14:12:54,958 Importing FliImagePlugin
+2024-07-23 14:12:54,958 Importing FpxImagePlugin
+2024-07-23 14:12:54,958 Image: failed to import FpxImagePlugin: No module named 'olefile'
+2024-07-23 14:12:54,958 Importing FtexImagePlugin
+2024-07-23 14:12:54,958 Importing GbrImagePlugin
+2024-07-23 14:12:54,958 Importing GifImagePlugin
+2024-07-23 14:12:54,958 Importing GribStubImagePlugin
+2024-07-23 14:12:54,958 Importing Hdf5StubImagePlugin
+2024-07-23 14:12:54,958 Importing IcnsImagePlugin
+2024-07-23 14:12:54,967 Importing IcoImagePlugin
+2024-07-23 14:12:54,967 Importing ImImagePlugin
+2024-07-23 14:12:54,968 Importing ImtImagePlugin
+2024-07-23 14:12:54,968 Importing IptcImagePlugin
+2024-07-23 14:12:54,969 Importing JpegImagePlugin
+2024-07-23 14:12:54,969 Importing Jpeg2KImagePlugin
+2024-07-23 14:12:54,969 Importing McIdasImagePlugin
+2024-07-23 14:12:54,969 Importing MicImagePlugin
+2024-07-23 14:12:54,970 Image: failed to import MicImagePlugin: No module named 'olefile'
+2024-07-23 14:12:54,970 Importing MpegImagePlugin
+2024-07-23 14:12:54,970 Importing MpoImagePlugin
+2024-07-23 14:12:54,973 Importing MspImagePlugin
+2024-07-23 14:12:54,973 Importing PalmImagePlugin
+2024-07-23 14:12:54,975 Importing PcdImagePlugin
+2024-07-23 14:12:54,975 Importing PcxImagePlugin
+2024-07-23 14:12:54,975 Importing PdfImagePlugin
+2024-07-23 14:12:54,975 Importing PixarImagePlugin
+2024-07-23 14:12:54,975 Importing PngImagePlugin
+2024-07-23 14:12:54,975 Importing PpmImagePlugin
+2024-07-23 14:12:54,975 Importing PsdImagePlugin
+2024-07-23 14:12:54,975 Importing QoiImagePlugin
+2024-07-23 14:12:54,975 Importing SgiImagePlugin
+2024-07-23 14:12:54,975 Importing SpiderImagePlugin
+2024-07-23 14:12:54,975 Importing SunImagePlugin
+2024-07-23 14:12:54,975 Importing TgaImagePlugin
+2024-07-23 14:12:54,975 Importing TiffImagePlugin
+2024-07-23 14:12:54,975 Importing WebPImagePlugin
+2024-07-23 14:12:54,984 Importing WmfImagePlugin
+2024-07-23 14:12:54,985 Importing XbmImagePlugin
+2024-07-23 14:12:54,986 Importing XpmImagePlugin
+2024-07-23 14:12:54,987 Importing XVThumbImagePlugin
+2024-07-23 14:15:42,027 Socket was bound 4097
+2024-07-23 14:15:42,027 Waiting for connection
+2024-07-23 14:15:42,042 Importing BlpImagePlugin
+2024-07-23 14:15:42,042 Importing BmpImagePlugin
+2024-07-23 14:15:42,042 Importing BufrStubImagePlugin
+2024-07-23 14:15:42,042 Importing CurImagePlugin
+2024-07-23 14:15:42,042 Importing DcxImagePlugin
+2024-07-23 14:15:42,042 Importing DdsImagePlugin
+2024-07-23 14:15:42,046 Importing EpsImagePlugin
+2024-07-23 14:15:42,046 Importing FitsImagePlugin
+2024-07-23 14:15:42,046 Importing FliImagePlugin
+2024-07-23 14:15:42,046 Importing FpxImagePlugin
+2024-07-23 14:15:42,046 Image: failed to import FpxImagePlugin: No module named 'olefile'
+2024-07-23 14:15:42,046 Importing FtexImagePlugin
+2024-07-23 14:15:42,046 Importing GbrImagePlugin
+2024-07-23 14:15:42,046 Importing GifImagePlugin
+2024-07-23 14:15:42,046 Importing GribStubImagePlugin
+2024-07-23 14:15:42,046 Importing Hdf5StubImagePlugin
+2024-07-23 14:15:42,046 Importing IcnsImagePlugin
+2024-07-23 14:15:42,046 Importing IcoImagePlugin
+2024-07-23 14:15:42,046 Importing ImImagePlugin
+2024-07-23 14:15:42,046 Importing ImtImagePlugin
+2024-07-23 14:15:42,046 Importing IptcImagePlugin
+2024-07-23 14:15:42,046 Importing JpegImagePlugin
+2024-07-23 14:15:42,046 Importing Jpeg2KImagePlugin
+2024-07-23 14:15:42,046 Importing McIdasImagePlugin
+2024-07-23 14:15:42,046 Importing MicImagePlugin
+2024-07-23 14:15:42,046 Image: failed to import MicImagePlugin: No module named 'olefile'
+2024-07-23 14:15:42,046 Importing MpegImagePlugin
+2024-07-23 14:15:42,055 Importing MpoImagePlugin
+2024-07-23 14:15:42,058 Importing MspImagePlugin
+2024-07-23 14:15:42,059 Importing PalmImagePlugin
+2024-07-23 14:15:42,059 Importing PcdImagePlugin
+2024-07-23 14:15:42,060 Importing PcxImagePlugin
+2024-07-23 14:15:42,060 Importing PdfImagePlugin
+2024-07-23 14:15:42,064 Importing PixarImagePlugin
+2024-07-23 14:15:42,064 Importing PngImagePlugin
+2024-07-23 14:15:42,064 Importing PpmImagePlugin
+2024-07-23 14:15:42,064 Importing PsdImagePlugin
+2024-07-23 14:15:42,065 Importing QoiImagePlugin
+2024-07-23 14:15:42,065 Importing SgiImagePlugin
+2024-07-23 14:15:42,065 Importing SpiderImagePlugin
+2024-07-23 14:15:42,067 Importing SunImagePlugin
+2024-07-23 14:15:42,067 Importing TgaImagePlugin
+2024-07-23 14:15:42,068 Importing TiffImagePlugin
+2024-07-23 14:15:42,068 Importing WebPImagePlugin
+2024-07-23 14:15:42,068 Importing WmfImagePlugin
+2024-07-23 14:15:42,068 Importing XbmImagePlugin
+2024-07-23 14:15:42,068 Importing XpmImagePlugin
+2024-07-23 14:15:42,068 Importing XVThumbImagePlugin
+2024-07-23 14:19:05,866 Socket was bound 4097
+2024-07-23 14:19:05,866 Waiting for connection
+2024-07-23 14:19:05,879 Importing BlpImagePlugin
+2024-07-23 14:19:05,879 Importing BmpImagePlugin
+2024-07-23 14:19:05,879 Importing BufrStubImagePlugin
+2024-07-23 14:19:05,879 Importing CurImagePlugin
+2024-07-23 14:19:05,879 Importing DcxImagePlugin
+2024-07-23 14:19:05,879 Importing DdsImagePlugin
+2024-07-23 14:19:05,879 Importing EpsImagePlugin
+2024-07-23 14:19:05,888 Importing FitsImagePlugin
+2024-07-23 14:19:05,888 Importing FliImagePlugin
+2024-07-23 14:19:05,889 Importing FpxImagePlugin
+2024-07-23 14:19:05,889 Image: failed to import FpxImagePlugin: No module named 'olefile'
+2024-07-23 14:19:05,889 Importing FtexImagePlugin
+2024-07-23 14:19:05,889 Importing GbrImagePlugin
+2024-07-23 14:19:05,890 Importing GifImagePlugin
+2024-07-23 14:19:05,890 Importing GribStubImagePlugin
+2024-07-23 14:19:05,891 Importing Hdf5StubImagePlugin
+2024-07-23 14:19:05,891 Importing IcnsImagePlugin
+2024-07-23 14:19:05,891 Importing IcoImagePlugin
+2024-07-23 14:19:05,891 Importing ImImagePlugin
+2024-07-23 14:19:05,891 Importing ImtImagePlugin
+2024-07-23 14:19:05,891 Importing IptcImagePlugin
+2024-07-23 14:19:05,891 Importing JpegImagePlugin
+2024-07-23 14:19:05,891 Importing Jpeg2KImagePlugin
+2024-07-23 14:19:05,891 Importing McIdasImagePlugin
+2024-07-23 14:19:05,891 Importing MicImagePlugin
+2024-07-23 14:19:05,891 Image: failed to import MicImagePlugin: No module named 'olefile'
+2024-07-23 14:19:05,891 Importing MpegImagePlugin
+2024-07-23 14:19:05,891 Importing MpoImagePlugin
+2024-07-23 14:19:05,891 Importing MspImagePlugin
+2024-07-23 14:19:05,891 Importing PalmImagePlugin
+2024-07-23 14:19:05,891 Importing PcdImagePlugin
+2024-07-23 14:19:05,891 Importing PcxImagePlugin
+2024-07-23 14:19:05,891 Importing PdfImagePlugin
+2024-07-23 14:19:05,891 Importing PixarImagePlugin
+2024-07-23 14:19:05,904 Importing PngImagePlugin
+2024-07-23 14:19:05,904 Importing PpmImagePlugin
+2024-07-23 14:19:05,904 Importing PsdImagePlugin
+2024-07-23 14:19:05,906 Importing QoiImagePlugin
+2024-07-23 14:19:05,906 Importing SgiImagePlugin
+2024-07-23 14:19:05,907 Importing SpiderImagePlugin
+2024-07-23 14:19:05,907 Importing SunImagePlugin
+2024-07-23 14:19:05,907 Importing TgaImagePlugin
+2024-07-23 14:19:05,908 Importing TiffImagePlugin
+2024-07-23 14:19:05,908 Importing WebPImagePlugin
+2024-07-23 14:19:05,909 Importing WmfImagePlugin
+2024-07-23 14:19:05,909 Importing XbmImagePlugin
+2024-07-23 14:19:05,910 Importing XpmImagePlugin
+2024-07-23 14:19:05,911 Importing XVThumbImagePlugin
+2024-07-23 14:19:10,005 An error occurred when calling message handler
+Traceback (most recent call last):
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_base.py", line 328, in inner
+    callback(self)
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\utils.py", line 69, in on_quit
+    sys.exit(1)
+SystemExit: 1
+2024-07-23 14:19:13,853 An error occurred when calling message handler
+Traceback (most recent call last):
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_base.py", line 328, in inner
+    callback(self)
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\utils.py", line 69, in on_quit
+    sys.exit(1)
+SystemExit: 1
+2024-07-23 14:22:37,558 Socket was bound 4097
+2024-07-23 14:22:37,560 Waiting for connection
+2024-07-23 14:22:37,574 Importing BlpImagePlugin
+2024-07-23 14:22:37,574 Importing BmpImagePlugin
+2024-07-23 14:22:37,574 Importing BufrStubImagePlugin
+2024-07-23 14:22:37,574 Importing CurImagePlugin
+2024-07-23 14:22:37,576 Importing DcxImagePlugin
+2024-07-23 14:22:37,576 Importing DdsImagePlugin
+2024-07-23 14:22:37,579 Importing EpsImagePlugin
+2024-07-23 14:22:37,579 Importing FitsImagePlugin
+2024-07-23 14:22:37,579 Importing FliImagePlugin
+2024-07-23 14:22:37,582 Importing FpxImagePlugin
+2024-07-23 14:22:37,583 Image: failed to import FpxImagePlugin: No module named 'olefile'
+2024-07-23 14:22:37,583 Importing FtexImagePlugin
+2024-07-23 14:22:37,583 Importing GbrImagePlugin
+2024-07-23 14:22:37,583 Importing GifImagePlugin
+2024-07-23 14:22:37,583 Importing GribStubImagePlugin
+2024-07-23 14:22:37,584 Importing Hdf5StubImagePlugin
+2024-07-23 14:22:37,584 Importing IcnsImagePlugin
+2024-07-23 14:22:37,585 Importing IcoImagePlugin
+2024-07-23 14:22:37,587 Importing ImImagePlugin
+2024-07-23 14:22:37,587 Importing ImtImagePlugin
+2024-07-23 14:22:37,588 Importing IptcImagePlugin
+2024-07-23 14:22:37,588 Importing JpegImagePlugin
+2024-07-23 14:22:37,588 Importing Jpeg2KImagePlugin
+2024-07-23 14:22:37,588 Importing McIdasImagePlugin
+2024-07-23 14:22:37,589 Importing MicImagePlugin
+2024-07-23 14:22:37,589 Image: failed to import MicImagePlugin: No module named 'olefile'
+2024-07-23 14:22:37,589 Importing MpegImagePlugin
+2024-07-23 14:22:37,589 Importing MpoImagePlugin
+2024-07-23 14:22:37,593 Importing MspImagePlugin
+2024-07-23 14:22:37,593 Importing PalmImagePlugin
+2024-07-23 14:22:37,593 Importing PcdImagePlugin
+2024-07-23 14:22:37,595 Importing PcxImagePlugin
+2024-07-23 14:22:37,595 Importing PdfImagePlugin
+2024-07-23 14:22:37,600 Importing PixarImagePlugin
+2024-07-23 14:22:37,600 Importing PngImagePlugin
+2024-07-23 14:22:37,600 Importing PpmImagePlugin
+2024-07-23 14:22:37,600 Importing PsdImagePlugin
+2024-07-23 14:22:37,602 Importing QoiImagePlugin
+2024-07-23 14:22:37,602 Importing SgiImagePlugin
+2024-07-23 14:22:37,602 Importing SpiderImagePlugin
+2024-07-23 14:22:37,602 Importing SunImagePlugin
+2024-07-23 14:22:37,604 Importing TgaImagePlugin
+2024-07-23 14:22:37,604 Importing TiffImagePlugin
+2024-07-23 14:22:37,604 Importing WebPImagePlugin
+2024-07-23 14:22:37,605 Importing WmfImagePlugin
+2024-07-23 14:22:37,606 Importing XbmImagePlugin
+2024-07-23 14:22:37,606 Importing XpmImagePlugin
+2024-07-23 14:22:37,607 Importing XVThumbImagePlugin
+2024-07-23 14:22:40,300 An error occurred when calling message handler
+Traceback (most recent call last):
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_base.py", line 328, in inner
+    callback(self)
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\utils.py", line 70, in on_quit
+    sys.exit("Application quited!")
+SystemExit: Application quited!
+2024-07-23 15:06:17,703 Socket was bound 4097
+2024-07-23 15:06:17,704 Waiting for connection
+2024-07-23 15:06:17,717 Importing BlpImagePlugin
+2024-07-23 15:06:17,717 Importing BmpImagePlugin
+2024-07-23 15:06:17,717 Importing BufrStubImagePlugin
+2024-07-23 15:06:17,717 Importing CurImagePlugin
+2024-07-23 15:06:17,717 Importing DcxImagePlugin
+2024-07-23 15:06:17,717 Importing DdsImagePlugin
+2024-07-23 15:06:17,722 Importing EpsImagePlugin
+2024-07-23 15:06:17,722 Importing FitsImagePlugin
+2024-07-23 15:06:17,722 Importing FliImagePlugin
+2024-07-23 15:06:17,723 Importing FpxImagePlugin
+2024-07-23 15:06:17,723 Image: failed to import FpxImagePlugin: No module named 'olefile'
+2024-07-23 15:06:17,723 Importing FtexImagePlugin
+2024-07-23 15:06:17,723 Importing GbrImagePlugin
+2024-07-23 15:06:17,723 Importing GifImagePlugin
+2024-07-23 15:06:17,723 Importing GribStubImagePlugin
+2024-07-23 15:06:17,723 Importing Hdf5StubImagePlugin
+2024-07-23 15:06:17,723 Importing IcnsImagePlugin
+2024-07-23 15:06:17,723 Importing IcoImagePlugin
+2024-07-23 15:06:17,723 Importing ImImagePlugin
+2024-07-23 15:06:17,723 Importing ImtImagePlugin
+2024-07-23 15:06:17,723 Importing IptcImagePlugin
+2024-07-23 15:06:17,723 Importing JpegImagePlugin
+2024-07-23 15:06:17,723 Importing Jpeg2KImagePlugin
+2024-07-23 15:06:17,723 Importing McIdasImagePlugin
+2024-07-23 15:06:17,723 Importing MicImagePlugin
+2024-07-23 15:06:17,723 Image: failed to import MicImagePlugin: No module named 'olefile'
+2024-07-23 15:06:17,723 Importing MpegImagePlugin
+2024-07-23 15:06:17,723 Importing MpoImagePlugin
+2024-07-23 15:06:17,723 Importing MspImagePlugin
+2024-07-23 15:06:17,723 Importing PalmImagePlugin
+2024-07-23 15:06:17,723 Importing PcdImagePlugin
+2024-07-23 15:06:17,723 Importing PcxImagePlugin
+2024-07-23 15:06:17,723 Importing PdfImagePlugin
+2024-07-23 15:06:17,739 Importing PixarImagePlugin
+2024-07-23 15:06:17,739 Importing PngImagePlugin
+2024-07-23 15:06:17,739 Importing PpmImagePlugin
+2024-07-23 15:06:17,739 Importing PsdImagePlugin
+2024-07-23 15:06:17,741 Importing QoiImagePlugin
+2024-07-23 15:06:17,741 Importing SgiImagePlugin
+2024-07-23 15:06:17,742 Importing SpiderImagePlugin
+2024-07-23 15:06:17,742 Importing SunImagePlugin
+2024-07-23 15:06:17,742 Importing TgaImagePlugin
+2024-07-23 15:06:17,743 Importing TiffImagePlugin
+2024-07-23 15:06:17,743 Importing WebPImagePlugin
+2024-07-23 15:06:17,745 Importing WmfImagePlugin
+2024-07-23 15:06:17,745 Importing XbmImagePlugin
+2024-07-23 15:06:17,745 Importing XpmImagePlugin
+2024-07-23 15:06:17,745 Importing XVThumbImagePlugin
