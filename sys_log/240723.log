@@ -393,3 +393,328 @@ SystemExit: Application quited!
 2024-07-23 15:06:17,745 Importing XbmImagePlugin
 2024-07-23 15:06:17,745 Importing XpmImagePlugin
 2024-07-23 15:06:17,745 Importing XVThumbImagePlugin
+2024-07-23 15:26:17,670 Socket was bound 4097
+2024-07-23 15:26:17,671 Waiting for connection
+2024-07-23 15:26:17,671 Importing BlpImagePlugin
+2024-07-23 15:26:17,671 Importing BmpImagePlugin
+2024-07-23 15:26:17,671 Importing BufrStubImagePlugin
+2024-07-23 15:26:17,671 Importing CurImagePlugin
+2024-07-23 15:26:17,671 Importing DcxImagePlugin
+2024-07-23 15:26:17,686 Importing DdsImagePlugin
+2024-07-23 15:26:17,688 Importing EpsImagePlugin
+2024-07-23 15:26:17,689 Importing FitsImagePlugin
+2024-07-23 15:26:17,689 Importing FliImagePlugin
+2024-07-23 15:26:17,689 Importing FpxImagePlugin
+2024-07-23 15:26:17,691 Image: failed to import FpxImagePlugin: No module named 'olefile'
+2024-07-23 15:26:17,691 Importing FtexImagePlugin
+2024-07-23 15:26:17,692 Importing GbrImagePlugin
+2024-07-23 15:26:17,692 Importing GifImagePlugin
+2024-07-23 15:26:17,692 Importing GribStubImagePlugin
+2024-07-23 15:26:17,692 Importing Hdf5StubImagePlugin
+2024-07-23 15:26:17,692 Importing IcnsImagePlugin
+2024-07-23 15:26:17,692 Importing IcoImagePlugin
+2024-07-23 15:26:17,692 Importing ImImagePlugin
+2024-07-23 15:26:17,692 Importing ImtImagePlugin
+2024-07-23 15:26:17,692 Importing IptcImagePlugin
+2024-07-23 15:26:17,692 Importing JpegImagePlugin
+2024-07-23 15:26:17,692 Importing Jpeg2KImagePlugin
+2024-07-23 15:26:17,692 Importing McIdasImagePlugin
+2024-07-23 15:26:17,692 Importing MicImagePlugin
+2024-07-23 15:26:17,692 Image: failed to import MicImagePlugin: No module named 'olefile'
+2024-07-23 15:26:17,692 Importing MpegImagePlugin
+2024-07-23 15:26:17,692 Importing MpoImagePlugin
+2024-07-23 15:26:17,692 Importing MspImagePlugin
+2024-07-23 15:26:17,692 Importing PalmImagePlugin
+2024-07-23 15:26:17,702 Importing PcdImagePlugin
+2024-07-23 15:26:17,702 Importing PcxImagePlugin
+2024-07-23 15:26:17,702 Importing PdfImagePlugin
+2024-07-23 15:26:17,707 Importing PixarImagePlugin
+2024-07-23 15:26:17,707 Importing PngImagePlugin
+2024-07-23 15:26:17,707 Importing PpmImagePlugin
+2024-07-23 15:26:17,707 Importing PsdImagePlugin
+2024-07-23 15:26:17,708 Importing QoiImagePlugin
+2024-07-23 15:26:17,709 Importing SgiImagePlugin
+2024-07-23 15:26:17,709 Importing SpiderImagePlugin
+2024-07-23 15:26:17,709 Importing SunImagePlugin
+2024-07-23 15:26:17,709 Importing TgaImagePlugin
+2024-07-23 15:26:17,709 Importing TiffImagePlugin
+2024-07-23 15:26:17,709 Importing WebPImagePlugin
+2024-07-23 15:26:17,709 Importing WmfImagePlugin
+2024-07-23 15:26:17,709 Importing XbmImagePlugin
+2024-07-23 15:26:17,709 Importing XpmImagePlugin
+2024-07-23 15:26:17,709 Importing XVThumbImagePlugin
+2024-07-23 15:26:20,799 An error occurred when calling message handler
+Traceback (most recent call last):
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_base.py", line 328, in inner
+    callback(self)
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\utils.py", line 71, in on_quit
+    sys.exit("Application quited!")
+SystemExit: Application quited!
+2024-07-23 15:27:20,218 Socket was bound 4097
+2024-07-23 15:27:20,218 Waiting for connection
+2024-07-23 15:27:20,220 Importing BlpImagePlugin
+2024-07-23 15:27:20,234 Importing BmpImagePlugin
+2024-07-23 15:27:20,234 Importing BufrStubImagePlugin
+2024-07-23 15:27:20,234 Importing CurImagePlugin
+2024-07-23 15:27:20,235 Importing DcxImagePlugin
+2024-07-23 15:27:20,235 Importing DdsImagePlugin
+2024-07-23 15:27:20,235 Importing EpsImagePlugin
+2024-07-23 15:27:20,235 Importing FitsImagePlugin
+2024-07-23 15:27:20,235 Importing FliImagePlugin
+2024-07-23 15:27:20,235 Importing FpxImagePlugin
+2024-07-23 15:27:20,235 Image: failed to import FpxImagePlugin: No module named 'olefile'
+2024-07-23 15:27:20,235 Importing FtexImagePlugin
+2024-07-23 15:27:20,235 Importing GbrImagePlugin
+2024-07-23 15:27:20,235 Importing GifImagePlugin
+2024-07-23 15:27:20,235 Importing GribStubImagePlugin
+2024-07-23 15:27:20,235 Importing Hdf5StubImagePlugin
+2024-07-23 15:27:20,235 Importing IcnsImagePlugin
+2024-07-23 15:27:20,235 Importing IcoImagePlugin
+2024-07-23 15:27:20,235 Importing ImImagePlugin
+2024-07-23 15:27:20,235 Importing ImtImagePlugin
+2024-07-23 15:27:20,235 Importing IptcImagePlugin
+2024-07-23 15:27:20,235 Importing JpegImagePlugin
+2024-07-23 15:27:20,235 Importing Jpeg2KImagePlugin
+2024-07-23 15:27:20,235 Importing McIdasImagePlugin
+2024-07-23 15:27:20,235 Importing MicImagePlugin
+2024-07-23 15:27:20,235 Image: failed to import MicImagePlugin: No module named 'olefile'
+2024-07-23 15:27:20,235 Importing MpegImagePlugin
+2024-07-23 15:27:20,235 Importing MpoImagePlugin
+2024-07-23 15:27:20,250 Importing MspImagePlugin
+2024-07-23 15:27:20,251 Importing PalmImagePlugin
+2024-07-23 15:27:20,252 Importing PcdImagePlugin
+2024-07-23 15:27:20,253 Importing PcxImagePlugin
+2024-07-23 15:27:20,253 Importing PdfImagePlugin
+2024-07-23 15:27:20,256 Importing PixarImagePlugin
+2024-07-23 15:27:20,256 Importing PngImagePlugin
+2024-07-23 15:27:20,256 Importing PpmImagePlugin
+2024-07-23 15:27:20,256 Importing PsdImagePlugin
+2024-07-23 15:27:20,258 Importing QoiImagePlugin
+2024-07-23 15:27:20,258 Importing SgiImagePlugin
+2024-07-23 15:27:20,258 Importing SpiderImagePlugin
+2024-07-23 15:27:20,258 Importing SunImagePlugin
+2024-07-23 15:27:20,258 Importing TgaImagePlugin
+2024-07-23 15:27:20,258 Importing TiffImagePlugin
+2024-07-23 15:27:20,258 Importing WebPImagePlugin
+2024-07-23 15:27:20,258 Importing WmfImagePlugin
+2024-07-23 15:27:20,258 Importing XbmImagePlugin
+2024-07-23 15:27:20,258 Importing XpmImagePlugin
+2024-07-23 15:27:20,258 Importing XVThumbImagePlugin
+2024-07-23 15:27:23,041 An error occurred when calling message handler
+Traceback (most recent call last):
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_base.py", line 328, in inner
+    callback(self)
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\utils.py", line 72, in on_quit
+    sys.exit("Application quited!")
+SystemExit: Application quited!
+2024-07-23 15:29:31,399 Socket was bound 4097
+2024-07-23 15:29:31,399 Waiting for connection
+2024-07-23 15:29:31,420 Importing BlpImagePlugin
+2024-07-23 15:29:31,422 Importing BmpImagePlugin
+2024-07-23 15:29:31,422 Importing BufrStubImagePlugin
+2024-07-23 15:29:31,422 Importing CurImagePlugin
+2024-07-23 15:29:31,422 Importing DcxImagePlugin
+2024-07-23 15:29:31,422 Importing DdsImagePlugin
+2024-07-23 15:29:31,422 Importing EpsImagePlugin
+2024-07-23 15:29:31,422 Importing FitsImagePlugin
+2024-07-23 15:29:31,422 Importing FliImagePlugin
+2024-07-23 15:29:31,422 Importing FpxImagePlugin
+2024-07-23 15:29:31,422 Image: failed to import FpxImagePlugin: No module named 'olefile'
+2024-07-23 15:29:31,422 Importing FtexImagePlugin
+2024-07-23 15:29:31,422 Importing GbrImagePlugin
+2024-07-23 15:29:31,422 Importing GifImagePlugin
+2024-07-23 15:29:31,422 Importing GribStubImagePlugin
+2024-07-23 15:29:31,422 Importing Hdf5StubImagePlugin
+2024-07-23 15:29:31,422 Importing IcnsImagePlugin
+2024-07-23 15:29:31,422 Importing IcoImagePlugin
+2024-07-23 15:29:31,422 Importing ImImagePlugin
+2024-07-23 15:29:31,422 Importing ImtImagePlugin
+2024-07-23 15:29:31,422 Importing IptcImagePlugin
+2024-07-23 15:29:31,433 Importing JpegImagePlugin
+2024-07-23 15:29:31,433 Importing Jpeg2KImagePlugin
+2024-07-23 15:29:31,433 Importing McIdasImagePlugin
+2024-07-23 15:29:31,434 Importing MicImagePlugin
+2024-07-23 15:29:31,434 Image: failed to import MicImagePlugin: No module named 'olefile'
+2024-07-23 15:29:31,434 Importing MpegImagePlugin
+2024-07-23 15:29:31,434 Importing MpoImagePlugin
+2024-07-23 15:29:31,437 Importing MspImagePlugin
+2024-07-23 15:29:31,438 Importing PalmImagePlugin
+2024-07-23 15:29:31,439 Importing PcdImagePlugin
+2024-07-23 15:29:31,439 Importing PcxImagePlugin
+2024-07-23 15:29:31,439 Importing PdfImagePlugin
+2024-07-23 15:29:31,441 Importing PixarImagePlugin
+2024-07-23 15:29:31,441 Importing PngImagePlugin
+2024-07-23 15:29:31,441 Importing PpmImagePlugin
+2024-07-23 15:29:31,441 Importing PsdImagePlugin
+2024-07-23 15:29:31,441 Importing QoiImagePlugin
+2024-07-23 15:29:31,441 Importing SgiImagePlugin
+2024-07-23 15:29:31,441 Importing SpiderImagePlugin
+2024-07-23 15:29:31,441 Importing SunImagePlugin
+2024-07-23 15:29:31,441 Importing TgaImagePlugin
+2024-07-23 15:29:31,441 Importing TiffImagePlugin
+2024-07-23 15:29:31,441 Importing WebPImagePlugin
+2024-07-23 15:29:31,441 Importing WmfImagePlugin
+2024-07-23 15:29:31,441 Importing XbmImagePlugin
+2024-07-23 15:29:31,441 Importing XpmImagePlugin
+2024-07-23 15:29:31,441 Importing XVThumbImagePlugin
+2024-07-23 15:29:35,405 An error occurred when calling message handler
+Traceback (most recent call last):
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_base.py", line 328, in inner
+    callback(self)
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\utils.py", line 72, in on_quit
+    sys.exit("Application quited!")
+SystemExit: Application quited!
+2024-07-23 15:30:07,980 Socket was bound 4097
+2024-07-23 15:30:07,980 Waiting for connection
+2024-07-23 15:30:07,984 Importing BlpImagePlugin
+2024-07-23 15:30:07,984 Importing BmpImagePlugin
+2024-07-23 15:30:07,984 Importing BufrStubImagePlugin
+2024-07-23 15:30:07,984 Importing CurImagePlugin
+2024-07-23 15:30:07,984 Importing DcxImagePlugin
+2024-07-23 15:30:07,984 Importing DdsImagePlugin
+2024-07-23 15:30:07,984 Importing EpsImagePlugin
+2024-07-23 15:30:07,999 Importing FitsImagePlugin
+2024-07-23 15:30:07,999 Importing FliImagePlugin
+2024-07-23 15:30:08,000 Importing FpxImagePlugin
+2024-07-23 15:30:08,000 Image: failed to import FpxImagePlugin: No module named 'olefile'
+2024-07-23 15:30:08,000 Importing FtexImagePlugin
+2024-07-23 15:30:08,000 Importing GbrImagePlugin
+2024-07-23 15:30:08,000 Importing GifImagePlugin
+2024-07-23 15:30:08,000 Importing GribStubImagePlugin
+2024-07-23 15:30:08,000 Importing Hdf5StubImagePlugin
+2024-07-23 15:30:08,000 Importing IcnsImagePlugin
+2024-07-23 15:30:08,000 Importing IcoImagePlugin
+2024-07-23 15:30:08,000 Importing ImImagePlugin
+2024-07-23 15:30:08,000 Importing ImtImagePlugin
+2024-07-23 15:30:08,000 Importing IptcImagePlugin
+2024-07-23 15:30:08,000 Importing JpegImagePlugin
+2024-07-23 15:30:08,000 Importing Jpeg2KImagePlugin
+2024-07-23 15:30:08,000 Importing McIdasImagePlugin
+2024-07-23 15:30:08,000 Importing MicImagePlugin
+2024-07-23 15:30:08,000 Image: failed to import MicImagePlugin: No module named 'olefile'
+2024-07-23 15:30:08,000 Importing MpegImagePlugin
+2024-07-23 15:30:08,000 Importing MpoImagePlugin
+2024-07-23 15:30:08,000 Importing MspImagePlugin
+2024-07-23 15:30:08,000 Importing PalmImagePlugin
+2024-07-23 15:30:08,000 Importing PcdImagePlugin
+2024-07-23 15:30:08,000 Importing PcxImagePlugin
+2024-07-23 15:30:08,000 Importing PdfImagePlugin
+2024-07-23 15:30:08,000 Importing PixarImagePlugin
+2024-07-23 15:30:08,000 Importing PngImagePlugin
+2024-07-23 15:30:08,000 Importing PpmImagePlugin
+2024-07-23 15:30:08,000 Importing PsdImagePlugin
+2024-07-23 15:30:08,017 Importing QoiImagePlugin
+2024-07-23 15:30:08,017 Importing SgiImagePlugin
+2024-07-23 15:30:08,018 Importing SpiderImagePlugin
+2024-07-23 15:30:08,019 Importing SunImagePlugin
+2024-07-23 15:30:08,019 Importing TgaImagePlugin
+2024-07-23 15:30:08,020 Importing TiffImagePlugin
+2024-07-23 15:30:08,020 Importing WebPImagePlugin
+2024-07-23 15:30:08,021 Importing WmfImagePlugin
+2024-07-23 15:30:08,021 Importing XbmImagePlugin
+2024-07-23 15:30:08,022 Importing XpmImagePlugin
+2024-07-23 15:30:08,022 Importing XVThumbImagePlugin
+2024-07-23 15:30:11,128 An error occurred when calling message handler
+Traceback (most recent call last):
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_base.py", line 328, in inner
+    callback(self)
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\utils.py", line 74, in on_quit
+    sys.exit("Application quited!")
+SystemExit: Application quited!
+2024-07-23 15:42:58,629 Socket was bound 4097
+2024-07-23 15:42:58,632 Waiting for connection
+2024-07-23 15:42:58,643 Importing BlpImagePlugin
+2024-07-23 15:42:58,645 Importing BmpImagePlugin
+2024-07-23 15:42:58,645 Importing BufrStubImagePlugin
+2024-07-23 15:42:58,645 Importing CurImagePlugin
+2024-07-23 15:42:58,645 Importing DcxImagePlugin
+2024-07-23 15:42:58,646 Importing DdsImagePlugin
+2024-07-23 15:42:58,646 Importing EpsImagePlugin
+2024-07-23 15:42:58,646 Importing FitsImagePlugin
+2024-07-23 15:42:58,646 Importing FliImagePlugin
+2024-07-23 15:42:58,646 Importing FpxImagePlugin
+2024-07-23 15:42:58,646 Image: failed to import FpxImagePlugin: No module named 'olefile'
+2024-07-23 15:42:58,646 Importing FtexImagePlugin
+2024-07-23 15:42:58,646 Importing GbrImagePlugin
+2024-07-23 15:42:58,646 Importing GifImagePlugin
+2024-07-23 15:42:58,646 Importing GribStubImagePlugin
+2024-07-23 15:42:58,646 Importing Hdf5StubImagePlugin
+2024-07-23 15:42:58,646 Importing IcnsImagePlugin
+2024-07-23 15:42:58,646 Importing IcoImagePlugin
+2024-07-23 15:42:58,646 Importing ImImagePlugin
+2024-07-23 15:42:58,646 Importing ImtImagePlugin
+2024-07-23 15:42:58,646 Importing IptcImagePlugin
+2024-07-23 15:42:58,646 Importing JpegImagePlugin
+2024-07-23 15:42:58,646 Importing Jpeg2KImagePlugin
+2024-07-23 15:42:58,646 Importing McIdasImagePlugin
+2024-07-23 15:42:58,646 Importing MicImagePlugin
+2024-07-23 15:42:58,646 Image: failed to import MicImagePlugin: No module named 'olefile'
+2024-07-23 15:42:58,646 Importing MpegImagePlugin
+2024-07-23 15:42:58,646 Importing MpoImagePlugin
+2024-07-23 15:42:58,662 Importing MspImagePlugin
+2024-07-23 15:42:58,662 Importing PalmImagePlugin
+2024-07-23 15:42:58,663 Importing PcdImagePlugin
+2024-07-23 15:42:58,663 Importing PcxImagePlugin
+2024-07-23 15:42:58,663 Importing PdfImagePlugin
+2024-07-23 15:42:58,667 Importing PixarImagePlugin
+2024-07-23 15:42:58,667 Importing PngImagePlugin
+2024-07-23 15:42:58,667 Importing PpmImagePlugin
+2024-07-23 15:42:58,667 Importing PsdImagePlugin
+2024-07-23 15:42:58,667 Importing QoiImagePlugin
+2024-07-23 15:42:58,667 Importing SgiImagePlugin
+2024-07-23 15:42:58,667 Importing SpiderImagePlugin
+2024-07-23 15:42:58,667 Importing SunImagePlugin
+2024-07-23 15:42:58,667 Importing TgaImagePlugin
+2024-07-23 15:42:58,667 Importing TiffImagePlugin
+2024-07-23 15:42:58,667 Importing WebPImagePlugin
+2024-07-23 15:42:58,667 Importing WmfImagePlugin
+2024-07-23 15:42:58,667 Importing XbmImagePlugin
+2024-07-23 15:42:58,673 Importing XpmImagePlugin
+2024-07-23 15:42:58,674 Importing XVThumbImagePlugin
+2024-07-23 15:43:02,012 An error occurred when calling message handler
+Traceback (most recent call last):
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_win32.py", line 412, in _dispatcher
+    return int(icon._message_handlers.get(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_win32.py", line 224, in _on_notify
+    descriptors[index - 1](self)
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_base.py", line 328, in inner
+    callback(self)
+  File "C:\Program Files\Python312\Lib\site-packages\pystray\_base.py", line 453, in __call__
+    return self._action(icon, self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\utils.py", line 75, in on_quit
+    sys.exit("Application quited!")
+SystemExit: Application quited!

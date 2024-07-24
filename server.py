@@ -6,10 +6,10 @@ import logging
 import os
 from pathlib import Path
 from modules.utils import *
+import ctypes
 
 HOST = '0.0.0.0'
 #PORT = 55000
-
 
 class LoggingServer(object):
     def __init__(self, host, port):
@@ -138,18 +138,22 @@ class LoggingServer(object):
 
 
 if __name__ == "__main__":
+    #New part#
+    
+    # Hide console window if not needed
+    if not settings.SHOW_TERMINAL:
+        ctypes.windll.user32.ShowWindow(ctypes.windll.kernel32.GetConsoleWindow(), 0)
+    
+    #End of new part#
+
     # Create sys_log folder in script directory if it does not exists
     logger_dir = os.path.dirname(os.path.realpath(__file__)) + '/sys_log/'
     Path(logger_dir).mkdir(parents=True, exist_ok=True)
     # Initialization of logging
     logging.basicConfig(filename=logger_dir + get_date("file") + '.log', level=logging.DEBUG,
                         format='%(asctime)s %(message)s')
-    
-    #New part#
-    # In order for the icon to be displayed, you must provide an icon
-    # To finally show you icon, call run
-    icon.run_detached()
-    #End of new part#
 
     server = LoggingServer(HOST, settings.PORT)
     server.listen()
+    
+    systray.shutdown()

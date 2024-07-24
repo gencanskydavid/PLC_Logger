@@ -1,8 +1,9 @@
 import datetime
-import pystray
-from PIL import Image, ImageDraw
-import sys
+import os
+from infi.systray import SysTrayIcon
+import ctypes
 
+global running 
 
 def get_date(mode):
     """
@@ -51,33 +52,12 @@ def binary_string_to_tuple(raw, length, delimiter=None, encoding='ascii'):
     chunks += [0] * (length - len(chunks))  # Fill data to fit specified length with zeros
     return tuple(chunks)
 
-def create_image(width, height, color1, color2):
-    # Generate an image and draw a pattern
-    image = Image.new('RGB', (width, height), color1)
-    dc = ImageDraw.Draw(image)
-    dc.rectangle(
-        (width // 2, 0, width, height // 2),
-        fill=color2)
-    dc.rectangle(
-        (0, height // 2, width // 2, height),
-        fill=color2)
-
-    return image
-
-# Function to exit the application from the system tray
-def on_quit(icon, item):
-    icon.stop()
-    sys.exit("Application quited!")
-    #stop_event.set()
-    #segment_done_event.wait()  # Wait until current segments are done
- 
-
-# Create the system tray icon
-icon = pystray.Icon(
-    "test_icon",
-    create_image(64, 64, 'blue', 'white'),
-    "Test Icon",
-    menu=pystray.Menu(
-        pystray.MenuItem('Quit', on_quit)
-    )
-)
+#New part showing and closing program over icon in system tray(!Windows only!)
+def say_hello(systray):
+    #print ("Hello, World!")
+    ctypes.windll.user32.ShowWindow(ctypes.windll.kernel32.GetConsoleWindow(), 1)
+def on_quit_callback(systray):
+    os._exit(0)
+menu_options = (("Say Hello", None, say_hello),)
+systray = SysTrayIcon("icon.ico", "Example tray icon", menu_options, on_quit=on_quit_callback)
+systray.start()
