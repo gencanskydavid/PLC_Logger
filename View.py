@@ -230,6 +230,16 @@ class Dialog(QDialog):
         ax.title.set_size(30)
         ax.bar_label(ax.containers[0])
 
+        #Production counter test
+        fig, ax = plt.subplots(figsize=(12, 5))
+        self.model.df_info_production['process'].value_counts().plot(kind='bar',
+                                                                 title='Output by processes',
+                                                                 ylabel='Frequency [-]',
+                                                                 color=color_map)
+        ax.set_xticklabels(ax.get_xticklabels(), rotation=-20, wrap=True, ha='left', va='center')
+        ax.title.set_size(30)
+        ax.bar_label(ax.containers[0])
+
         plt.show()
 
 

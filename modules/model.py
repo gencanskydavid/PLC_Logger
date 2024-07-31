@@ -118,6 +118,8 @@ class Model(object):
         if dfs:
             self.df_info = pd.concat(dfs, ignore_index=True)
             self.df_info_errors = self.df_info[(self.df_info ["event_code"] == "E03")]
+            self.df_info_production = self.df_info[(self.df_info ["event_code"] == "E1")]
+
 
 
 
