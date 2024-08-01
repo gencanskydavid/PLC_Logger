@@ -7,24 +7,18 @@ import os
 from pathlib import Path
 from modules.utils import *
 import ctypes
+import tkinter as tk
+from tkinter.scrolledtext import ScrolledText
+import sys
 
 HOST = '0.0.0.0'
-#PORT = 55000
 
 class LoggingServer(object):
     def __init__(self, host, port):
-        """
-        Init server
-
-        :param host: IP address of server
-        :param port: Port number of server
-        """
-
         self.host = host
         self.port = port
         self.ServerSocket = socket.socket()
 
-        # Bind the socket
         try:
             self.ServerSocket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
             self.ServerSocket.bind((host, port))
@@ -34,45 +28,23 @@ class LoggingServer(object):
             print(str(e))
 
     def listen(self):
-        """
-        This function listens for new clients.
-        If a new client is found then a new thread is started.
-        The new thread calls listenClient function.
-
-        :return: None
-        """
-
         print('Waiting for a Connection..')
         logging.info("Waiting for connection")
         self.ServerSocket.listen(5)
         while True:
             try:
                 client, address = self.ServerSocket.accept()
-                # print(f"Connected to: {address[0]}:{address[1]}")
                 self.listen_to_client(client,)
-                #threading.Thread(target=self.listen_to_client, args=(client,)).start()
                 logging.info(f"New connection added {client}")
-                """
-                print(f"Number active of threads: {threading.active_count()}")
-                print(f"List of threads: {threading.enumerate()}")
-                """
             except socket.error as e:
                 print(str(e))
                 time.sleep(2)
                 logging.error(e, exc_info=True)
 
     def listen_to_client(self, connection):
-        """
-        This function runs for each connected client
-        It serves to receive data, process data and send a response back to client
-
-        :param connection: Client's socket
-        :return: None
-        """
-
         while True:
             data = None
-            try:  # Receive data
+            try:
                 data = connection.recv(128)
                 logging.info(f"Received data: {data}, Length of data: {len(data)}")
             except socket.error as e:
@@ -81,39 +53,22 @@ class LoggingServer(object):
                 print("Could not receive data")
                 break
 
-            logging.debug(f"Received data: {data}")
-
-            if not data:  # No data received
+            if not data:
                 logging.error("Data were not received, check data!")
-                logging.debug(f"Given data: {data}")
                 break
 
             reply = int.to_bytes(123, length=6, byteorder='little', signed=False)
-            try:  # Select which machine sent data and decode them
-                # Robot
+            try:
                 if settings.DEVICE == "robot":
-                    # The robot sends a delimiter and it must receive the same delimiter back at the end of the message
                     delimiter = "\r"
                     reply = 'OK' + delimiter
                     reply = reply.encode(encoding='ascii')
                     data = binary_string_to_tuple(data, 4, delimiter)
-
-                # OMRON PLC
                 elif settings.DEVICE == "plc_omron":
                     reply = int.to_bytes(123, length=6, byteorder="little", signed=False)
-                    # Data are in correct format
-
-                # MITSUBISHI/PANASONIC PLC
                 else:
-                    reply = int.to_bytes(123,
-                                         length=6,
-                                         byteorder="little",
-                                         signed=False)
-
-                    data = binary_bytes_to_tuple(data,
-                                                 4,
-                                                 byteorder="little",
-                                                 signed=False)
+                    reply = int.to_bytes(123, length=6, byteorder="little", signed=False)
+                    data = binary_bytes_to_tuple(data, 4, byteorder="little", signed=False)
 
             except Exception as e:
                 logging.error("An unexpected error has happened in utils.py")
@@ -137,23 +92,71 @@ class LoggingServer(object):
         logging.info("Connection was closed")
 
 
+class App:
+    def __init__(self, root):
+        self.root = root
+        self.root.title("Server Log Viewer")
+
+        self.textbox = ScrolledText(root, state='disabled')
+        self.textbox.pack(expand=True, fill='both')
+
+        # Redirect stdout to the textbox
+        self.redirect_stdout()
+
+        # Create sys_log folder in script directory if it does not exists
+        logger_dir = os.path.dirname(os.path.realpath(__file__)) + '/sys_log/'
+        Path(logger_dir).mkdir(parents=True, exist_ok=True)
+
+        # Initialization of logging
+        logging.basicConfig(filename=logger_dir + get_date("file") + '.log', level=logging.DEBUG,
+                            format='%(asctime)s %(message)s')
+
+        def show_textbox(systray):
+            self.root.deiconify()
+
+        def hide_textbox(systray):
+            self.root.withdraw()  # Skryje okno
+
+        # Funkce, která se volá při ukončení aplikace
+        def on_quit_callback(systray):
+            os._exit(0)
+
+        # Menu možnosti pro ikonu v tray
+        menu_options = (
+            ("Show", None, show_textbox),
+            ("Hide", None, hide_textbox),
+        )
+
+        systray = SysTrayIcon("icon.ico", "Example tray icon", menu_options, on_quit=on_quit_callback)
+        systray.start()
+
+        # Automatically start the server when the application starts
+        self.start_server()
+
+    def redirect_stdout(self):
+        def redirector(inputStr):
+            self.textbox.config(state='normal')
+            self.textbox.insert(tk.END, inputStr)
+            self.textbox.config(state='disabled')
+            self.textbox.see(tk.END)
+        sys.stdout.write = redirector
+
+    def start_server(self):
+        self.server = LoggingServer(HOST, settings.PORT)
+        self.server_thread = threading.Thread(target=self.server.listen, daemon=True)
+        self.server_thread.start()
+
+
+def stop_server(self):
+    os._exit(0)
+
+
 if __name__ == "__main__":
-    #New part#
-    
     # Hide console window if not needed
     if not settings.SHOW_TERMINAL:
         ctypes.windll.user32.ShowWindow(ctypes.windll.kernel32.GetConsoleWindow(), 0)
-    
-    #End of new part#
 
-    # Create sys_log folder in script directory if it does not exists
-    logger_dir = os.path.dirname(os.path.realpath(__file__)) + '/sys_log/'
-    Path(logger_dir).mkdir(parents=True, exist_ok=True)
-    # Initialization of logging
-    logging.basicConfig(filename=logger_dir + get_date("file") + '.log', level=logging.DEBUG,
-                        format='%(asctime)s %(message)s')
-
-    server = LoggingServer(HOST, settings.PORT)
-    server.listen()
-    
-    systray.shutdown()
+    # Start Tkinter application
+    root = tk.Tk()
+    app = App(root)
+    root.mainloop()
