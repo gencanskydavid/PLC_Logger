@@ -103,7 +103,7 @@ class App:
         # Redirect stdout to the textbox
         self.redirect_stdout()
 
-        # Create sys_log folder in script directory if it does not exists
+        # Create sys_log folder in script directory if it does not exist
         logger_dir = os.path.dirname(os.path.realpath(__file__)) + '/sys_log/'
         Path(logger_dir).mkdir(parents=True, exist_ok=True)
 
@@ -115,13 +115,13 @@ class App:
             self.root.deiconify()
 
         def hide_textbox(systray):
-            self.root.withdraw()  # Skryje okno
+            self.root.withdraw()  # Hides the window
 
-        # Funkce, která se volá při ukončení aplikace
+        # Function that is called when the application is terminated
         def on_quit_callback(systray):
             os._exit(0)
 
-        # Menu možnosti pro ikonu v tray
+        # Menu options for the tray icon
         menu_options = (
             ("Show", None, show_textbox),
             ("Hide", None, hide_textbox),
