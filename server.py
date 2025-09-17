@@ -5,18 +5,40 @@ import threading
 import logging
 import os
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
 from modules.utils import *
+<<<<<<< Updated upstream
 import ctypes
 import tkinter as tk
 from tkinter.scrolledtext import ScrolledText
+=======
+>>>>>>> Stashed changes
 import sys
 
 HOST = '0.0.0.0'
 
+<<<<<<< Updated upstream
 class LoggingServer(object):
     def __init__(self, host, port):
+=======
+
+class ThreadedServer(object):
+    def __init__(self, host, port, max_workers=50, client_timeout=10):
+        """
+        Init server
+
+        :param host: IP address of server
+        :param port: Port number of server
+        :param max_workers: Maximum number of threads to handle clients
+        :param client_timeout: Timeout (s) for inactive clients
+        """
+
+>>>>>>> Stashed changes
         self.host = host
         self.port = port
+        self.client_timeout = client_timeout
+        self.executor = ThreadPoolExecutor(max_workers=max_workers)
+        
         self.ServerSocket = socket.socket()
 
         try:
@@ -34,14 +56,23 @@ class LoggingServer(object):
         while True:
             try:
                 client, address = self.ServerSocket.accept()
+<<<<<<< Updated upstream
                 self.listen_to_client(client,)
                 logging.info(f"New connection added {client}")
+=======
+                client.settimeout(self.client_timeout)
+                # print(f"Connected to: {address[0]}:{address[1]}")
+                #threading.Thread(target=self.listen_to_client, args=(client,)).start()
+                logging.info(f"New connection added {client}")
+                self.executor.submit(self.listen_to_client, client)
+>>>>>>> Stashed changes
             except socket.error as e:
                 print(str(e))
                 time.sleep(2)
                 logging.error(e, exc_info=True)
 
     def listen_to_client(self, connection):
+<<<<<<< Updated upstream
         while True:
             data = None
             try:
@@ -69,33 +100,101 @@ class LoggingServer(object):
                 else:
                     reply = int.to_bytes(123, length=6, byteorder="little", signed=False)
                     data = binary_bytes_to_tuple(data, 4, byteorder="little", signed=False)
+=======
+        """
+        This function runs for each connected client
+        It serves to receive data, process data and send a response back to client
 
-            except Exception as e:
-                logging.error("An unexpected error has happened in utils.py")
-                logging.error(e, exc_info=True)
+        :param connection: Client's socket
+        :return: None
+        """
+        try:  
+            while True:
+                data = None
+                try:  # Receive data
+                    data = connection.recv(128)
+                    logging.info(f"Received data: {data}, Length of data: {len(data)}")
+                except socket.error as e:
+                    logging.error(f"Could not receive data, given data {data}")
+                    logging.error(e, exc_info=True)
+                    print("Could not receive data")
+                    break
+                except socket.timeout:
+                    logging.warning("Client connection timed out")
+                    break
 
-            try:  # Log received data
-                info = logger.Info(data)
-                logger.Logger(info)
-            except logger.LoggerError:
-                pass
-            except Exception as e:
-                logging.error('Unexpected error has happened in logger.py')
-                logging.error(e, exc_info=True)
-                print(e)
-                time.sleep(0.1)
+                logging.debug(f"Received data: {data}")
 
-            connection.send(reply)
+                if not data:  # No data received
+                    logging.error("Data were not received, check data!")
+                    logging.debug(f"Given data: {data}")
+                    break
+
+                reply = int.to_bytes(123, length=6, byteorder='little', signed=False)
+                try:  # Select which machine sent data and decode them
+                    # Robot
+                    if settings.DEVICE == "robot":
+                        # The robot sends a delimiter and it must receive the same delimiter back at the end of the message
+                        delimiter = "\r"
+                        reply = 'OK' + delimiter
+                        reply = reply.encode(encoding='ascii')
+                        data = binary_string_to_tuple(data, 4, delimiter)
+
+                    # OMRON PLC
+                    elif settings.DEVICE == "plc_omron":
+                        reply = int.to_bytes(123, length=6, byteorder="little", signed=False)
+                        # Data are in correct format
+
+                    # MITSUBISHI/PANASONIC PLC
+                    else:
+                        reply = int.to_bytes(123,
+                                            length=6,
+                                            byteorder="little",
+                                            signed=False)
+
+                        data = binary_bytes_to_tuple(data,
+                                                    4,
+                                                    byteorder="little",
+                                                    signed=False)
+
+                except Exception as e:
+                    logging.error("An unexpected error has happened in utils.py")
+                    logging.error(e, exc_info=True)
+>>>>>>> Stashed changes
+
+                try:  # Log received data
+                    info = logger.Info(data)
+                    logger.Logger(info)
+                except logger.LoggerError:
+                    pass
+                except Exception as e:
+                    logging.error('Unexpected error has happened in logger.py')
+                    logging.error(e, exc_info=True)
+                    print(e)
+                    time.sleep(0.1)
+
+            connection.sendall(reply)
             logging.info(f"Reply from server to was {reply}")
 
-        connection.close()
-        logging.info("Connection was closed")
+        finally:
+                connection.close()
+                logging.info("Connection was closed")
 
 
+<<<<<<< Updated upstream
 class App:
     def __init__(self, root):
         self.root = root
         self.root.title("Server Log Viewer")
+=======
+if __name__ == "__main__":
+    # Create sys_log folder in script directory if it does not exists
+    logger_dir = os.path.abspath(os.path.dirname(sys.argv[0])) + '/sys_log/'
+    Path(logger_dir).mkdir(parents=True, exist_ok=True)
+    # Initialization of logging
+    logging.basicConfig(filename=logger_dir + get_date("file") + '.log', level=logging.DEBUG,
+                        format='%(asctime)s %(message)s')
+>>>>>>> Stashed changes
 
         self.textbox = ScrolledText(root, state='disabled')
         self.textbox.pack(expand=True, fill='both')
