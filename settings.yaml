@@ -12,7 +12,6 @@
 ############################################
 DEVICE: "plc_omron"
 PORT: 4097
-SHOW_TERMINAL: False
 
 ############################################
 # PROCESS TEXT settings
