@@ -1,261 +1,123 @@
 import socket
-import time
-from modules import logger, settings
 import threading
 import logging
 import os
+import time
 from pathlib import Path
-from concurrent.futures import ThreadPoolExecutor
+from modules import logger, settings
 from modules.utils import *
-<<<<<<< Updated upstream
-import ctypes
-import tkinter as tk
-from tkinter.scrolledtext import ScrolledText
-=======
->>>>>>> Stashed changes
-import sys
 
 HOST = '0.0.0.0'
 
-<<<<<<< Updated upstream
-class LoggingServer(object):
+class ThreadedServer:
     def __init__(self, host, port):
-=======
-
-class ThreadedServer(object):
-    def __init__(self, host, port, max_workers=50, client_timeout=10):
-        """
-        Init server
-
-        :param host: IP address of server
-        :param port: Port number of server
-        :param max_workers: Maximum number of threads to handle clients
-        :param client_timeout: Timeout (s) for inactive clients
-        """
-
->>>>>>> Stashed changes
         self.host = host
         self.port = port
-        self.client_timeout = client_timeout
-        self.executor = ThreadPoolExecutor(max_workers=max_workers)
-        
-        self.ServerSocket = socket.socket()
+        self.ServerSocket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        self.running = True # Add option to stop server
 
         try:
             self.ServerSocket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-            self.ServerSocket.bind((host, port))
-            logging.info(f"Socket was bound {port}")
+            self.ServerSocket.bind((self.host, self.port))
+            logging.info(f"Socket bound to port {self.port}")
         except socket.error as e:
-            logging.error(e, exc_info=True)
-            print(str(e))
+            logging.error(f"Bind failed: {e}", exc_info=True)
+            raise # If bind failed, stop right here
 
     def listen(self):
-        print('Waiting for a Connection..')
-        logging.info("Waiting for connection")
-        self.ServerSocket.listen(5)
-        while True:
+        self.ServerSocket.listen(10) # Increase backlog for number of clients
+        logging.info(f'Server listening on {self.host}:{self.port}...')
+        print ("Waiting for connection...")
+        
+        while self.running:
             try:
-                client, address = self.ServerSocket.accept()
-<<<<<<< Updated upstream
-                self.listen_to_client(client,)
-                logging.info(f"New connection added {client}")
-=======
-                client.settimeout(self.client_timeout)
-                # print(f"Connected to: {address[0]}:{address[1]}")
-                #threading.Thread(target=self.listen_to_client, args=(client,)).start()
-                logging.info(f"New connection added {client}")
-                self.executor.submit(self.listen_to_client, client)
->>>>>>> Stashed changes
-            except socket.error as e:
-                print(str(e))
-                time.sleep(2)
-                logging.error(e, exc_info=True)
-
-    def listen_to_client(self, connection):
-<<<<<<< Updated upstream
-        while True:
-            data = None
-            try:
-                data = connection.recv(128)
-                logging.info(f"Received data: {data}, Length of data: {len(data)}")
-            except socket.error as e:
-                logging.error(f"Could not receive data, given data {data}")
-                logging.error(e, exc_info=True)
-                print("Could not receive data")
-                break
-
-            if not data:
-                logging.error("Data were not received, check data!")
-                break
-
-            reply = int.to_bytes(123, length=6, byteorder='little', signed=False)
-            try:
-                if settings.DEVICE == "robot":
-                    delimiter = "\r"
-                    reply = 'OK' + delimiter
-                    reply = reply.encode(encoding='ascii')
-                    data = binary_string_to_tuple(data, 4, delimiter)
-                elif settings.DEVICE == "plc_omron":
-                    reply = int.to_bytes(123, length=6, byteorder="little", signed=False)
-                else:
-                    reply = int.to_bytes(123, length=6, byteorder="little", signed=False)
-                    data = binary_bytes_to_tuple(data, 4, byteorder="little", signed=False)
-=======
-        """
-        This function runs for each connected client
-        It serves to receive data, process data and send a response back to client
-
-        :param connection: Client's socket
-        :return: None
-        """
-        try:  
-            while True:
-                data = None
-                try:  # Receive data
-                    data = connection.recv(128)
-                    logging.info(f"Received data: {data}, Length of data: {len(data)}")
-                except socket.error as e:
-                    logging.error(f"Could not receive data, given data {data}")
-                    logging.error(e, exc_info=True)
-                    print("Could not receive data")
-                    break
+                # Set timeout for accept, so cycle can check self.running
+                self.ServerSocket.settimeout(1.0) 
+                try:
+                    client, address = self.ServerSocket.accept()
                 except socket.timeout:
-                    logging.warning("Client connection timed out")
+                    continue # Just go back and check if self.running
+
+                logging.info(f"New connection from {address}")
+                # Daemon thread zajistí, že se vlákno ukončí při ukončení hlavního programu
+                t = threading.Thread(target=self.listen_to_client, args=(client, address), daemon=True)
+                t.start()
+            except Exception as e:
+                logging.error(f"Error in accept loop: {e}")
+                time.sleep(1)
+
+    def listen_to_client(self, connection, address):
+        # Set timeout for reading from client, for ex. 10s 
+        # To zabrání "visícím" vláknům, když se klient odmlčí
+        connection.settimeout(10.0)
+        
+        try:
+            while self.running:
+                try:
+                    data = connection.recv(128) 
+                    if not data:
+                        break # Klient ukončil spojení korektně
+                    
+                    logging.debug(f"Received from {address}: {data}")
+
+                    # Logika zpracování (zjednodušeno pro čitelnost)
+                    reply = self.process_data(data)
+                    
+                    connection.sendall(reply) # sendall je jistější pro kompletní odeslání
+                
+                except socket.timeout:
+                    logging.warning(f"Connection timeout for {address}")
                     break
-
-                logging.debug(f"Received data: {data}")
-
-                if not data:  # No data received
-                    logging.error("Data were not received, check data!")
-                    logging.debug(f"Given data: {data}")
+                except ConnectionResetError:
+                    logging.warning(f"Connection reset by {address}")
                     break
-
-                reply = int.to_bytes(123, length=6, byteorder='little', signed=False)
-                try:  # Select which machine sent data and decode them
-                    # Robot
-                    if settings.DEVICE == "robot":
-                        # The robot sends a delimiter and it must receive the same delimiter back at the end of the message
-                        delimiter = "\r"
-                        reply = 'OK' + delimiter
-                        reply = reply.encode(encoding='ascii')
-                        data = binary_string_to_tuple(data, 4, delimiter)
-
-                    # OMRON PLC
-                    elif settings.DEVICE == "plc_omron":
-                        reply = int.to_bytes(123, length=6, byteorder="little", signed=False)
-                        # Data are in correct format
-
-                    # MITSUBISHI/PANASONIC PLC
-                    else:
-                        reply = int.to_bytes(123,
-                                            length=6,
-                                            byteorder="little",
-                                            signed=False)
-
-                        data = binary_bytes_to_tuple(data,
-                                                    4,
-                                                    byteorder="little",
-                                                    signed=False)
-
                 except Exception as e:
-                    logging.error("An unexpected error has happened in utils.py")
-                    logging.error(e, exc_info=True)
->>>>>>> Stashed changes
-
-                try:  # Log received data
-                    info = logger.Info(data)
-                    logger.Logger(info)
-                except logger.LoggerError:
-                    pass
-                except Exception as e:
-                    logging.error('Unexpected error has happened in logger.py')
-                    logging.error(e, exc_info=True)
-                    print(e)
-                    time.sleep(0.1)
-
-            connection.sendall(reply)
-            logging.info(f"Reply from server to was {reply}")
-
+                    logging.error(f"Error processing client {address}: {e}")
+                    break
         finally:
-                connection.close()
-                logging.info("Connection was closed")
+            connection.close()
+            logging.info(f"Connection closed for {address}")
 
+    def process_data(self, data):
+        """Oddělená logika zpracování dat pro čistší kód"""
+        # Default reply
+        reply = int.to_bytes(123, length=6, byteorder='little')
 
-<<<<<<< Updated upstream
-class App:
-    def __init__(self, root):
-        self.root = root
-        self.root.title("Server Log Viewer")
-=======
+        try:
+            if settings.DEVICE == "robot":
+                delimiter = "\r"
+                # Předpokládáme, že binary_string_to_tuple vrací data pro logger
+                parsed_data = binary_string_to_tuple(data, 4, delimiter)
+                reply = ('OK' + delimiter).encode('ascii')
+            elif settings.DEVICE == "plc_omron":
+                parsed_data = data
+            else:
+                parsed_data = binary_bytes_to_tuple(data, 4, byteorder="little")
+
+            # Logging dat
+            info = logger.Info(parsed_data)
+            logger.Logger(info)
+            
+            return reply
+        except Exception as e:
+            logging.error(f"Data processing failed: {e}")
+            return b"ERROR"
+
 if __name__ == "__main__":
-    # Create sys_log folder in script directory if it does not exists
-    logger_dir = os.path.abspath(os.path.dirname(sys.argv[0])) + '/sys_log/'
+    # Oprava cesty pro cx_Freeze (použití sys.executable pro absolutní jistotu v .exe)
+    import sys
+    base_path = os.path.dirname(sys.executable if getattr(sys, 'frozen', False) else __file__)
+    logger_dir = os.path.join(base_path, 'sys_log')
     Path(logger_dir).mkdir(parents=True, exist_ok=True)
-    # Initialization of logging
-    logging.basicConfig(filename=logger_dir + get_date("file") + '.log', level=logging.DEBUG,
-                        format='%(asctime)s %(message)s')
->>>>>>> Stashed changes
 
-        self.textbox = ScrolledText(root, state='disabled')
-        self.textbox.pack(expand=True, fill='both')
+    logging.basicConfig(
+        filename=os.path.join(logger_dir, get_date("file") + '.log'),
+        level=logging.DEBUG,
+        format='%(asctime)s [%(levelname)s] (%(threadName)-10s) %(message)s'
+    )
 
-        # Redirect stdout to the textbox
-        self.redirect_stdout()
-
-        # Create sys_log folder in script directory if it does not exist
-        logger_dir = os.path.dirname(os.path.realpath(__file__)) + '/sys_log/'
-        Path(logger_dir).mkdir(parents=True, exist_ok=True)
-
-        # Initialization of logging
-        logging.basicConfig(filename=logger_dir + get_date("file") + '.log', level=logging.DEBUG,
-                            format='%(asctime)s %(message)s')
-
-        def show_textbox(systray):
-            self.root.deiconify()
-
-        def hide_textbox(systray):
-            self.root.withdraw()  # Hides the window
-
-        # Function that is called when the application is terminated
-        def on_quit_callback(systray):
-            os._exit(0)
-
-        # Menu options for the tray icon
-        menu_options = (
-            ("Show", None, show_textbox),
-            ("Hide", None, hide_textbox),
-        )
-
-        systray = SysTrayIcon("icon.ico", "Example tray icon", menu_options, on_quit=on_quit_callback)
-        systray.start()
-
-        # Automatically start the server when the application starts
-        self.start_server()
-
-    def redirect_stdout(self):
-        def redirector(inputStr):
-            self.textbox.config(state='normal')
-            self.textbox.insert(tk.END, inputStr)
-            self.textbox.config(state='disabled')
-            self.textbox.see(tk.END)
-        sys.stdout.write = redirector
-
-    def start_server(self):
-        self.server = LoggingServer(HOST, settings.PORT)
-        self.server_thread = threading.Thread(target=self.server.listen, daemon=True)
-        self.server_thread.start()
-
-
-def stop_server(self):
-    os._exit(0)
-
-
-if __name__ == "__main__":
-    # Hide console window if not needed
-    if not settings.SHOW_TERMINAL:
-        ctypes.windll.user32.ShowWindow(ctypes.windll.kernel32.GetConsoleWindow(), 0)
-
-    # Start Tkinter application
-    root = tk.Tk()
-    app = App(root)
-    root.mainloop()
+    try:
+        server = ThreadedServer(HOST, settings.PORT)
+        server.listen()
+    except KeyboardInterrupt:
+        logging.info("Server manually stopped")

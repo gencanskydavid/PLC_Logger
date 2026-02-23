@@ -1,0 +1,287 @@
+2026-02-17 12:17:26,696 [INFO] (MainThread) Socket bound to port 4097
+2026-02-17 12:18:40,257 [INFO] (MainThread) New connection from ('127.0.0.1', 56084)
+2026-02-17 12:18:40,257 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 56084): 0c22384e
+2026-02-17 12:18:40,257 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:18:40,257 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:18:45,322 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 56084): 0c22384e
+2026-02-17 12:18:45,322 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:18:45,323 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:18:50,437 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 56084): 0c22384e
+2026-02-17 12:18:50,437 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:18:50,437 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:18:55,564 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 56084): 0c22384e
+2026-02-17 12:18:55,564 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:18:55,565 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:19:00,636 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 56084): 0c22384e
+2026-02-17 12:19:00,637 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:19:00,638 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:19:05,751 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 56084): 0c22384e
+2026-02-17 12:19:05,751 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:19:05,753 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:19:10,847 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 56084): 0c22384e
+2026-02-17 12:19:10,848 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:19:10,849 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:19:15,943 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 56084): 0c22384e
+2026-02-17 12:19:15,944 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:19:15,944 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:19:21,022 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 56084): 0c22384e
+2026-02-17 12:19:21,022 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:19:21,023 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:19:24,583 [INFO] (MainThread) Server manually stopped
+2026-02-17 12:53:28,921 [INFO] (MainThread) Socket bound to port 4097
+2026-02-17 12:53:28,922 [INFO] (MainThread) Server listening on 0.0.0.0:4097...
+2026-02-17 12:53:43,649 [INFO] (MainThread) New connection from ('127.0.0.1', 63428)
+2026-02-17 12:53:43,649 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 63428): 0c22384e
+2026-02-17 12:53:43,649 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:53:43,652 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:53:48,695 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 63428): 0c22384e
+2026-02-17 12:53:48,695 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:53:48,695 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:53:53,794 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 63428): 0c22384e
+2026-02-17 12:53:53,795 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:53:53,796 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:53:58,890 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 63428): 0c22384e
+2026-02-17 12:53:58,891 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:53:58,891 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:54:03,988 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 63428): 0c22384e
+2026-02-17 12:54:03,989 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:54:03,990 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:54:09,113 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 63428): 0c22384e
+2026-02-17 12:54:09,113 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:54:09,115 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:54:14,221 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 63428): 0c22384e
+2026-02-17 12:54:14,222 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:54:14,223 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:54:19,330 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 63428): 0c22384e
+2026-02-17 12:54:19,331 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:54:19,332 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:54:24,430 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 63428): 0c22384e
+2026-02-17 12:54:24,430 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:54:24,430 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:54:29,524 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 63428): 0c22384e
+2026-02-17 12:54:29,524 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:54:29,526 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:54:34,629 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 63428): 0c22384e
+2026-02-17 12:54:34,629 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:54:34,629 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:54:39,734 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 63428): 0c22384e
+2026-02-17 12:54:39,734 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:54:39,735 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:54:44,867 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 63428): 0c22384e
+2026-02-17 12:54:44,867 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:54:44,867 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:54:49,979 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 63428): 0c22384e
+2026-02-17 12:54:49,979 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:54:49,980 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:54:55,094 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 63428): 0c22384e
+2026-02-17 12:54:55,094 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:54:55,095 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:55:00,204 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 63428): 0c22384e
+2026-02-17 12:55:00,205 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:55:00,206 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:55:05,296 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 63428): 0c22384e
+2026-02-17 12:55:05,296 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:55:05,297 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:55:10,399 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 63428): 0c22384e
+2026-02-17 12:55:10,399 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:55:10,401 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:55:15,498 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 63428): 0c22384e
+2026-02-17 12:55:15,498 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:55:15,500 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:55:20,604 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 63428): 0c22384e
+2026-02-17 12:55:20,605 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:55:20,606 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:55:25,712 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 63428): 0c22384e
+2026-02-17 12:55:25,713 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:55:25,714 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:55:30,814 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 63428): 0c22384e
+2026-02-17 12:55:30,814 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:55:30,814 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:55:35,901 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 63428): 0c22384e
+2026-02-17 12:55:35,902 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:55:35,903 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:55:41,002 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 63428): 0c22384e
+2026-02-17 12:55:41,002 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:55:41,003 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:55:46,078 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 63428): 0c22384e
+2026-02-17 12:55:46,078 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:55:46,078 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:55:51,080 [DEBUG] (Thread-1 (listen_to_client)) Received from ('127.0.0.1', 63428): 0c22384e
+2026-02-17 12:55:51,080 [ERROR] (Thread-1 (listen_to_client)) Event info with number (56) is not defined
+Traceback (most recent call last):
+  File "c:\Users\alcz11702216\Documents\GitHub\PLC_Logger\modules\logger.py", line 94, in _event_text
+    return settings.EVENT_TEXT_DIC[self.event]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+KeyError: 56
+2026-02-17 12:55:51,080 [ERROR] (Thread-1 (listen_to_client)) Data processing failed: Event info with number (56) is not defined
+2026-02-17 12:55:53,519 [INFO] (MainThread) Server manually stopped

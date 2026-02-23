@@ -1,6 +1,5 @@
 import datetime
 import os
-from infi.systray import SysTrayIcon
 import ctypes
 
 global running 
@@ -52,11 +51,6 @@ def binary_string_to_tuple(raw, length, delimiter=None, encoding='ascii'):
     chunks += [0] * (length - len(chunks))  # Fill data to fit specified length with zeros
     return tuple(chunks)
 
-
-# New part showing and closing program over icon in system tray(!Windows only!)
-def say_hello(systray):
-    # print ("Hello, World!")
-    ctypes.windll.user32.ShowWindow(ctypes.windll.kernel32.GetConsoleWindow(), 1)
 
 
 
