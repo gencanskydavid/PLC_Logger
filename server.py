@@ -4,8 +4,10 @@ import logging
 import os
 import time
 from pathlib import Path
-from modules import logger, settings
-from modules.utils import *
+from modules.core import settings
+from modules.core.utils import binary_string_to_tuple, binary_bytes_to_tuple, get_date
+from modules import logger, notifier
+from modules.analytics import AnalyticsEngine
 
 HOST = '0.0.0.0'
 
@@ -20,9 +22,76 @@ class ThreadedServer:
             self.ServerSocket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
             self.ServerSocket.bind((self.host, self.port))
             logging.info(f"Socket bound to port {self.port}")
+            
+            # Start background reporter
+            threading.Thread(target=self.daily_reporter_loop, daemon=True).start()
+            
+            # Start HTTP status server (Phase 3)
+            threading.Thread(target=self.status_http_server, daemon=True).start()
         except socket.error as e:
             logging.error(f"Bind failed: {e}", exc_info=True)
             raise # If bind failed, stop right here
+
+    def status_http_server(self):
+        """Ultra-lightweight HTTP server to serve JSON stats."""
+        import http.server
+        import json
+
+        class StatusHandler(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                if self.path == '/status':
+                    self.send_response(200)
+                    self.send_header('Content-type', 'application/json')
+                    self.end_headers()
+                    
+                    engine = AnalyticsEngine()
+                    # Just get 8h summary for status
+                    stats = engine.process_recent_data(window_hours=8, compare_historical=False)
+                    
+                    # Convert DataFrames to dicts for JSON
+                    if stats:
+                        serializable_stats = {
+                            'machine_name': stats['machine_name'],
+                            'timestamp': stats['timestamp'],
+                            'e03_count': int(stats['e03_summary']['count'].sum()) if not stats['e03_summary'].empty else 0,
+                            'prod_volume': stats['prod_stats'].to_dict() if not stats['prod_stats'].empty else {}
+                        }
+                    else:
+                        serializable_stats = {'status': 'No data'}
+                        
+                    self.wfile.write(json.dumps(serializable_stats).encode())
+                else:
+                    self.send_response(404)
+                    self.end_headers()
+            
+            def log_message(self, format, *args):
+                return # Mute logs for cleanliness
+
+        server_address = ('', self.port + 100) # e.g., 4097 + 100 = 4197
+        logging.info(f"Status HTTP server running on port {server_address[1]}")
+        httpd = http.server.HTTPServer(server_address, StatusHandler)
+        httpd.serve_forever()
+
+    def daily_reporter_loop(self):
+        """Background loop to send reports once a day."""
+        logging.info("Daily reporter service started.")
+        while self.running:
+            try:
+                # For simplicity, we send a report at a fixed interval (e.g., every 24h)
+                # In production, this would check for a specific time (e.g., 08:00 AM)
+                engine = AnalyticsEngine()
+                data = engine.process_recent_data(window_hours=24)
+                if data:
+                    html = notifier.generate_html_report(data)
+                    notifier.send_report("Daily Production & Error Summary", html, ["admin@example.com"])
+                
+                # Sleep for 24 hours (or smaller chunks to check self.running)
+                for _ in range(24 * 60):
+                    if not self.running: break
+                    time.sleep(60) 
+            except Exception as e:
+                logging.error(f"Error in daily reporter: {e}")
+                time.sleep(60)
 
     def listen(self):
         self.ServerSocket.listen(10) # Increase backlog for number of clients
@@ -99,8 +168,11 @@ class ThreadedServer:
             logger.Logger(info)
             
             return reply
+        except logger.LoggerError as e:
+            logging.error(f"Logger error: {e}")
+            return b"L_ERR"
         except Exception as e:
-            logging.error(f"Data processing failed: {e}")
+            logging.error(f"Data processing failed: {e}", exc_info=True)
             return b"ERROR"
 
 if __name__ == "__main__":

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLC Logger | Global Command Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --accent-blue: #38bdf8;
+            --accent-green: #4ade80;
+            --accent-red: #f87171;
+            --accent-orange: #fb923c;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --modal-bg: rgba(15, 23, 42, 0.95);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 2rem;
+            background-image: radial-gradient(circle at top right, rgba(56, 189, 248, 0.1), transparent),
+                radial-gradient(circle at bottom left, rgba(74, 222, 128, 0.05), transparent);
+        }
+
+        header {
+            margin-bottom: 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: -0.02em;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .summary-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .summary-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .summary-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .summary-value {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+            border-color: var(--accent-blue);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+
+        .machine-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .indicator {
+            padding: 0.25rem 0.75rem;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .indicator.online {
+            background: rgba(74, 222, 128, 0.1);
+            color: var(--accent-green);
+        }
+
+        .indicator.offline {
+            background: rgba(248, 113, 113, 0.1);
+            color: var(--accent-red);
+        }
+
+        .e03-count {
+            color: var(--accent-red);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 99px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+        }
+
+        .pulse {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-green);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(74, 222, 128, .7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 8px rgba(74, 222, 128, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+            }
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 1.75rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Global Command Center</h1>
+        <div class="status-badge" id="global-status">
+            <div class="pulse"></div>
+            Live Monitoring Active
+        </div>
+    </header>
+
+    <div class="summary-bar">
+        <div class="summary-card">
+            <div class="summary-label">Total Machines</div>
+            <div class="summary-value" id="total-machines">0</div>
+        </div>
+        <div class="summary-card">
+            <div class="summary-label">Active Errors (E03)</div>
+            <div class="summary-value" id="total-errors" style="color: var(--accent-red)">0</div>
+        </div>
+        <div class="summary-card">
+            <div class="summary-label">Production Efficiency</div>
+            <div class="summary-value" id="global-efficiency" style="color: var(--accent-green)">98.2%</div>
+        </div>
+    </div>
+
+    <div class="grid" id="dashboard-grid">
+        <!-- Machine Cards -->
+    </div>
+
+
+
+    <script>
+        let lastData = null;
+
+        async function updateDashboard() {
+            try {
+                const response = await fetch('/api/status');
+                const agents = await response.json();
+                lastData = agents;
+
+                const grid = document.getElementById('dashboard-grid');
+                grid.innerHTML = '';
+
+                let totalE03 = 0;
+                let machineCount = 0;
+
+                for (const [id, agent] of Object.entries(agents)) {
+                    machineCount++;
+                    const data = agent.data;
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.onclick = () => { window.location.href = `/machine/${id}`; };
+
+                    const statusClass = data.status === 'ONLINE' ? 'online' : 'offline';
+                    const e03Count = data.e03_count !== undefined ? data.e03_count : 0;
+                    totalE03 += e03Count;
+
+                    card.innerHTML = `
+                        <div class="card-header">
+                            <div>
+                                <h2 class="machine-name">${agent.name}</h2>
+                                <p style="color:var(--text-secondary);font-size:.875rem">${id}</p>
+                            </div>
+                            <span class="indicator ${statusClass}">${data.status}</span>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:baseline">
+                            <span style="color:var(--text-secondary);font-size:.875rem">Active E03 Errors</span>
+                            <span class="e03-count">${e03Count}</span>
+                        </div>
+                        <div style="margin-top:1rem;height:4px;background:#334155;border-radius:2px">
+                            <div style="width:${Math.max(0, 100 - e03Count * 10)}%;height:100%;background:var(--accent-green);border-radius:2px"></div>
+                        </div>
+                        <div style="margin-top:1.5rem;font-size:.75rem;color:var(--text-secondary);text-align:right">
+                            &#128269; Click to open detail view
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                }
+
+                document.getElementById('total-machines').innerText = machineCount;
+                document.getElementById('total-errors').innerText = totalE03;
+
+            } catch (error) {
+                console.error('Failed to fetch dashboard data:', error);
+            }
+        }
+
+        updateDashboard();
+        setInterval(updateDashboard, 5000);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,15 @@
+2026-03-02 11:49:51,263 [INFO] (MainThread) Socket bound to port 4097
+2026-03-02 11:49:51,264 [INFO] (Thread-1 (daily_reporter_loop)) Daily reporter service started.
+2026-03-02 11:49:51,264 [INFO] (MainThread) Server listening on 0.0.0.0:4097...
+2026-03-02 11:49:51,303 [INFO] (Thread-2 (status_http_server)) Status HTTP server running on port 4197
+2026-03-02 11:49:51,461 [INFO] (Thread-1 (daily_reporter_loop)) Notifications are disabled in settings. Skipping email.
+2026-03-02 12:06:00,495 [INFO] (MainThread) Socket bound to port 4097
+2026-03-02 12:06:00,497 [INFO] (Thread-1 (daily_reporter_loop)) Daily reporter service started.
+2026-03-02 12:06:00,498 [INFO] (MainThread) Server listening on 0.0.0.0:4097...
+2026-03-02 12:06:00,512 [INFO] (Thread-2 (status_http_server)) Status HTTP server running on port 4197
+2026-03-02 12:06:00,700 [INFO] (Thread-1 (daily_reporter_loop)) Notifications are disabled in settings. Skipping email.
+2026-03-02 13:06:21,976 [INFO] (MainThread) Socket bound to port 4097
+2026-03-02 13:06:21,976 [INFO] (Thread-1 (daily_reporter_loop)) Daily reporter service started.
+2026-03-02 13:06:21,979 [INFO] (MainThread) Server listening on 0.0.0.0:4097...
+2026-03-02 13:06:21,983 [INFO] (Thread-2 (status_http_server)) Status HTTP server running on port 4197
+2026-03-02 13:06:22,110 [INFO] (Thread-1 (daily_reporter_loop)) Notifications are disabled in settings. Skipping email.

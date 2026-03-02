@@ -12,6 +12,8 @@
 ############################################
 DEVICE: "plc_omron"
 PORT: 4097
+MACHINE_NAME: "PLC_Station_1"
+NOTIFICATIONS_ENABLED: false # Set to true to enable automated alerts
 
 ############################################
 # PROCESS TEXT settings

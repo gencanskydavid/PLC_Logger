@@ -1,6 +1,7 @@
 import socket
 import threading
-from modules import settings
+import time
+from modules.core import settings
 
 ClientSocket = socket.socket()
 host = '127.0.0.1'
@@ -37,17 +38,22 @@ def send_periodic_message():
                        for d in data)
 
     print("Send: ", Cmd)
-    ClientSocket.send(Cmd)
-    Response = ClientSocket.recv(6)
-    print("Response: ", Response)
-
-    # Reschedule the function for periodic calling
-    threading.Timer(5.0, send_periodic_message).start()  # Interval in seconds
-
+    try:
+        ClientSocket.send(Cmd)
+        Response = ClientSocket.recv(6)
+        print("Response: ", Response)
+    except Exception as e:
+        print(f"Send failed: {e}")
+        return False
+    return True
 
 # Start sending periodic messages
-send_periodic_message()
-
-# Keep the program active to maintain the connection
-while True:
-    pass
+try:
+    while True:
+        if not send_periodic_message():
+            break
+        time.sleep(5.0)  # Interval in seconds
+except KeyboardInterrupt:
+    print("Stopped by user")
+finally:
+    ClientSocket.close()

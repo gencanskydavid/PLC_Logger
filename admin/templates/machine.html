@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLC Logger | Machine Detail</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: rgba(30, 41, 59, 0.7);
+            --blue: #38bdf8;
+            --green: #4ade80;
+            --red: #f87171;
+            --orange: #fb923c;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            padding: 2rem;
+            background-image:
+                radial-gradient(circle at top right, rgba(56, 189, 248, .1), transparent),
+                radial-gradient(circle at bottom left, rgba(74, 222, 128, .05), transparent);
+        }
+
+        /* ── Nav ─────────────────────────────────────────────── */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: .875rem;
+            transition: color .2s;
+        }
+
+        .back-btn:hover {
+            color: var(--blue);
+        }
+
+        .live-badge {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: .4rem .9rem;
+            border-radius: 99px;
+            font-size: .8rem;
+            font-weight: 600;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(74, 222, 128, .7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 8px rgba(74, 222, 128, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+            }
+        }
+
+        /* ── Header block ─────────────────────────────────────── */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.25rem;
+            letter-spacing: -.02em;
+            background: linear-gradient(to right, var(--blue), var(--green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .status-pill {
+            padding: .35rem .85rem;
+            border-radius: 8px;
+            font-size: .75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+        }
+
+        .online {
+            background: rgba(74, 222, 128, .1);
+            color: var(--green);
+        }
+
+        .offline {
+            background: rgba(248, 113, 113, .1);
+            color: var(--red);
+        }
+
+        .error {
+            background: rgba(251, 146, 60, .1);
+            color: var(--orange);
+        }
+
+        /* ── KPI row ──────────────────────────────────────────── */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .kpi {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 1.25rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .kpi-label {
+            font-size: .8rem;
+            color: var(--muted);
+            margin-bottom: .5rem;
+        }
+
+        .kpi-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.25rem;
+            font-weight: 700;
+        }
+
+        /* ── Two-column content ───────────────────────────────── */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 1.5rem;
+            padding: 2rem;
+        }
+
+        .panel h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            color: var(--blue);
+            margin-bottom: 1.25rem;
+        }
+
+        /* ── Table ────────────────────────────────────────────── */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            font-size: .75rem;
+            color: var(--muted);
+            padding-bottom: .5rem;
+            border-bottom: 1px solid var(--border);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+        }
+
+        td {
+            padding: .75rem 0;
+            font-size: .875rem;
+            border-bottom: 1px solid rgba(255, 255, 255, .04);
+        }
+
+        .count-cell {
+            text-align: right;
+            font-weight: 700;
+            color: var(--red);
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .event-badge {
+            display: inline-block;
+            padding: .15rem .5rem;
+            border-radius: 6px;
+            font-size: .75rem;
+            font-weight: 700;
+        }
+
+        .E0 {
+            background: rgba(56, 189, 248, .12);
+            color: var(--blue);
+        }
+
+        .E1 {
+            background: rgba(74, 222, 128, .12);
+            color: var(--green);
+        }
+
+        .E03 {
+            background: rgba(248, 113, 113, .12);
+            color: var(--red);
+        }
+
+        /* ── Error gauge ──────────────────────────────────────── */
+        .gauge-wrap {
+            text-align: center;
+            padding: 1rem 0;
+        }
+
+        .big-number {
+            font-family: 'Outfit', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            color: var(--red);
+            line-height: 1;
+            text-shadow: 0 0 40px rgba(248, 113, 113, .35);
+        }
+
+        .gauge-bar {
+            height: 6px;
+            background: #334155;
+            border-radius: 3px;
+            margin: 1rem 0 .5rem;
+            overflow: hidden;
+        }
+
+        .gauge-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--green), var(--orange), var(--red));
+            border-radius: 3px;
+            transition: width .6s ease;
+        }
+
+        .gauge-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: .7rem;
+            color: var(--muted);
+        }
+
+        .outlier-note {
+            margin-top: 1.25rem;
+            background: rgba(251, 146, 60, .07);
+            border: 1px solid rgba(251, 146, 60, .25);
+            border-radius: .75rem;
+            padding: 1rem;
+            font-size: .8rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* Empty / loading states */
+        .empty {
+            color: var(--muted);
+            font-size: .875rem;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="/" class="back-btn">&#8592; Global overview</a>
+        <div class="live-badge">
+            <div class="dot"></div>Live
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div>
+            <h1 id="machine-name">Loading…</h1>
+            <p style="color:var(--muted); margin-top:.25rem;" id="machine-id"></p>
+        </div>
+        <div>
+            <span class="status-pill" id="status-pill">—</span>
+            <p style="color:var(--muted); font-size:.75rem; margin-top:.5rem; text-align:right;" id="timestamp"></p>
+        </div>
+    </div>
+
+    <!-- KPI row -->
+    <div class="kpi-grid">
+        <div class="kpi">
+            <div class="kpi-label">Active E03 Errors</div>
+            <div class="kpi-value" id="kpi-e03" style="color:var(--red)">—</div>
+        </div>
+        <div class="kpi">
+            <div class="kpi-label">E0 Production Starts</div>
+            <div class="kpi-value" id="kpi-e0" style="color:var(--blue)">—</div>
+        </div>
+        <div class="kpi">
+            <div class="kpi-label">E1 Production Stops</div>
+            <div class="kpi-value" id="kpi-e1" style="color:var(--green)">—</div>
+        </div>
+        <div class="kpi">
+            <div class="kpi-label">Total Events (8h)</div>
+            <div class="kpi-value" id="kpi-total" style="color:var(--muted)">—</div>
+        </div>
+    </div>
+
+    <!-- Main panels -->
+    <div class="content-grid">
+        <div class="panel">
+            <h2>Event Breakdown by Process</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Process</th>
+                        <th>Event</th>
+                        <th style="text-align:right">Count</th>
+                    </tr>
+                </thead>
+                <tbody id="prod-table-body">
+                    <tr>
+                        <td colspan="3" class="empty">Loading…</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="panel">
+            <h2>Error (E03) Severity</h2>
+            <div class="gauge-wrap">
+                <div class="big-number" id="error-big">—</div>
+                <p style="color:var(--muted); font-size:.8rem; margin-top:.25rem;">alarms in last 8 hours</p>
+            </div>
+            <div class="gauge-bar">
+                <div class="gauge-fill" id="gauge-fill" style="width:0%"></div>
+            </div>
+            <div class="gauge-labels">
+                <span>0</span>
+                <span>Threshold: 10</span>
+            </div>
+            <div class="outlier-note" id="outlier-note">
+                Checking against historical baseline…
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Extract machine-id from path: /machine/<id>
+        const machineId = window.location.pathname.split('/').pop();
+
+        async function loadDetail() {
+            try {
+                const response = await fetch(`/api/machine/${machineId}`);
+                if (!response.ok) {
+                    document.getElementById('machine-name').textContent = 'Machine not found';
+                    return;
+                }
+                const d = await response.json();
+
+                // Header
+                document.getElementById('machine-name').textContent = d.name;
+                document.getElementById('machine-id').textContent = d.machine_id;
+                document.getElementById('timestamp').textContent = `Last synced: ${d.timestamp}`;
+                document.title = `PLC Logger | ${d.name}`;
+
+                // Status pill
+                const pill = document.getElementById('status-pill');
+                pill.textContent = d.status;
+                pill.className = 'status-pill ' + d.status.toLowerCase();
+
+                // KPIs
+                const e03 = d.e03_count || 0;
+                let e0Total = 0, e1Total = 0;
+                (d.prod_rows || []).forEach(r => {
+                    if (r.event === 'E0') e0Total += r.count;
+                    if (r.event === 'E1') e1Total += r.count;
+                });
+                const total = e0Total + e1Total + e03;
+
+                document.getElementById('kpi-e03').textContent = e03;
+                document.getElementById('kpi-e0').textContent = e0Total;
+                document.getElementById('kpi-e1').textContent = e1Total;
+                document.getElementById('kpi-total').textContent = total;
+
+                // Event table
+                const tbody = document.getElementById('prod-table-body');
+                tbody.innerHTML = '';
+                if (!d.prod_rows || d.prod_rows.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="3" class="empty">No events recorded in this window.</td></tr>';
+                } else {
+                    d.prod_rows.forEach(r => {
+                        const tr = document.createElement('tr');
+                        const badgeClass = r.event.replace('.', '') || 'E0';
+                        tr.innerHTML = `
+                        <td>${r.process}</td>
+                        <td><span class="event-badge ${badgeClass}">${r.event}</span></td>
+                        <td class="count-cell">${r.count}</td>
+                    `;
+                        tbody.appendChild(tr);
+                    });
+                }
+
+                // Error gauge
+                document.getElementById('error-big').textContent = e03;
+                const pct = Math.min(e03 / 10 * 100, 100);
+                document.getElementById('gauge-fill').style.width = pct + '%';
+
+                // Outlier note
+                const note = document.getElementById('outlier-note');
+                if (e03 === 0) {
+                    note.textContent = '✅ No E03 errors detected. Machine performing normally.';
+                    note.style.borderColor = 'rgba(74,222,128,.25)';
+                    note.style.background = 'rgba(74,222,128,.07)';
+                } else if (e03 >= 10) {
+                    note.textContent = `🚨 ALERT: ${e03} errors exceed the threshold of 10. Investigate immediately.`;
+                    note.style.borderColor = 'rgba(248,113,113,.4)';
+                    note.style.background = 'rgba(248,113,113,.07)';
+                } else {
+                    note.textContent = `⚠️ ${e03} error(s) recorded. Monitor closely — threshold is 10.`;
+                }
+
+            } catch (err) {
+                console.error('Failed to load machine detail:', err);
+            }
+        }
+
+        loadDetail();
+        setInterval(loadDetail, 10000);   // refresh every 10 s
+    </script>
+</body>
+
+</html>
