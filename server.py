@@ -45,16 +45,18 @@ class ThreadedServer:
                     self.end_headers()
                     
                     engine = AnalyticsEngine()
-                    # Just get 8h summary for status
-                    stats = engine.process_recent_data(window_hours=8, compare_historical=False)
+                    # Get data with historical comparison
+                    stats = engine.process_recent_data(window_hours=8, compare_historical=True)
                     
-                    # Convert DataFrames to dicts for JSON
                     if stats:
                         serializable_stats = {
                             'machine_name': stats['machine_name'],
                             'timestamp': stats['timestamp'],
                             'e03_count': int(stats['e03_summary']['count'].sum()) if not stats['e03_summary'].empty else 0,
-                            'prod_volume': stats['prod_stats'].to_dict() if not stats['prod_stats'].empty else {}
+                            'prod_volume': stats['prod_stats'].to_dict() if not stats['prod_stats'].empty else {},
+                            'e03_summary': stats['e03_summary'].to_dict(orient='records') if not stats['e03_summary'].empty else [],
+                            'timeline': stats['timeline'],
+                            'baseline': stats['baseline'].to_dict() if stats.get('baseline') is not None else {}
                         }
                     else:
                         serializable_stats = {'status': 'No data'}

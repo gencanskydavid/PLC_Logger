@@ -16,6 +16,15 @@ MACHINE_NAME: "PLC_Station_1"
 NOTIFICATIONS_ENABLED: false # Set to true to enable automated alerts
 
 ############################################
+# DASHBOARD AGENTS settings
+# List of machine agents to poll in the dashboard
+############################################
+AGENTS:
+  - id: "machine_1"
+    name: "PLC Station 1"
+    url: "http://127.0.0.1:4197/status"
+
+############################################
 # PROCESS TEXT settings
 # Define which Process Numbers are used
 # Assign Text Description to these Processes

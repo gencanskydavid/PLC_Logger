@@ -2,7 +2,24 @@ import yaml
 import os
 import sys
 
-CONFIG_PATH = os.path.abspath(os.path.dirname(sys.argv[0]))  + r"\settings.yaml"
+# Robust path resolution for settings.yaml
+def _find_config():
+    # 1. Check relative to this file (up 2 levels from modules/core/settings.py)
+    root_path = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    p1 = os.path.join(root_path, "settings.yaml")
+    if os.path.exists(p1): return p1
+    
+    # 2. Check relative to current working directory
+    p2 = os.path.join(os.getcwd(), "settings.yaml")
+    if os.path.exists(p2): return p2
+    
+    # 3. Check relative to the main script/executable
+    p3 = os.path.join(os.path.abspath(os.path.dirname(sys.argv[0])), "settings.yaml")
+    if os.path.exists(p3): return p3
+    
+    return p1 # Fallback
+
+CONFIG_PATH = _find_config()
 
 
 class ConfigError(Exception):
@@ -68,10 +85,12 @@ except Exception as e:
 try:
     MACHINE_NAME = config.get("MACHINE_NAME", "Unknown_PLC")
     NOTIFICATIONS_ENABLED = config.get("NOTIFICATIONS_ENABLED", False)
+    AGENTS = config.get("AGENTS", [])
 except Exception as e:
     print(f"Warning: Could not load extra settings: {e}")
     MACHINE_NAME = "Unknown_PLC"
     NOTIFICATIONS_ENABLED = False
+    AGENTS = []
 
 
 print("Config has been successfully loaded.")

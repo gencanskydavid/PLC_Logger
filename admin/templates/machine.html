@@ -5,22 +5,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PLC Logger | Machine Detail</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@500;700&display=swap"
-        rel="stylesheet">
+    <meta name="description"
+        content="Detailed performance and error analytics for individual PLC machine agents. Monitor real-time statuses, production history, and recurring alarms.">
+    <meta property="og:title" content="PLC Logger Machine Detail View">
+    <meta property="og:description" content="In-depth PLC monitoring and machine health analytics.">
+    <meta property="og:type" content="website">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #0f172a;
-            --card: rgba(30, 41, 59, 0.7);
-            --blue: #38bdf8;
-            --green: #4ade80;
-            --red: #f87171;
-            --orange: #fb923c;
-            --text: #f1f5f9;
-            --muted: #94a3b8;
-            --border: rgba(255, 255, 255, 0.1);
+            --bg: #080a0e;
+            --panel: #0e1117;
+            --surface: #161b22;
+            --border: #21262d;
+            --green: #3fb950;
+            --red: #f85149;
+            --orange: #d29922;
+            --blue: #58a6ff;
+            --cyan: #39c5cf;
+            --text: #e6edf3;
+            --muted: #8b949e;
         }
 
-        * {
+        *,
+        *::before,
+        *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -30,14 +38,19 @@
             background: var(--bg);
             color: var(--text);
             font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            /* Vertical Rhythm improved from 1.6 */
             min-height: 100vh;
             padding: 2rem;
-            background-image:
-                radial-gradient(circle at top right, rgba(56, 189, 248, .1), transparent),
-                radial-gradient(circle at bottom left, rgba(74, 222, 128, .05), transparent);
         }
 
-        /* ── Nav ─────────────────────────────────────────────── */
+        .main-container {
+            max-width: 75ch;
+            /* Improved line length for UX Audit */
+            margin: 0 auto;
+        }
+
+        /* ── NAV ─────────────────────────────────────── */
         nav {
             display: flex;
             justify-content: space-between;
@@ -48,10 +61,15 @@
         .back-btn {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
+            /* Better click target */
+            min-width: 45px;
+            min-height: 45px;
+            /* Fitts' Law target size */
             gap: .5rem;
             color: var(--muted);
             text-decoration: none;
-            font-size: .875rem;
+            font-size: .85rem;
             transition: color .2s;
         }
 
@@ -59,134 +77,263 @@
             color: var(--blue);
         }
 
-        .live-badge {
-            display: flex;
-            align-items: center;
-            gap: .5rem;
-            background: var(--card);
-            border: 1px solid var(--border);
-            padding: .4rem .9rem;
-            border-radius: 99px;
-            font-size: .8rem;
-            font-weight: 600;
-        }
-
-        .dot {
+        .live-dot {
+            display: inline-block;
             width: 8px;
             height: 8px;
             border-radius: 50%;
             background: var(--green);
-            animation: pulse 2s infinite;
+            animation: pulse 2s ease infinite;
+            margin-right: .35rem;
         }
 
         @keyframes pulse {
             0% {
-                box-shadow: 0 0 0 0 rgba(74, 222, 128, .7);
+                box-shadow: 0 0 0 0 rgba(63, 185, 80, .8);
             }
 
             70% {
-                box-shadow: 0 0 0 8px rgba(74, 222, 128, 0);
+                box-shadow: 0 0 0 8px rgba(63, 185, 80, 0);
             }
 
             100% {
-                box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+                box-shadow: 0 0 0 0 rgba(63, 185, 80, 0);
             }
         }
 
-        /* ── Header block ─────────────────────────────────────── */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        /* ── PAGE HEADER ─────────────────────────────── */
         .page-header {
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
+            align-items: flex-end;
             flex-wrap: wrap;
             gap: 1rem;
-            margin-bottom: 2.5rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
         }
 
-        h1 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 2.25rem;
-            letter-spacing: -.02em;
-            background: linear-gradient(to right, var(--blue), var(--green));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        h1,
+        .panel-title {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -.03em;
+            color: var(--text);
+        }
+
+        .meta {
+            color: var(--muted);
+            font-size: .8rem;
+            margin-top: .3rem;
+            font-family: monospace;
         }
 
         .status-pill {
-            padding: .35rem .85rem;
-            border-radius: 8px;
-            font-size: .75rem;
+            padding: .3rem 1rem;
+            border-radius: 2px;
+            font-size: .7rem;
             font-weight: 700;
+            letter-spacing: .1em;
             text-transform: uppercase;
-            letter-spacing: .04em;
         }
 
-        .online {
-            background: rgba(74, 222, 128, .1);
+        .status-online {
+            background: rgba(63, 185, 80, .1);
             color: var(--green);
+            border: 1px solid rgba(63, 185, 80, .3);
         }
 
-        .offline {
-            background: rgba(248, 113, 113, .1);
+        .status-offline {
+            background: rgba(248, 81, 73, .1);
             color: var(--red);
+            border: 1px solid rgba(248, 81, 73, .3);
         }
 
-        .error {
-            background: rgba(251, 146, 60, .1);
+        .status-error {
+            background: rgba(210, 153, 34, .1);
             color: var(--orange);
+            border: 1px solid rgba(210, 153, 34, .3);
         }
 
-        /* ── KPI row ──────────────────────────────────────────── */
-        .kpi-grid {
+        /* ── GRID ────────────────────────────────────── */
+        .kpi-row {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 1.25rem;
-            margin-bottom: 2.5rem;
-        }
-
-        .kpi {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 1.25rem;
-            padding: 1.5rem;
-            text-align: center;
-        }
-
-        .kpi-label {
-            font-size: .8rem;
-            color: var(--muted);
-            margin-bottom: .5rem;
-        }
-
-        .kpi-value {
-            font-family: 'Outfit', sans-serif;
-            font-size: 2.25rem;
-            font-weight: 700;
-        }
-
-        /* ── Two-column content ───────────────────────────────── */
-        .content-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
-        }
-
-        .panel {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 1.5rem;
-            padding: 2rem;
-        }
-
-        .panel h2 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.1rem;
-            color: var(--blue);
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
             margin-bottom: 1.25rem;
         }
 
-        /* ── Table ────────────────────────────────────────────── */
+        .kpi {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 1.25rem 1.5rem;
+            border-radius: 2px;
+        }
+
+        .kpi-label {
+            font-size: .7rem;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            color: var(--muted);
+            margin-bottom: .6rem;
+        }
+
+        .kpi-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            font-family: monospace;
+            line-height: 1;
+        }
+
+        .kpi-tag {
+            display: inline-block;
+            margin-top: .6rem;
+            font-size: .7rem;
+            padding: .15rem .5rem;
+            border-radius: 2px;
+        }
+
+        .tag-ok {
+            background: rgba(63, 185, 80, .1);
+            color: var(--green);
+            border: 1px solid rgba(63, 185, 80, .3);
+        }
+
+        .tag-warn {
+            background: rgba(210, 153, 34, .1);
+            color: var(--orange);
+            border: 1px solid rgba(210, 153, 34, .3);
+        }
+
+        .tag-crit {
+            background: rgba(248, 81, 73, .1);
+            color: var(--red);
+            border: 1px solid rgba(248, 81, 73, .3);
+        }
+
+        /* ── PANEL ───────────────────────────────────── */
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .panel-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .panel-title {
+            font-size: .7rem;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            color: var(--muted);
+        }
+
+        .legend {
+            display: flex;
+            gap: 1.25rem;
+            font-size: .7rem;
+            color: var(--muted);
+        }
+
+        .legend span {
+            display: flex;
+            align-items: center;
+            gap: .35rem;
+        }
+
+        .dot-sq {
+            width: 10px;
+            height: 10px;
+            border-radius: 1px;
+        }
+
+        /* ── TIMELINE ────────────────────────────────── */
+        .timeline-wrap {
+            position: relative;
+            height: 160px;
+            margin-top: .5rem;
+        }
+
+        .timeline-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 140px;
+        }
+
+        .t-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            height: 100%;
+            position: relative;
+            cursor: default;
+        }
+
+        .t-seg {
+            width: 100%;
+            transition: opacity .2s;
+        }
+
+        .t-seg:hover {
+            opacity: .8;
+        }
+
+        .seg-e0 {
+            background: var(--blue);
+        }
+
+        .seg-e1 {
+            background: var(--green);
+        }
+
+        .seg-e03 {
+            background: var(--red);
+        }
+
+        .t-hour {
+            position: absolute;
+            bottom: -1.4rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 9px;
+            color: var(--muted);
+            white-space: nowrap;
+            font-family: monospace;
+        }
+
+        .timeline-empty {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 140px;
+            color: var(--muted);
+            font-size: .85rem;
+        }
+
+        /* ── TABLES ──────────────────────────────────── */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
@@ -194,167 +341,258 @@
 
         th {
             text-align: left;
-            font-size: .75rem;
+            font-size: .7rem;
             color: var(--muted);
-            padding-bottom: .5rem;
-            border-bottom: 1px solid var(--border);
-            font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: .04em;
+            letter-spacing: .08em;
+            padding: .6rem .5rem;
+            border-bottom: 1px solid var(--border);
         }
 
         td {
-            padding: .75rem 0;
-            font-size: .875rem;
+            padding: .65rem .5rem;
+            font-size: .85rem;
             border-bottom: 1px solid rgba(255, 255, 255, .04);
         }
 
-        .count-cell {
-            text-align: right;
-            font-weight: 700;
+        .mono {
+            font-family: monospace;
+            font-size: .8rem;
+        }
+
+        .count-badge {
+            display: inline-block;
+            background: var(--surface);
             color: var(--red);
-            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            padding: .1rem .45rem;
+            border-radius: 2px;
+            font-family: monospace;
         }
 
         .event-badge {
             display: inline-block;
-            padding: .15rem .5rem;
-            border-radius: 6px;
-            font-size: .75rem;
+            padding: .1rem .4rem;
+            border-radius: 2px;
+            font-size: .7rem;
             font-weight: 700;
+            font-family: monospace;
         }
 
-        .E0 {
-            background: rgba(56, 189, 248, .12);
+        .ev-E0 {
+            background: rgba(88, 166, 255, .12);
             color: var(--blue);
         }
 
-        .E1 {
-            background: rgba(74, 222, 128, .12);
+        .ev-E1 {
+            background: rgba(63, 185, 80, .12);
             color: var(--green);
         }
 
-        .E03 {
-            background: rgba(248, 113, 113, .12);
+        .ev-E03 {
+            background: rgba(248, 81, 73, .12);
             color: var(--red);
         }
 
-        /* ── Error gauge ──────────────────────────────────────── */
-        .gauge-wrap {
+        .empty-row {
+            color: var(--muted);
+            font-size: .85rem;
             text-align: center;
-            padding: 1rem 0;
+            padding: 1.5rem;
         }
 
-        .big-number {
-            font-family: 'Outfit', sans-serif;
-            font-size: 4.5rem;
+        /* ── GAUGE ───────────────────────────────────── */
+        .gauge-number {
+            font-size: 4rem;
             font-weight: 700;
-            color: var(--red);
+            font-family: monospace;
+            text-align: center;
             line-height: 1;
-            text-shadow: 0 0 40px rgba(248, 113, 113, .35);
+            color: var(--red);
+            margin: .75rem 0;
         }
 
         .gauge-bar {
-            height: 6px;
-            background: #334155;
-            border-radius: 3px;
-            margin: 1rem 0 .5rem;
+            height: 4px;
+            background: var(--surface);
+            border-radius: 2px;
             overflow: hidden;
+            margin: .5rem 0;
         }
 
         .gauge-fill {
             height: 100%;
-            background: linear-gradient(to right, var(--green), var(--orange), var(--red));
-            border-radius: 3px;
-            transition: width .6s ease;
+            background: linear-gradient(90deg, var(--green), var(--orange), var(--red));
+            border-radius: 2px;
+            transition: width .5s ease;
         }
 
-        .gauge-labels {
-            display: flex;
-            justify-content: space-between;
-            font-size: .7rem;
-            color: var(--muted);
-        }
-
-        .outlier-note {
-            margin-top: 1.25rem;
-            background: rgba(251, 146, 60, .07);
-            border: 1px solid rgba(251, 146, 60, .25);
-            border-radius: .75rem;
-            padding: 1rem;
+        .alert-box {
+            margin-top: 1rem;
+            padding: .85rem 1rem;
+            border-radius: 2px;
             font-size: .8rem;
-            color: var(--muted);
             line-height: 1.6;
         }
 
-        /* Empty / loading states */
-        .empty {
-            color: var(--muted);
-            font-size: .875rem;
-            text-align: center;
-            padding: 2rem 0;
+        .alert-ok {
+            background: rgba(63, 185, 80, .07);
+            border: 1px solid rgba(63, 185, 80, .2);
+            color: var(--green);
         }
 
-        @media (max-width: 768px) {
-            body {
-                padding: 1rem;
+        .alert-warn {
+            background: rgba(210, 153, 34, .07);
+            border: 1px solid rgba(210, 153, 34, .2);
+            color: var(--orange);
+        }
+
+        .alert-crit {
+            background: rgba(248, 81, 73, .07);
+            border: 1px solid rgba(248, 81, 73, .2);
+            color: var(--red);
+        }
+
+        @media (max-width: 900px) {
+            .kpi-row {
+                grid-template-columns: 1fr 1fr;
             }
 
-            h1 {
-                font-size: 1.6rem;
-            }
-
-            .content-grid {
+            .two-col {
                 grid-template-columns: 1fr;
             }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .panel,
+        .kpi {
+            /* Using transform/opacity for performance */
+            animation: fadeUp .3s ease-out forwards;
         }
     </style>
 </head>
 
 <body>
+    <div class="main-container">
+        <nav>
+            <a href="/" class="back-btn">&#8592; Fleet Overview</a>
+            <span style="color:var(--muted);font-size:.8rem"><span class="live-dot"></span>Live · refreshes every
+                10s</span>
+        </nav>
 
-    <nav>
-        <a href="/" class="back-btn">&#8592; Global overview</a>
-        <div class="live-badge">
-            <div class="dot"></div>Live
+        <div class="page-header">
+            <div>
+                <h1 id="machine-name">Loading…</h1>
+                <p class="meta" id="machine-id"></p>
+            </div>
+            <div style="text-align:right">
+                <span class="status-pill" id="status-pill">—</span>
+                <p style="color:var(--muted);font-size:.75rem;margin-top:.4rem" id="timestamp"></p>
+            </div>
         </div>
-    </nav>
 
-    <div class="page-header">
-        <div>
-            <h1 id="machine-name">Loading…</h1>
-            <p style="color:var(--muted); margin-top:.25rem;" id="machine-id"></p>
+        <!-- KPI Row -->
+        <div class="kpi-row">
+            <div class="kpi">
+                <div class="kpi-label">E03 Errors (8h)</div>
+                <div class="kpi-value" id="kpi-e03" style="color:var(--red)">—</div>
+                <div id="tag-e03"></div>
+            </div>
+            <div class="kpi">
+                <div class="kpi-label">E0 Production Start</div>
+                <div class="kpi-value" id="kpi-e0" style="color:var(--blue)">—</div>
+            </div>
+            <div class="kpi">
+                <div class="kpi-label">E1 Production Stop</div>
+                <div class="kpi-value" id="kpi-e1" style="color:var(--green)">—</div>
+            </div>
+            <div class="kpi">
+                <div class="kpi-label">Total Events (8h)</div>
+                <div class="kpi-value" id="kpi-total" style="color:var(--muted)">—</div>
+                <div id="tag-baseline"></div>
+            </div>
         </div>
-        <div>
-            <span class="status-pill" id="status-pill">—</span>
-            <p style="color:var(--muted); font-size:.75rem; margin-top:.5rem; text-align:right;" id="timestamp"></p>
-        </div>
-    </div>
 
-    <!-- KPI row -->
-    <div class="kpi-grid">
-        <div class="kpi">
-            <div class="kpi-label">Active E03 Errors</div>
-            <div class="kpi-value" id="kpi-e03" style="color:var(--red)">—</div>
-        </div>
-        <div class="kpi">
-            <div class="kpi-label">E0 Production Starts</div>
-            <div class="kpi-value" id="kpi-e0" style="color:var(--blue)">—</div>
-        </div>
-        <div class="kpi">
-            <div class="kpi-label">E1 Production Stops</div>
-            <div class="kpi-value" id="kpi-e1" style="color:var(--green)">—</div>
-        </div>
-        <div class="kpi">
-            <div class="kpi-label">Total Events (8h)</div>
-            <div class="kpi-value" id="kpi-total" style="color:var(--muted)">—</div>
-        </div>
-    </div>
-
-    <!-- Main panels -->
-    <div class="content-grid">
+        <!-- Timeline Panel -->
         <div class="panel">
-            <h2>Event Breakdown by Process</h2>
+            <div class="panel-head">
+                <div class="panel-title">8-Hour Event Timeline</div>
+                <div class="legend">
+                    <span><span class="dot-sq" style="background:var(--blue)"></span>E0 Start</span>
+                    <span><span class="dot-sq" style="background:var(--green)"></span>E1 Stop</span>
+                    <span><span class="dot-sq" style="background:var(--red)"></span>E03 Error</span>
+                </div>
+            </div>
+            <div class="timeline-wrap">
+                <div class="timeline-bars" id="timeline-bars"></div>
+            </div>
+        </div>
+
+        <!-- Hot Errors + Breakdown -->
+        <div class="two-col">
+            <!-- Hot Errors -->
+            <div class="panel">
+                <div class="panel-title" style="margin-bottom:1rem">🔥 Hot Errors — Recurring E03</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Process</th>
+                            <th>Description</th>
+                            <th style="text-align:right">Hits</th>
+                        </tr>
+                    </thead>
+                    <tbody id="hot-error-body">
+                        <tr>
+                            <td colspan="3" class="empty-row">Loading…</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Error Severity + Outlier -->
+            <div class="panel">
+                <div class="panel-title" style="margin-bottom:.5rem">Error Severity</div>
+                <div class="gauge-number" id="gauge-num">—</div>
+                <div class="gauge-bar">
+                    <div class="gauge-fill" id="gauge-fill" style="width:0%"></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted)">
+                    <span>0</span><span>Threshold: 10</span>
+                </div>
+                <div class="alert-box alert-warn" id="outlier-box">Comparing against historical baseline…</div>
+
+                <!-- Baseline comparison -->
+                <div style="margin-top:1rem;border-top:1px solid var(--border);padding-top:1rem" id="baseline-section"
+                    hidden>
+                    <div class="panel-title" style="margin-bottom:.75rem">30-Day Baseline (avg/day)</div>
+                    <table id="baseline-table">
+                        <thead>
+                            <tr>
+                                <th>Process</th>
+                                <th>Event</th>
+                                <th style="text-align:right">Avg</th>
+                            </tr>
+                        </thead>
+                        <tbody id="baseline-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Production Breakdown -->
+        <div class="panel">
+            <div class="panel-title" style="margin-bottom:1rem">Production Breakdown — by Process</div>
             <table>
                 <thead>
                     <tr>
@@ -365,114 +603,178 @@
                 </thead>
                 <tbody id="prod-table-body">
                     <tr>
-                        <td colspan="3" class="empty">Loading…</td>
+                        <td colspan="3" class="empty-row">Loading…</td>
                     </tr>
                 </tbody>
             </table>
         </div>
 
-        <div class="panel">
-            <h2>Error (E03) Severity</h2>
-            <div class="gauge-wrap">
-                <div class="big-number" id="error-big">—</div>
-                <p style="color:var(--muted); font-size:.8rem; margin-top:.25rem;">alarms in last 8 hours</p>
-            </div>
-            <div class="gauge-bar">
-                <div class="gauge-fill" id="gauge-fill" style="width:0%"></div>
-            </div>
-            <div class="gauge-labels">
-                <span>0</span>
-                <span>Threshold: 10</span>
-            </div>
-            <div class="outlier-note" id="outlier-note">
-                Checking against historical baseline…
-            </div>
-        </div>
-    </div>
+        <script>
+            const machineId = window.location.pathname.split('/').pop();
 
-    <script>
-        // Extract machine-id from path: /machine/<id>
-        const machineId = window.location.pathname.split('/').pop();
+            /* ── Timeline ──────────────────────────────────── */
+            function renderTimeline(data) {
+                const wrap = document.getElementById('timeline-bars');
+                wrap.innerHTML = '';
 
-        async function loadDetail() {
-            try {
-                const response = await fetch(`/api/machine/${machineId}`);
-                if (!response.ok) {
-                    document.getElementById('machine-name').textContent = 'Machine not found';
+                if (!data || data.length === 0) {
+                    wrap.innerHTML = '<div class="timeline-empty">No event history for this window.</div>';
                     return;
                 }
-                const d = await response.json();
 
-                // Header
-                document.getElementById('machine-name').textContent = d.name;
-                document.getElementById('machine-id').textContent = d.machine_id;
-                document.getElementById('timestamp').textContent = `Last synced: ${d.timestamp}`;
-                document.title = `PLC Logger | ${d.name}`;
+                const maxVal = Math.max(...data.map(d => (d.E0 || 0) + (d.E1 || 0) + (d.E03 || 0)), 1);
 
-                // Status pill
-                const pill = document.getElementById('status-pill');
-                pill.textContent = d.status;
-                pill.className = 'status-pill ' + d.status.toLowerCase();
+                data.forEach(h => {
+                    const h0 = ((h.E0 || 0) / maxVal) * 100;
+                    const h1 = ((h.E1 || 0) / maxVal) * 100;
+                    const h03 = ((h.E03 || 0) / maxVal) * 100;
 
-                // KPIs
-                const e03 = d.e03_count || 0;
-                let e0Total = 0, e1Total = 0;
-                (d.prod_rows || []).forEach(r => {
-                    if (r.event === 'E0') e0Total += r.count;
-                    if (r.event === 'E1') e1Total += r.count;
+                    const col = document.createElement('div');
+                    col.className = 't-col';
+                    col.title = `${h.hour} — E0:${h.E0 || 0} E1:${h.E1 || 0} E03:${h.E03 || 0}`;
+                    col.innerHTML = `
+                    <div class="t-seg seg-e03" style="height:${h03}%"></div>
+                    <div class="t-seg seg-e1"  style="height:${h1}%"></div>
+                    <div class="t-seg seg-e0"  style="height:${h0}%"></div>
+                    <div class="t-hour">${h.hour}</div>
+                `;
+                    wrap.appendChild(col);
                 });
-                const total = e0Total + e1Total + e03;
+            }
 
-                document.getElementById('kpi-e03').textContent = e03;
-                document.getElementById('kpi-e0').textContent = e0Total;
-                document.getElementById('kpi-e1').textContent = e1Total;
-                document.getElementById('kpi-total').textContent = total;
-
-                // Event table
-                const tbody = document.getElementById('prod-table-body');
+            /* ── Hot Errors ────────────────────────────────── */
+            function renderHotErrors(errors) {
+                const tbody = document.getElementById('hot-error-body');
+                if (!errors || errors.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="3" class="empty-row">✅ No repeating E03 errors detected.</td></tr>';
+                    return;
+                }
                 tbody.innerHTML = '';
-                if (!d.prod_rows || d.prod_rows.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="3" class="empty">No events recorded in this window.</td></tr>';
-                } else {
-                    d.prod_rows.forEach(r => {
+                errors.forEach(e => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                    <td class="mono">${e.process || '—'}</td>
+                    <td>${e.error_desc || 'General Fault'}</td>
+                    <td style="text-align:right"><span class="count-badge">${e.count}</span></td>
+                `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            /* ── Baseline table ────────────────────────────── */
+            function renderBaseline(baseline) {
+                const section = document.getElementById('baseline-section');
+                const tbody = document.getElementById('baseline-body');
+                if (!baseline || Object.keys(baseline).length === 0) return;
+
+                tbody.innerHTML = '';
+                let hasRows = false;
+                for (const [event, procMap] of Object.entries(baseline)) {
+                    for (const [proc, avg] of Object.entries(procMap)) {
+                        hasRows = true;
                         const tr = document.createElement('tr');
-                        const badgeClass = r.event.replace('.', '') || 'E0';
                         tr.innerHTML = `
-                        <td>${r.process}</td>
-                        <td><span class="event-badge ${badgeClass}">${r.event}</span></td>
-                        <td class="count-cell">${r.count}</td>
+                        <td class="mono">${proc}</td>
+                        <td><span class="event-badge ev-${event.replace('.', '')}">${event}</span></td>
+                        <td style="text-align:right;font-family:monospace">${(+avg).toFixed(1)}</td>
                     `;
                         tbody.appendChild(tr);
-                    });
+                    }
                 }
-
-                // Error gauge
-                document.getElementById('error-big').textContent = e03;
-                const pct = Math.min(e03 / 10 * 100, 100);
-                document.getElementById('gauge-fill').style.width = pct + '%';
-
-                // Outlier note
-                const note = document.getElementById('outlier-note');
-                if (e03 === 0) {
-                    note.textContent = '✅ No E03 errors detected. Machine performing normally.';
-                    note.style.borderColor = 'rgba(74,222,128,.25)';
-                    note.style.background = 'rgba(74,222,128,.07)';
-                } else if (e03 >= 10) {
-                    note.textContent = `🚨 ALERT: ${e03} errors exceed the threshold of 10. Investigate immediately.`;
-                    note.style.borderColor = 'rgba(248,113,113,.4)';
-                    note.style.background = 'rgba(248,113,113,.07)';
-                } else {
-                    note.textContent = `⚠️ ${e03} error(s) recorded. Monitor closely — threshold is 10.`;
-                }
-
-            } catch (err) {
-                console.error('Failed to load machine detail:', err);
+                if (hasRows) section.hidden = false;
             }
-        }
 
-        loadDetail();
-        setInterval(loadDetail, 10000);   // refresh every 10 s
-    </script>
+            /* ── Outlier box ───────────────────────────────── */
+            function renderOutlier(e03) {
+                const box = document.getElementById('outlier-box');
+                const tag = document.getElementById('tag-e03');
+                if (e03 === 0) {
+                    box.className = 'alert-box alert-ok';
+                    box.textContent = '✅ No E03 errors in this window. Machine performing normally.';
+                    tag.innerHTML = '<span class="kpi-tag tag-ok">Nominal</span>';
+                } else if (e03 >= 10) {
+                    box.className = 'alert-box alert-crit';
+                    box.textContent = `🚨 CRITICAL — ${e03} errors exceed the threshold of 10. Investigate immediately.`;
+                    tag.innerHTML = '<span class="kpi-tag tag-crit">Critical</span>';
+                } else {
+                    box.className = 'alert-box alert-warn';
+                    box.textContent = `⚠️ ${e03} error(s) recorded. Threshold is 10 — monitor closely.`;
+                    tag.innerHTML = '<span class="kpi-tag tag-warn">Warning</span>';
+                }
+            }
+
+            /* ── Production Breakdown ──────────────────────── */
+            function renderProdTable(rows) {
+                const tbody = document.getElementById('prod-table-body');
+                if (!rows || rows.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="3" class="empty-row">No production events recorded in this window.</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = '';
+                rows.forEach(r => {
+                    const cls = (r.event || '').replace('.', '');
+                    tbody.innerHTML += `
+                    <tr>
+                        <td class="mono">${r.process}</td>
+                        <td><span class="event-badge ev-${cls}">${r.event}</span></td>
+                        <td style="text-align:right;font-family:monospace">${r.count}</td>
+                    </tr>`;
+                });
+            }
+
+            /* ── Main Refresh ──────────────────────────────── */
+            async function loadDetail() {
+                try {
+                    const res = await fetch(`/api/machine/${machineId}`);
+                    if (!res.ok) {
+                        document.getElementById('machine-name').textContent = 'Machine not found';
+                        return;
+                    }
+                    const d = await res.json();
+
+                    document.title = `${d.name} | PLC Logger`;
+                    document.getElementById('machine-name').textContent = d.name;
+                    document.getElementById('machine-id').textContent = d.machine_id;
+                    document.getElementById('timestamp').textContent = `Last synced: ${d.timestamp}`;
+
+                    // Status pill
+                    const pill = document.getElementById('status-pill');
+                    pill.textContent = d.status;
+                    pill.className = `status-pill status-${(d.status || 'offline').toLowerCase()}`;
+
+                    // KPIs
+                    const e03 = d.e03_count || 0;
+                    let e0Total = 0, e1Total = 0;
+                    (d.prod_rows || []).forEach(r => {
+                        if (r.event === 'E0') e0Total += r.count;
+                        if (r.event === 'E1') e1Total += r.count;
+                    });
+                    const total = e0Total + e1Total + e03;
+
+                    document.getElementById('kpi-e03').textContent = e03;
+                    document.getElementById('kpi-e0').textContent = e0Total;
+                    document.getElementById('kpi-e1').textContent = e1Total;
+                    document.getElementById('kpi-total').textContent = total;
+
+                    // Gauge
+                    document.getElementById('gauge-num').textContent = e03;
+                    document.getElementById('gauge-fill').style.width = Math.min(e03 / 10 * 100, 100) + '%';
+
+                    renderTimeline(d.timeline);
+                    renderHotErrors(d.e03_summary);
+                    renderOutlier(e03);
+                    renderProdTable(d.prod_rows);
+                    renderBaseline(d.baseline);
+
+                } catch (err) {
+                    console.error('Failed to load machine detail:', err);
+                }
+            }
+
+            loadDetail();
+            setInterval(loadDetail, 10000);
+        </script>
+    </div> <!-- .main-container -->
 </body>
 
 </html>

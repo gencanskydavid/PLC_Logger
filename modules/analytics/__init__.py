@@ -9,12 +9,23 @@ class AnalyticsEngine:
         if share_data_path:
             self.share_data_path = share_data_path
         else:
-            # Check local project folder first, then absolute fallback
-            local_path = os.path.join(os.getcwd(), "ShareData")
-            if os.path.exists(local_path):
-                self.share_data_path = local_path
-            else:
-                self.share_data_path = "C:/ShareData"
+            # Robust path resolution for ShareData
+            import sys
+            # 1. Check relative to current working directory
+            paths_to_check = [
+                os.path.join(os.getcwd(), "ShareData"),
+                # 2. Check relative to executable/script path (important for frozen exes)
+                os.path.join(os.path.dirname(sys.executable if getattr(sys, 'frozen', False) else __file__), "ShareData"),
+                os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "ShareData"),
+                # 3. Absolute fallback
+                "C:/ShareData"
+            ]
+            
+            self.share_data_path = "C:/ShareData" # Default fallback
+            for p in paths_to_check:
+                if os.path.exists(p):
+                    self.share_data_path = p
+                    break
         
         print(f"AnalyticsEngine utilizing data path: {self.share_data_path}")
 
@@ -95,6 +106,45 @@ class AnalyticsEngine:
         baseline = daily_counts.groupby(['process', 'event_code'])['count'].mean().unstack(fill_value=0)
         return baseline
 
+    def get_timeline_data(self, df, window_hours=8):
+        """Resamples events into hourly bins for timeline visualization."""
+        if df.empty:
+            return []
+            
+        try:
+            # Create a copy and parse time
+            tdf = df.copy()
+            # Handle potential header issues by ensuring common columns
+            if 'time' not in tdf.columns:
+                return []
+                
+            # Convert time to datetime (assuming HH:MM:SS format from log)
+            # We use today's date since logs don't include full date in 'time' column usually
+            today = datetime.now().date()
+            tdf['datetime'] = pd.to_datetime(tdf['time'].apply(lambda x: f"{today} {x}"), errors='coerce')
+            tdf = tdf.dropna(subset=['datetime'])
+            
+            if tdf.empty:
+                return []
+                
+            # Filter for last N hours
+            cutoff = datetime.now() - timedelta(hours=window_hours)
+            tdf = tdf[tdf['datetime'] >= cutoff]
+            
+            # Group by hour and event_code
+            tdf['hour'] = tdf['datetime'].dt.strftime('%H:00')
+            timeline = tdf.groupby(['hour', 'event_code']).size().unstack(fill_value=0)
+            
+            # Ensure all relevant codes exist
+            for code in ['E0', 'E1', 'E03']:
+                if code not in timeline.columns:
+                    timeline[code] = 0
+            
+            return timeline.reset_index().to_dict(orient='records')
+        except Exception as e:
+            print(f"Timeline generation failed: {e}")
+            return []
+
     def process_recent_data(self, window_hours=8, compare_historical=True):
         """Main entry point for calculating report data."""
         files = self.get_log_files(hours=window_hours)
@@ -128,6 +178,7 @@ class AnalyticsEngine:
         results = {
             'e03_summary': self.analyze_e03_repeats(full_df),
             'prod_stats': self.get_production_stats(full_df),
+            'timeline': self.get_timeline_data(full_df, window_hours),
             'machine_name': settings.MACHINE_NAME,
             'timestamp': datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         }

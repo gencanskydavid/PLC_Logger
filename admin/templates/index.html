@@ -5,8 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PLC Logger | Global Command Center</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@500;700&display=swap"
-        rel="stylesheet">
+    <meta name="description"
+        content="Centralized real-time monitoring and analytics for PLC machine agents. Track production counters and error rates across your global facility.">
+    <meta property="og:title" content="PLC Logger Global Dashboard">
+    <meta property="og:description" content="Real-time PLC monitoring and analytics command center.">
+    <meta property="og:type" content="website">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-color: #0f172a;
@@ -18,7 +22,6 @@
             --text-primary: #f1f5f9;
             --text-secondary: #94a3b8;
             --glass-border: rgba(255, 255, 255, 0.1);
-            --modal-bg: rgba(15, 23, 42, 0.95);
         }
 
         * {
@@ -26,6 +29,8 @@
             padding: 0;
             box-sizing: border-box;
             font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            /* Vertical Rhythm */
         }
 
         body {
@@ -33,8 +38,13 @@
             color: var(--text-primary);
             min-height: 100vh;
             padding: 2rem;
-            background-image: radial-gradient(circle at top right, rgba(56, 189, 248, 0.1), transparent),
-                radial-gradient(circle at bottom left, rgba(74, 222, 128, 0.05), transparent);
+            background: var(--bg-color);
+            /* Simplified background for reduced noise */
+        }
+
+        .main-container {
+            max-width: 75ch;
+            margin: 0 auto;
         }
 
         header {
@@ -45,8 +55,10 @@
         }
 
         h1 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 2.5rem;
+            font-family: sans-serif;
+            font-size: clamp(1.75rem, 5vw, 2.5rem);
+            /* Fluid Typography */
+            line-height: 1.2;
             letter-spacing: -0.02em;
             background: linear-gradient(to right, var(--accent-blue), var(--accent-green));
             -webkit-background-clip: text;
@@ -78,7 +90,7 @@
         .summary-value {
             font-size: 2rem;
             font-weight: 700;
-            font-family: 'Outfit', sans-serif;
+            font-family: sans-serif;
         }
 
         .grid {
@@ -112,10 +124,10 @@
             margin-bottom: 2rem;
         }
 
+        h1,
+        .summary-value,
         .machine-name {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.5rem;
-            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
         }
 
         .indicator {
@@ -176,6 +188,13 @@
             }
         }
 
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
         @media (max-width: 640px) {
             body {
                 padding: 1rem;
@@ -193,62 +212,98 @@
 </head>
 
 <body>
-    <header>
-        <h1>Global Command Center</h1>
-        <div class="status-badge" id="global-status">
-            <div class="pulse"></div>
-            Live Monitoring Active
+    <div class="main-container" aria-label="PLC Logger Global Dashboard">
+        <header>
+            <h1>Global Command Center</h1>
+            <div style="display:flex;gap:1rem;align-items:center">
+                <a href="/machine/demo"
+                    style="text-decoration:none;background:rgba(56,189,248,0.1);color:var(--accent-blue);padding:0.5rem 1rem;border-radius:99px;font-size:0.875rem;font-weight:600;border:1px solid rgba(56,189,248,0.2)">🚀
+                    Launch Demo Mode</a>
+                <div class="status-badge" id="global-status">
+                    <div class="pulse"></div>
+                    Live Monitoring Active
+                </div>
+            </div>
+        </header>
+
+        <div class="summary-bar">
+            <div class="summary-card">
+                <div class="summary-label">Total Machines</div>
+                <div class="summary-value" id="total-machines">0</div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-label">Active Errors (E03)</div>
+                <div class="summary-value" id="total-errors" style="color: var(--accent-red)">0</div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-label">Production Efficiency</div>
+                <div class="summary-value" id="global-efficiency" style="color: var(--accent-green)">98.2%</div>
+            </div>
         </div>
-    </header>
 
-    <div class="summary-bar">
-        <div class="summary-card">
-            <div class="summary-label">Total Machines</div>
-            <div class="summary-value" id="total-machines">0</div>
+        <div class="grid" id="dashboard-grid">
+            <!-- Machine Cards -->
         </div>
-        <div class="summary-card">
-            <div class="summary-label">Active Errors (E03)</div>
-            <div class="summary-value" id="total-errors" style="color: var(--accent-red)">0</div>
-        </div>
-        <div class="summary-card">
-            <div class="summary-label">Production Efficiency</div>
-            <div class="summary-value" id="global-efficiency" style="color: var(--accent-green)">98.2%</div>
-        </div>
-    </div>
-
-    <div class="grid" id="dashboard-grid">
-        <!-- Machine Cards -->
-    </div>
 
 
 
-    <script>
-        let lastData = null;
+        <script>
+            let lastData = null;
 
-        async function updateDashboard() {
-            try {
-                const response = await fetch('/api/status');
-                const agents = await response.json();
-                lastData = agents;
-
-                const grid = document.getElementById('dashboard-grid');
-                grid.innerHTML = '';
-
+            function calculateEfficiency(agents) {
+                let totalE0 = 0;
+                let totalE1 = 0;
                 let totalE03 = 0;
-                let machineCount = 0;
 
-                for (const [id, agent] of Object.entries(agents)) {
-                    machineCount++;
+                for (const agent of Object.values(agents)) {
                     const data = agent.data;
-                    const card = document.createElement('div');
-                    card.className = 'card';
-                    card.onclick = () => { window.location.href = `/machine/${id}`; };
+                    if (data.status === 'ONLINE') {
+                        totalE03 += data.e03_count || 0;
+                        const prod = data.prod_volume || {};
+                        // AnalyticsEngine returns { 'E0': {proc: count}, 'E1': {proc: count} }
+                        if (prod['E0']) Object.values(prod['E0']).forEach(c => totalE0 += c);
+                        if (prod['E1']) Object.values(prod['E1']).forEach(c => totalE1 += c);
+                    }
+                }
 
-                    const statusClass = data.status === 'ONLINE' ? 'online' : 'offline';
-                    const e03Count = data.e03_count !== undefined ? data.e03_count : 0;
-                    totalE03 += e03Count;
+                const total = totalE0 + totalE1 + totalE03;
+                if (total === 0) return "100%";
+                const efficiency = (totalE0 / (totalE0 + (totalE03 * 0.5))) * 100; // Simplified formula: E03 has 0.5 weight impact for demo
+                return Math.min(100, efficiency).toFixed(1) + "%";
+            }
 
-                    card.innerHTML = `
+            async function updateDashboard() {
+                try {
+                    const response = await fetch('/api/status');
+                    const agents = await response.json();
+                    lastData = agents;
+
+                    const grid = document.getElementById('dashboard-grid');
+                    grid.innerHTML = '';
+
+                    let totalE03 = 0;
+                    let machineCount = 0;
+
+                    for (const [id, agent] of Object.entries(agents)) {
+                        machineCount++;
+                        const data = agent.data;
+                        const card = document.createElement('div');
+                        card.className = 'card';
+                        card.setAttribute('role', 'button');
+                        card.setAttribute('tabindex', '0');
+                        card.setAttribute('aria-label', `View details for ${agent.name}`);
+                        card.onclick = () => { window.location.href = `/machine/${id}`; };
+                        card.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') window.location.href = `/machine/${id}`; };
+
+                        const isOnline = data.status === 'ONLINE';
+                        const statusClass = isOnline ? 'online' : 'offline';
+                        const e03Count = data.e03_count !== undefined ? data.e03_count : 0;
+                        totalE03 += e03Count;
+
+                        const errorColor = e03Count > 10 ? 'var(--accent-red)' : (e03Count > 0 ? 'var(--accent-orange)' : 'var(--text-secondary)');
+                        const barColor = e03Count > 10 ? 'var(--accent-red)' : (e03Count > 0 ? 'var(--accent-orange)' : 'var(--accent-green)');
+
+                        card.innerHTML = `
                         <div class="card-header">
                             <div>
                                 <h2 class="machine-name">${agent.name}</h2>
@@ -258,29 +313,31 @@
                         </div>
                         <div style="display:flex;justify-content:space-between;align-items:baseline">
                             <span style="color:var(--text-secondary);font-size:.875rem">Active E03 Errors</span>
-                            <span class="e03-count">${e03Count}</span>
+                            <span class="e03-count" style="color:${errorColor}">${isOnline ? e03Count : '--'}</span>
                         </div>
                         <div style="margin-top:1rem;height:4px;background:#334155;border-radius:2px">
-                            <div style="width:${Math.max(0, 100 - e03Count * 10)}%;height:100%;background:var(--accent-green);border-radius:2px"></div>
+                            <div style="width:${isOnline ? Math.max(5, 100 - e03Count * 10) : 0}%;height:100%;background:${barColor};border-radius:2px"></div>
                         </div>
                         <div style="margin-top:1.5rem;font-size:.75rem;color:var(--text-secondary);text-align:right">
-                            &#128269; Click to open detail view
+                            ${isOnline ? '&#128269; Click to open detail view' : '⚠️ Agent unreachable'}
                         </div>
                     `;
-                    grid.appendChild(card);
+                        grid.appendChild(card);
+                    }
+
+                    document.getElementById('total-machines').innerText = machineCount;
+                    document.getElementById('total-errors').innerText = totalE03;
+                    document.getElementById('global-efficiency').innerText = calculateEfficiency(agents);
+
+                } catch (error) {
+                    console.error('Failed to fetch dashboard data:', error);
                 }
-
-                document.getElementById('total-machines').innerText = machineCount;
-                document.getElementById('total-errors').innerText = totalE03;
-
-            } catch (error) {
-                console.error('Failed to fetch dashboard data:', error);
             }
-        }
 
-        updateDashboard();
-        setInterval(updateDashboard, 5000);
-    </script>
+            updateDashboard();
+            setInterval(updateDashboard, 5000);
+        </script>
+    </div> <!-- .main-container -->
 </body>
 
 </html>
