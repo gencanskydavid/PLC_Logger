@@ -1,3 +1,8 @@
+"""
+Main server module for the PLC Logger.
+Implements a threaded TCP server to receive event data from PLC agents and a lightweight
+HTTP server for dashboard status reporting.
+"""
 import socket
 import threading
 import logging
@@ -12,7 +17,18 @@ from modules.analytics import AnalyticsEngine
 HOST = '0.0.0.0'
 
 class ThreadedServer:
+    """
+    A multi-threaded TCP server that listens for connections from PLC/Robot agents.
+    It handles concurrent data processing and background reporting tasks.
+    """
     def __init__(self, host, port):
+        """
+        Initializes the server with host and port, and starts background services.
+
+        Args:
+            host (str): The IP address to bind to.
+            port (int): The port number to listen on.
+        """
         self.host = host
         self.port = port
         self.ServerSocket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -33,7 +49,10 @@ class ThreadedServer:
             raise # If bind failed, stop right here
 
     def status_http_server(self):
-        """Ultra-lightweight HTTP server to serve JSON stats."""
+        """
+        Ultra-lightweight HTTP server to serve machine-level status in JSON format.
+        Useful for local dashboard polling and monitoring.
+        """
         import http.server
         import json
 
@@ -75,7 +94,10 @@ class ThreadedServer:
         httpd.serve_forever()
 
     def daily_reporter_loop(self):
-        """Background loop to send reports once a day."""
+        """
+        Background service that periodically generates and sends production reports.
+        Typically runs once every 24 hours to summarize machine performance.
+        """
         logging.info("Daily reporter service started.")
         while self.running:
             try:
@@ -96,6 +118,10 @@ class ThreadedServer:
                 time.sleep(60)
 
     def listen(self):
+        """
+        Main loop to accept incoming TCP connections from agents.
+        Spawns a new thread for each client to handle concurrent requests.
+        """
         self.ServerSocket.listen(10) # Increase backlog for number of clients
         logging.info(f'Server listening on {self.host}:{self.port}...')
         print ("Waiting for connection...")
@@ -118,6 +144,13 @@ class ThreadedServer:
                 time.sleep(1)
 
     def listen_to_client(self, connection, address):
+        """
+        Communicates with a single connected client in a dedicated thread.
+
+        Args:
+            connection (socket.socket): The client connection object.
+            address (tuple): The client's IP and port.
+        """
         # Set timeout for reading from client, for ex. 10s 
         # To zabrání "visícím" vláknům, když se klient odmlčí
         connection.settimeout(10.0)
@@ -150,7 +183,16 @@ class ThreadedServer:
             logging.info(f"Connection closed for {address}")
 
     def process_data(self, data):
-        """Oddělená logika zpracování dat pro čistší kód"""
+        """
+        Interprets raw received data based on the configured device type.
+        Parses the binary data and triggers the logging sequence.
+
+        Args:
+            data (bytes): Raw bytes received from the agent.
+
+        Returns:
+            bytes: Acknowledgement reply to be sent back to the agent.
+        """
         # Default reply
         reply = int.to_bytes(123, length=6, byteorder='little')
 

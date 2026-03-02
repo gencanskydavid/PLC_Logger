@@ -1,3 +1,7 @@
+"""
+Analytics module for processing PLC event logs.
+Provides the AnalyticsEngine class for data analysis, reporting, and timeline generation.
+"""
 import pandas as pd
 import os
 import glob
@@ -5,7 +9,18 @@ from datetime import datetime, timedelta
 from modules.core import settings
 
 class AnalyticsEngine:
+    """
+    Engine for analyzing PLC log data.
+    Handles data ingestion, statistical analysis, and formatting for reports.
+    """
     def __init__(self, share_data_path=None):
+        """
+        Initialize the AnalyticsEngine.
+
+        Args:
+            share_data_path (str, optional): Custom path to log data. 
+                                            If None, attempts auto-resolution.
+        """
         if share_data_path:
             self.share_data_path = share_data_path
         else:
@@ -30,6 +45,15 @@ class AnalyticsEngine:
         print(f"AnalyticsEngine utilizing data path: {self.share_data_path}")
 
     def get_log_files(self, hours=24):
+        """
+        Finds CSV log files modified within a specific time window.
+
+        Args:
+            hours (int): Time window in hours to look back for log modifications.
+
+        Returns:
+            list: List of absolute file paths to the matching log files.
+        """
         """Finds CSV log files modified within the last N hours."""
         files = []
         # Search for ProdLog_*.csv files in the share directory structure
@@ -44,6 +68,15 @@ class AnalyticsEngine:
         return files
 
     def analyze_e03_repeats(self, df):
+        """
+        Analyzes E03 error frequency and identifies repeating patterns.
+
+        Args:
+            df (pd.DataFrame): DataFrame containing logged events.
+
+        Returns:
+            pd.DataFrame: Summary of E03 errors grouped by process and description.
+        """
         """Analyzes E03 error frequency and repeat patterns."""
         e03_df = df[df['event_code'] == 'E03'].copy()
         if e03_df.empty:
@@ -55,6 +88,15 @@ class AnalyticsEngine:
         return summary
 
     def get_production_stats(self, df):
+        """
+        Calculates production volume statistics from event codes.
+
+        Args:
+            df (pd.DataFrame): DataFrame containing logged events.
+
+        Returns:
+            pd.DataFrame: Pivot table of event counts grouped by process.
+        """
         """Calculates production volume based on E0 and E1 events."""
         # E0 is Start production/Counter Up, E1 is Finish
         prod_df = df[df['event_code'].isin(['E0', 'E1', 'E03'])].copy()
@@ -65,12 +107,31 @@ class AnalyticsEngine:
         return stats
 
     def detect_outliers(self, summary_df, threshold=10):
+        """
+        Identifies anomalies where error counts exceed a defined threshold.
+
+        Args:
+            summary_df (pd.DataFrame): Summary of errors per process.
+            threshold (int): Count above which an error is considered an outlier.
+
+        Returns:
+            pd.DataFrame: Filtered DataFrame containing only outlier events.
+        """
         """Detects if any error count exceeds a set threshold."""
         # Simple threshold-based outlier detection for now
         outliers = summary_df[summary_df['count'] >= threshold]
         return outliers
 
     def get_historical_baseline(self, days=30):
+        """
+        Calculates daily average event counts over a historical period.
+
+        Args:
+            days (int): Number of days to include in the baseline calculation.
+
+        Returns:
+            pd.DataFrame: Average daily counts of E0, E1, and E03 per process.
+        """
         """Calculates average counts of E0, E1, E03 per process over the last N days."""
         files = self.get_log_files(hours=24 * days)
         if not files:
@@ -107,6 +168,16 @@ class AnalyticsEngine:
         return baseline
 
     def get_timeline_data(self, df, window_hours=8):
+        """
+        Resamples events into hourly bins for visualization in a timeline.
+
+        Args:
+            df (pd.DataFrame): DataFrame containing events within the window.
+            window_hours (int): Duration of the timeline window in hours.
+
+        Returns:
+            list: List of dictionaries, each representing hourly event counts.
+        """
         """Resamples events into hourly bins for timeline visualization."""
         if df.empty:
             return []
@@ -146,6 +217,16 @@ class AnalyticsEngine:
             return []
 
     def process_recent_data(self, window_hours=8, compare_historical=True):
+        """
+        Integrates multiple analytics tasks to generate a comprehensive report.
+
+        Args:
+            window_hours (int): Time window for recent data analysis.
+            compare_historical (bool): Whether to include baseline comparison data.
+
+        Returns:
+            dict: Comprehensive results including summaries, stats, and timeline.
+        """
         """Main entry point for calculating report data."""
         files = self.get_log_files(hours=window_hours)
         if not files:

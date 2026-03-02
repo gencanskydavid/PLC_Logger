@@ -1,3 +1,7 @@
+"""
+Notification module for the PLC Logger.
+Handles sending HTML-formatted email reports using SMTP.
+"""
 import smtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
@@ -5,7 +9,18 @@ import logging
 from modules.core import settings
 
 def send_report(subject, body, recipients):
-    """Sends an email report if notifications are enabled."""
+    """
+    Sends an HTML email report to specified recipients.
+    Only proceeds if NOTIFICATIONS_ENABLED is set to True in the configuration.
+
+    Args:
+        subject (str): The subject line of the email.
+        body (str): The HTML content of the email body.
+        recipients (list): List of email addresses to receive the report.
+
+    Returns:
+        bool: True if the report was successfully dispatched (or drafted), False on failure.
+    """
     if not settings.NOTIFICATIONS_ENABLED:
         logging.info("Notifications are disabled in settings. Skipping email.")
         return False
@@ -38,7 +53,16 @@ def send_report(subject, body, recipients):
         return False
 
 def generate_html_report(analytics_data):
-    """Generates a simple HTML table for the email body."""
+    """
+    Formats raw analytics data into a clean HTML report.
+    Includes error summaries and production statistics in tabular format.
+
+    Args:
+        analytics_data (dict): Dictionary containing processed metrics and stats.
+
+    Returns:
+        str: A string containing the HTML content for the email.
+    """
     if not analytics_data:
         return "<p>No data recorded in the last 8 hours.</p>"
 

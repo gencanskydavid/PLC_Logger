@@ -1,3 +1,8 @@
+"""
+Web Dashboard application for the PLC Logger.
+Provides a central Flask-based interface to monitor multiple PLC agents in real-time.
+Features background polling, detailed machine analytics, and a demo mode.
+"""
 import os
 import sys
 import threading
@@ -24,7 +29,10 @@ lock = threading.Lock()
 
 
 def _poll_once():
-    """Single polling pass — shared by startup and loop."""
+    """
+    Executes a single polling cycle across all configured agents.
+    Updates the global agent_data_store with the latest retrieved metrics.
+    """
     for agent in AGENTS:
         agent_id = agent.get('id')
         agent_url = agent.get('url')
@@ -53,7 +61,10 @@ def _poll_once():
 
 
 def poll_agents():
-    """Background thread: poll immediately, then every 10 s."""
+    """
+    Background worker thread function that continuously polls configured agents.
+    Runs an initial poll on startup, then sleeps for a defined interval (10s).
+    """
     logging.info("Starting background poller...")
     _poll_once()                # populate store right away
     while True:
@@ -65,13 +76,20 @@ def poll_agents():
 
 @app.route('/')
 def index():
-    """Global overview page."""
+    """
+    Renders the global overview dashboard page showing all connected machines.
+    """
     return render_template('index.html')
 
 
 @app.route('/machine/<machine_id>')
 def machine_detail(machine_id):
-    """Single-machine detail page."""
+    """
+    Renders the detailed view page for a specific machine.
+
+    Args:
+        machine_id (str): Unique identifier for the machine/agent.
+    """
     if machine_id == 'demo':
         return render_template('machine.html')
     with lock:
@@ -84,7 +102,9 @@ def machine_detail(machine_id):
 
 @app.route('/api/status')
 def get_status():
-    """Returns summary status for all agents."""
+    """
+    API endpoint returning a JSON summary of all machines and their current states.
+    """
     with lock:
         return jsonify(agent_data_store)
 
@@ -144,7 +164,9 @@ def get_machine_detail(machine_id: str):
 
 @app.route('/api/agents')
 def list_agents():
-    """Returns a list of configured agent IDs and names."""
+    """
+    API endpoint returning a simple list of configured agent IDs and friendly names.
+    """
     result = []
     with lock:
         for aid, info in agent_data_store.items():
@@ -154,13 +176,18 @@ def list_agents():
 
 @app.route('/machine/demo')
 def machine_demo():
-    """Demo page — no live agent needed."""
+    """
+    Renders the machine detail page in standalone demo mode.
+    """
     return render_template('machine.html')
 
 
 @app.route('/api/machine/demo')
 def get_machine_demo():
-    """Returns realistic mock data for UI testing without a live PLC."""
+    """
+    API endpoint returning comprehensive mock data for UI and layout testing.
+    Useful when no live PLC agents are available during development.
+    """
     import random
     now = datetime.now()
 

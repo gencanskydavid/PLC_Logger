@@ -1,0 +1,14 @@
+# PLC Logger project context
+
+A multi-threaded industrial monitoring system.
+
+- **Primary Agents**: PLC (TCP), Robot (Delimiter-based).
+- **Core logic**: 
+    - `server.py`: TCP ingester and data handler.
+    - `modules/logger`: CSV file rotation and metadata parsing.
+    - `modules/analytics`: KPI calculation using Pandas.
+- **Admin**: Flask dashboard at `admin/dashboard_app.py`.
+- **Config**: `settings.yaml`.
+- **Standards**: English docstrings, Google-style. Sliced binary data processing.
+
+See `ARCHITECTURE.md` for detailed data flows.

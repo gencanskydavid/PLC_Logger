@@ -1,3 +1,8 @@
+"""
+PLC Client simulator module.
+Simulates a PLC/Robot agent that sends periodic event messages to the central server.
+Useful for testing and development purposes.
+"""
 import socket
 import threading
 import time
@@ -15,6 +20,13 @@ except socket.error as e:
 
 
 def send_periodic_message():
+    """
+    Constructs and sends a simulated event message to the central server.
+    The message format is determined by the DEVICE setting in the configuration.
+
+    Returns:
+        bool: True if the message was sent successfully, False otherwise.
+    """
     # Define the message you want to send periodically
     input_string = "12 34 56 78"  # Example data
     userList = input_string.split()

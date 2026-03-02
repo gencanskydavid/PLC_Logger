@@ -1,13 +1,18 @@
-# usr/bin/python3
+"""
+PLC Logger module for event logging and file management.
+Provides classes for parsing received event data and managing log file rotation and writing.
+"""
 import platform
 import sys
 import logging
+import datetime
 from pathlib import Path
 from modules.core import settings
 import pandas as pd
 import os
 from modules.core.utils import *
 
+# Path to the main executable or script
 PATH = os.path.abspath(os.path.dirname(sys.argv[0]))
 
 #DEFAULT_MODEL = "1AA-SA00533A"
@@ -27,6 +32,7 @@ else:
 
 
 class LoggerError(Exception):
+    """Custom exception for logging-related errors, with automated error reporting."""
     def __init__(self, msg=''):
         super().__init__(msg)
         self.msg = msg
@@ -35,23 +41,16 @@ class LoggerError(Exception):
 
 
 class Info(object):
+    """
+    Extracts and stores metadata from received PLC event data.
+    Provides methods to translate raw event codes into human-readable descriptions.
+    """
     def __init__(self, received):
         """
-        Contains basic information which are extracted from given data.
-        Public methods:
-            text() - Returns String which depends on event_code
-        Public members:
-            time - String with actual time
-            data - Received at index 0
-            process - Received at index 1
-            process_text - String from PROCESS_TEXT_DIC
-            event - Received at index 2
-            event_text - String from EVENT_TEXT_DIC
-            event_code - String from EVENT_CODE_DIC
-            model - Received at index 3
-            model_text - TODO Not used yet
+        Extracts and stores metadata from received PLC event data.
 
-        :param received: Received bytes
+        Args:
+            received (list/tuple): Raw data received from the PLC.
         """
 
         self.time = datetime.datetime.now().strftime("%y/%m/%d %H:%M:%S")
@@ -76,10 +75,10 @@ class Info(object):
 
     def _process_text(self):
         """
-        Looks for process text in dictionary
-        If nothing was found then the default value is returned
+        Retrieves the process name from the configuration based on the process ID.
 
-        :return: String
+        Returns:
+            str: The friendly name of the process.
         """
         try:
             return settings.PROCESS_TEXT_DIC[self.process]
@@ -89,10 +88,10 @@ class Info(object):
 
     def _event_text(self):
         """
-        Looks for even text in dictionary
-        If nothing was found the exception is raised and data are not logged
+        Retrieves the event description from the configuration based on the event ID.
 
-        :return: String
+        Returns:
+            str: Human-readable description of the event.
         """
         try:
             return settings.EVENT_TEXT_DIC[self.event]
@@ -101,10 +100,10 @@ class Info(object):
 
     def _event_code(self):
         """
-        Looks for event code in dictionary
-        If nothing was found the exception is raised and data are not logged
+        Retrieves the event code (e.g., E0, E03) based on the event ID.
 
-        :return: String
+        Returns:
+            str: Technical event code.
         """
         try:
             return settings.EVENT_CODE_DIC[self.event]
@@ -113,10 +112,10 @@ class Info(object):
 
     def _model_text(self):
         """
-        Looks for model text in dictionary
-        If nothing was found then the default value is returned
+        Retrieves the model name based on its numeric ID.
 
-        :return: String
+        Returns:
+            str: Name of the model.
         """
         try:
             return settings.MODEL_TEXT_DIC[self.model]
@@ -126,10 +125,10 @@ class Info(object):
         
     def _error_description(self):
         """
-        Looks for error description based on given error number (data)
-        If nothing was found the exception is raised and data are not logged
+        Looks up the specific error description from a CSV database based on the error code.
 
-        :return: String
+        Returns:
+            str: Detailed English error description.
         """
         path = f"{PATH}/Errors/error_p{self.process}.csv"
 
@@ -156,9 +155,10 @@ class Info(object):
 
     def text(self):
         """
-        Specific function to create string from received data.
+        Combines metadata and descriptions into a standardized log string.
 
-        :return: String which will be saved with Logger
+        Returns:
+            str: Formatted string ready to be saved in the CSV log.
         """
         text = f"{self.time},{self.event_code},{self.event_text}"
         description = text
@@ -184,12 +184,16 @@ class Info(object):
         return text
 
 class Logger(object):
+    """
+    Handles file I/O operations for event logging.
+    Responsible for directory management, file creation, and data persistence.
+    """
     def __init__(self, info):
         """
-        Used to log received data.
-        This class has no public methods and no public members.
+        Initializes the Logger and writes the provided Info object to a file.
 
-        :param info: Info object
+        Args:
+            info (Info): The Infostance containing data to be logged.
         """
         self._info = info
         self._folder_path = self._build_folder_path()
@@ -198,18 +202,17 @@ class Logger(object):
 
     def _build_folder_path(self):
         """
-        Builds path where logging file should be located.
+        Constructs the hierarchical folder path for storing the current logs.
 
-        :return: String
+        Returns:
+            str: Absolute path to the destination log folder.
         """
         specific = f"Process{self._info.process}/EasyProgram/Production inf/{self._info.model_text}/ProdLog"
         return f"{DEFAULT_PATH}/{specific}/{get_date('folder')}"
 
     def _check_folder_path(self):
         """
-        Check if folder path exists. If not, then it is created here.
-
-        :return: None
+        Verifies existence of the log folder, creating it and parent directories if missing.
         """
         try:
             Path(self._folder_path).mkdir(parents=True, exist_ok=True)
@@ -218,9 +221,7 @@ class Logger(object):
 
     def _write(self):
         """
-        Writes text extracted from Info object to file.
-
-        :return: None
+        Appends the log string generated from the Info object to the correct CSV file.
         """
         self._check_folder_path()
         log_data = self._info.text()

@@ -1,9 +1,24 @@
+"""
+Settings module for the PLC Logger.
+This module handles loading and parsing the configuration from settings.yaml.
+It supports robust path resolution to find the config file in different environments.
+"""
 import yaml
 import os
 import sys
 
 # Robust path resolution for settings.yaml
 def _find_config():
+    """
+    Locate the settings.yaml file using multiple strategies.
+    
+    1. Check relative to this file.
+    2. Check relative to the current working directory.
+    3. Check relative to the main script/executable.
+    
+    Returns:
+        str: Absolute path to the configuration file.
+    """
     # 1. Check relative to this file (up 2 levels from modules/core/settings.py)
     root_path = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     p1 = os.path.join(root_path, "settings.yaml")
@@ -23,6 +38,7 @@ CONFIG_PATH = _find_config()
 
 
 class ConfigError(Exception):
+    """Exception raised for errors in the configuration loading process."""
     pass
 
 try:
