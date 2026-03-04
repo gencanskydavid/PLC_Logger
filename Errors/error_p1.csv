@@ -1,1 +1,100 @@
-1,Some Error 1,#E7AB1F,No,None,,,0,0,0,0
+1,Buffer door1 is open,#FF0000,No,None,,,0,0,0,0
+2,Buffer door2 is open,#FF0000,No,None,,,0,0,0,0
+3,Buffer1 - Unlock door Error,#FF0000,No,None,,,0,0,0,0
+4,Buffer2 - Unlock door Error,#FF0000,No,None,,,0,0,0,0
+5,Buffer1 - Lock door error,#FF0000,No,None,,,0,0,0,0
+6,Buffer2 - Lock door error,#FF0000,No,None,,,0,0,0,0
+7,Buffer1 - Release pushout cylinder error,#FF0000,No,None,,,0,0,0,0
+8,Buffer2 - Release pushout cylinder error,#FF0000,No,None,,,0,0,0,0
+9,Buffer1 - Pushout cylinder error,#FF0000,No,None,,,0,0,0,0
+10,Buffer2 - Pushout cylinder error,#FF0000,No,None,,,0,0,0,0
+11,Buffer1 - Pushout sheet presence sensor OFF when shoud be ON,#FF0000,No,None,,,0,0,0,0
+12,Buffer2 - Pushout sheet presence sensor OFF when shoud be ON,#FF0000,No,None,,,0,0,0,0
+13,Buffer1 - Sheet presence sensor OFF when should be ON,#FF0000,No,None,,,0,0,0,0
+14,Buffer2 - Sheet presence sensor OFF when should be ON,#FF0000,No,None,,,0,0,0,0
+15,Buffer1 - Buffer presence sensor OFF when should be ON,#FF0000,No,None,,,0,0,0,0
+16,Buffer2 - Buffer presence sensor OFF when should be ON,#FF0000,No,None,,,0,0,0,0
+17,Buffer error 17,#FF0000,No,None,,,0,0,0,0
+18,Buffer error 18,#FF0000,No,None,,,0,0,0,0
+19,Buffer error 19,#FF0000,No,None,,,0,0,0,0
+20,Buffer error 20,#FF0000,No,None,,,0,0,0,0
+21,Buffer error 21,#FF0000,No,None,,,0,0,0,0
+22,Buffer error 22,#FF0000,No,None,,,0,0,0,0
+23,Buffer error 23,#FF0000,No,None,,,0,0,0,0
+24,Buffer error 24,#FF0000,No,None,,,0,0,0,0
+25,Buffer error 25,#FF0000,No,None,,,0,0,0,0
+26,Buffer error 26,#FF0000,No,None,,,0,0,0,0
+27,Buffer error 27,#FF0000,No,None,,,0,0,0,0
+28,Buffer error 28,#FF0000,No,None,,,0,0,0,0
+29,Buffer error 29,#FF0000,No,None,,,0,0,0,0
+30,Buffer error 30,#FF0000,No,None,,,0,0,0,0
+31,Buffer error 31,#FF0000,No,None,,,0,0,0,0
+32,Buffer error 32,#FF0000,No,None,,,0,0,0,0
+33,Buffer error 33,#FF0000,No,None,,,0,0,0,0
+34,Buffer error 34,#FF0000,No,None,,,0,0,0,0
+35,Buffer error 35,#FF0000,No,None,,,0,0,0,0
+36,Buffer error 36,#FF0000,No,None,,,0,0,0,0
+37,Buffer error 37,#FF0000,No,None,,,0,0,0,0
+38,Buffer error 38,#FF0000,No,None,,,0,0,0,0
+39,Buffer error 39,#FF0000,No,None,,,0,0,0,0
+40,Buffer error 40,#FF0000,No,None,,,0,0,0,0
+41,Buffer error 41,#FF0000,No,None,,,0,0,0,0
+42,Buffer error 42,#FF0000,No,None,,,0,0,0,0
+43,Buffer error 43,#FF0000,No,None,,,0,0,0,0
+44,Buffer error 44,#FF0000,No,None,,,0,0,0,0
+45,Buffer error 45,#FF0000,No,None,,,0,0,0,0
+46,Buffer error 46,#FF0000,No,None,,,0,0,0,0
+47,Buffer error 47,#FF0000,No,None,,,0,0,0,0
+48,Buffer error 48,#FF0000,No,None,,,0,0,0,0
+49,Buffer error 49,#FF0000,No,None,,,0,0,0,0
+50,Buffer error 50,#FF0000,No,None,,,0,0,0,0
+51,Buffer error 51,#FF0000,No,None,,,0,0,0,0
+52,Buffer error 52,#FF0000,No,None,,,0,0,0,0
+53,Buffer error 53,#FF0000,No,None,,,0,0,0,0
+54,Buffer error 54,#FF0000,No,None,,,0,0,0,0
+55,Buffer error 55,#FF0000,No,None,,,0,0,0,0
+56,Buffer error 56,#FF0000,No,None,,,0,0,0,0
+57,Buffer error 57,#FF0000,No,None,,,0,0,0,0
+58,Buffer error 58,#FF0000,No,None,,,0,0,0,0
+59,Buffer error 59,#FF0000,No,None,,,0,0,0,0
+60,Buffer error 60,#FF0000,No,None,,,0,0,0,0
+61,Buffer error 61,#FF0000,No,None,,,0,0,0,0
+62,Buffer error 62,#FF0000,No,None,,,0,0,0,0
+63,Buffer error 63,#FF0000,No,None,,,0,0,0,0
+64,Buffer error 64,#FF0000,No,None,,,0,0,0,0
+65,Buffer error 65,#FF0000,No,None,,,0,0,0,0
+66,Buffer error 66,#FF0000,No,None,,,0,0,0,0
+67,Buffer error 67,#FF0000,No,None,,,0,0,0,0
+68,Buffer error 68,#FF0000,No,None,,,0,0,0,0
+69,Buffer error 69,#FF0000,No,None,,,0,0,0,0
+70,Buffer error 70,#FF0000,No,None,,,0,0,0,0
+71,Buffer error 71,#FF0000,No,None,,,0,0,0,0
+72,Buffer error 72,#FF0000,No,None,,,0,0,0,0
+73,Buffer error 73,#FF0000,No,None,,,0,0,0,0
+74,Buffer error 74,#FF0000,No,None,,,0,0,0,0
+75,Buffer error 75,#FF0000,No,None,,,0,0,0,0
+76,Buffer error 76,#FF0000,No,None,,,0,0,0,0
+77,Buffer error 77,#FF0000,No,None,,,0,0,0,0
+78,Buffer error 78,#FF0000,No,None,,,0,0,0,0
+79,Buffer error 79,#FF0000,No,None,,,0,0,0,0
+80,Buffer error 80,#FF0000,No,None,,,0,0,0,0
+81,Buffer error 81,#FF0000,No,None,,,0,0,0,0
+82,Buffer error 82,#FF0000,No,None,,,0,0,0,0
+83,Buffer error 83,#FF0000,No,None,,,0,0,0,0
+84,Buffer error 84,#FF0000,No,None,,,0,0,0,0
+85,Buffer error 85,#FF0000,No,None,,,0,0,0,0
+86,Buffer error 86,#FF0000,No,None,,,0,0,0,0
+87,Buffer error 87,#FF0000,No,None,,,0,0,0,0
+88,Buffer error 88,#FF0000,No,None,,,0,0,0,0
+89,Buffer error 89,#FF0000,No,None,,,0,0,0,0
+90,Buffer error 90,#FF0000,No,None,,,0,0,0,0
+91,Buffer error 91,#FF0000,No,None,,,0,0,0,0
+92,Buffer error 92,#FF0000,No,None,,,0,0,0,0
+93,Buffer error 93,#FF0000,No,None,,,0,0,0,0
+94,Buffer error 94,#FF0000,No,None,,,0,0,0,0
+95,Buffer error 95,#FF0000,No,None,,,0,0,0,0
+96,Buffer error 96,#FF0000,No,None,,,0,0,0,0
+97,Buffer error 97,#FF0000,No,None,,,0,0,0,0
+98,Buffer error 98,#FF0000,No,None,,,0,0,0,0
+99,Buffer error 99,#FF0000,No,None,,,0,0,0,0
+100,Buffer error 100,#FF0000,No,None,,,0,0,0,0

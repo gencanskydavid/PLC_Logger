@@ -1,0 +1,1928 @@
+1,JOB1 - Pick Error - Pick sheet from buffer1 - BEL High,#FF0000,No,None,,,0,0,0,0
+2,JOB1 - Place Error - Place sheet to Alignment unit - BEL High,#FF0000,No,None,,,0,0,0,0
+3,JOB2 - Pick Error - Pick sheet from buffer1 - BEL Basis,#FF0000,No,None,,,0,0,0,0
+4,JOB2 - Place Error - Place sheet to Alignment unit - BEL Basis,#FF0000,No,None,,,0,0,0,0
+5,JOB3 - Pick Error - Pick sheet from buffer1 - CBF High,#FF0000,No,None,,,0,0,0,0
+6,JOB3 - Place Error - Place sheet to Alignment unit - CBF High,#FF0000,No,None,,,0,0,0,0
+7,JOB4 - Pick Error - Pick sheet from buffer1 - CBF Basis,#FF0000,No,None,,,0,0,0,0
+8,JOB4 - Place Error - Place sheet to Alignment unit - CBF Basis,#FF0000,No,None,,,0,0,0,0
+9,JOB5 - Pick Error - Pick sheet from buffer1 - BFS High,#FF0000,No,None,,,0,0,0,0
+10,JOB5 - Place Error - Place sheet to Alignment unit - BFS High,#FF0000,No,None,,,0,0,0,0
+11,JOB6 - Pick Error - Pick sheet from buffer1 - BFS Basis,#FF0000,No,None,,,0,0,0,0
+12,JOB6 - Place Error - Place sheet to Alignment unit - BFS Basis,#FF0000,No,None,,,0,0,0,0
+13,JOB7 - Pick error,#FF0000,No,None,,,0,0,0,0
+14,JOB7 - Place error,#FF0000,No,None,,,0,0,0,0
+15,JOB8 - Pick error,#FF0000,No,None,,,0,0,0,0
+16,JOB8 - Place error,#FF0000,No,None,,,0,0,0,0
+17,JOB9 - Pick error,#FF0000,No,None,,,0,0,0,0
+18,JOB9 - Place error,#FF0000,No,None,,,0,0,0,0
+19,JOB10 - Pick Error - Pick sheet from buffer2 - BEL High,#FF0000,No,None,,,0,0,0,0
+20,JOB10 - Place Error - Place sheet to Alignment unit - BEL High,#FF0000,No,None,,,0,0,0,0
+21,JOB11 - Pick Error - Pick sheet from buffer2 - BEL Basis,#FF0000,No,None,,,0,0,0,0
+22,JOB11 - Place Error - Place sheet to Alignment unit - BEL Basis,#FF0000,No,None,,,0,0,0,0
+23,JOB12 - Pick Error - Pick sheet from buffer2 - CBF High,#FF0000,No,None,,,0,0,0,0
+24,JOB12 - Place Error - Place sheet to Alignment unit - CBF High,#FF0000,No,None,,,0,0,0,0
+25,JOB13 - Pick Error - Pick sheet from buffer2 - CBF Basis,#FF0000,No,None,,,0,0,0,0
+26,JOB13 - Place Error - Place sheet to Alignment unit - CBF Basis,#FF0000,No,None,,,0,0,0,0
+27,JOB14 - Pick Error - Pick sheet from buffer2 - BFS High,#FF0000,No,None,,,0,0,0,0
+28,JOB14 - Place Error - Place sheet to Alignment unit - BFS High,#FF0000,No,None,,,0,0,0,0
+29,JOB15 - Pick Error - Pick sheet from buffer2 - BFS Basis,#FF0000,No,None,,,0,0,0,0
+30,JOB15 - Place Error - Place sheet to Alignment unit - BFS Basis,#FF0000,No,None,,,0,0,0,0
+31,JOB16 - Pick error,#FF0000,No,None,,,0,0,0,0
+32,JOB16 - Place error,#FF0000,No,None,,,0,0,0,0
+33,JOB17 - Pick error,#FF0000,No,None,,,0,0,0,0
+34,JOB17 - Place error,#FF0000,No,None,,,0,0,0,0
+35,JOB18 - Pick error,#FF0000,No,None,,,0,0,0,0
+36,JOB18 - Place error,#FF0000,No,None,,,0,0,0,0
+37,JOB19 - Pick error,#FF0000,No,None,,,0,0,0,0
+38,JOB19 - Place error,#FF0000,No,None,,,0,0,0,0
+39,JOB20 - Pick Error - Pick sheet from alignment unit - BEL High,#FF0000,No,None,,,0,0,0,0
+40,JOB20 - Place Error - Place sheet to fixture - BEL High,#FF0000,No,None,,,0,0,0,0
+41,JOB21 - Pick Error - Pick sheet from alignment unit - BEL Basis,#FF0000,No,None,,,0,0,0,0
+42,JOB21 - Place Error - Place sheet to fixture - BEL Basis,#FF0000,No,None,,,0,0,0,0
+43,JOB22 - Pick Error - Pick sheet from alignment unit - CBF High,#FF0000,No,None,,,0,0,0,0
+44,JOB22 - Place Error - Place sheet to fixture - CBF High,#FF0000,No,None,,,0,0,0,0
+45,JOB23 - Pick Error - Pick sheet from alignment unit - CBF Basis,#FF0000,No,None,,,0,0,0,0
+46,JOB23 - Place Error - Place sheet to fixture - CBF Basis,#FF0000,No,None,,,0,0,0,0
+47,JOB24 - Pick Error - Pick sheet from alignment unit - BFS High,#FF0000,No,None,,,0,0,0,0
+48,JOB24 - Place Error - Place sheet to fixture - BFS High,#FF0000,No,None,,,0,0,0,0
+49,JOB25 - Pick Error - Pick sheet from alignment unit - BFS Basis,#FF0000,No,None,,,0,0,0,0
+50,JOB25 - Place Error - Place sheet to fixture - BFS Basis,#FF0000,No,None,,,0,0,0,0
+51,JOB26 - Pick error,#FF0000,No,None,,,0,0,0,0
+52,JOB26 - Place error,#FF0000,No,None,,,0,0,0,0
+53,JOB27 - Pick error,#FF0000,No,None,,,0,0,0,0
+54,JOB27 - Place error,#FF0000,No,None,,,0,0,0,0
+55,JOB28 - Pick error,#FF0000,No,None,,,0,0,0,0
+56,JOB28 - Place error,#FF0000,No,None,,,0,0,0,0
+57,JOB29 - Pick error,#FF0000,No,None,,,0,0,0,0
+58,JOB29 - Place error,#FF0000,No,None,,,0,0,0,0
+59,JOB30 - Pick Error - Pick PWB from fixture - BEL High,#FF0000,No,None,,,0,0,0,0
+60,JOB30 - Place Error - Place PWB to transport1 - BEL High,#FF0000,No,None,,,0,0,0,0
+61,JOB31 - Pick Error - Pick PWB from fixture - BEL Basis,#FF0000,No,None,,,0,0,0,0
+62,JOB31 - Place Error - Place PWB to transport1 - BEL Basis,#FF0000,No,None,,,0,0,0,0
+63,JOB32 - Pick Error - Pick PWB from fixture - CBF High,#FF0000,No,None,,,0,0,0,0
+64,JOB32 - Place Error - Place PWB to transport1 - CBF High,#FF0000,No,None,,,0,0,0,0
+65,JOB33 - Pick Error - Pick PWB from fixture - CBF Basis,#FF0000,No,None,,,0,0,0,0
+66,JOB33 - Place Error - Place PWB to transport1 - CBF Basis,#FF0000,No,None,,,0,0,0,0
+67,JOB34 - Pick Error - Pick PWB from fixture - BFS High,#FF0000,No,None,,,0,0,0,0
+68,JOB34 - Place Error - Place PWB to transport1 - BFS High,#FF0000,No,None,,,0,0,0,0
+69,JOB35 - Pick Error - Pick PWB from fixture - BFS Basis,#FF0000,No,None,,,0,0,0,0
+70,JOB35 - Place Error - Place PWB to transport1 - BFS Basis,#FF0000,No,None,,,0,0,0,0
+71,JOB36 - Pick error,#FF0000,No,None,,,0,0,0,0
+72,JOB36 - Place error,#FF0000,No,None,,,0,0,0,0
+73,JOB37 - Pick error,#FF0000,No,None,,,0,0,0,0
+74,JOB37 - Place error,#FF0000,No,None,,,0,0,0,0
+75,JOB38 - Pick error,#FF0000,No,None,,,0,0,0,0
+76,JOB38 - Place error,#FF0000,No,None,,,0,0,0,0
+77,JOB39 - Pick error,#FF0000,No,None,,,0,0,0,0
+78,JOB39 - Place error,#FF0000,No,None,,,0,0,0,0
+79,JOB40 - Pick Error - Pick PWB from fixture - BEL High,#FF0000,No,None,,,0,0,0,0
+80,JOB40 - Place Error - Place PWB to transport2 - BEL High,#FF0000,No,None,,,0,0,0,0
+81,JOB41 - Pick Error - Pick PWB from fixture - BEL Basis,#FF0000,No,None,,,0,0,0,0
+82,JOB41 - Place Error - Place PWB to transport2 - BEL Basis,#FF0000,No,None,,,0,0,0,0
+83,JOB42 - Pick Error - Pick PWB from fixture - CBF High,#FF0000,No,None,,,0,0,0,0
+84,JOB42 - Place Error - Place PWB to transport2 - CBF High,#FF0000,No,None,,,0,0,0,0
+85,JOB43 - Pick Error - Pick PWB from fixture - CBF Basis,#FF0000,No,None,,,0,0,0,0
+86,JOB43 - Place Error - Place PWB to transport2 - CBF Basis,#FF0000,No,None,,,0,0,0,0
+87,JOB44 - Pick Error - Pick PWB from fixture - BFS High,#FF0000,No,None,,,0,0,0,0
+88,JOB44 - Place Error - Place PWB to transport2 - BFS High,#FF0000,No,None,,,0,0,0,0
+89,JOB45 - Pick Error - Pick PWB from fixture - BFS Basis,#FF0000,No,None,,,0,0,0,0
+90,JOB45 - Place Error - Place PWB to transport2 - BFS Basis,#FF0000,No,None,,,0,0,0,0
+91,JOB46 - Pick error,#FF0000,No,None,,,0,0,0,0
+92,JOB46 - Place error,#FF0000,No,None,,,0,0,0,0
+93,JOB47 - Pick error,#FF0000,No,None,,,0,0,0,0
+94,JOB47 - Place error,#FF0000,No,None,,,0,0,0,0
+95,JOB48 - Pick error,#FF0000,No,None,,,0,0,0,0
+96,JOB48 - Place error,#FF0000,No,None,,,0,0,0,0
+97,JOB49 - Pick error,#FF0000,No,None,,,0,0,0,0
+98,JOB49 - Place error,#FF0000,No,None,,,0,0,0,0
+99,JOB50 - Pick Frame from fixture - BEL High /Basis,#FF0000,No,None,,,0,0,0,0
+100,JOB50 - Place Frame to trash box  - BEL High/Basis,#FF0000,No,None,,,0,0,0,0
+101,JOB51 - Pick Frame from fixture - BEL High,#FF0000,No,None,,,0,0,0,0
+102,JOB51 - Place Frame to trash bin - BEL High,#FF0000,No,None,,,0,0,0,0
+103,JOB52 - Pick Frame from fixture - CBF High /Basis,#FF0000,No,None,,,0,0,0,0
+104,JOB52 - Place Frame to trash box  - CBF High/Basis,#FF0000,No,None,,,0,0,0,0
+105,JOB53 - Pick Frame from fixture - CBF High,#FF0000,No,None,,,0,0,0,0
+106,JOB53 - Place Frame to trash bin - CBF High,#FF0000,No,None,,,0,0,0,0
+107,JOB54 - Pick Frame from fixture - BFS High /Basis,#FF0000,No,None,,,0,0,0,0
+108,JOB54 - Place Frame to trash box  - BFS High/Basis,#FF0000,No,None,,,0,0,0,0
+109,JOB55 - Pick Frame from fixture - BFS High,#FF0000,No,None,,,0,0,0,0
+110,JOB55 - Place Frame to trash box  - BFS High,#FF0000,No,None,,,0,0,0,0
+111,JOB56 - Pick error,#FF0000,No,None,,,0,0,0,0
+112,JOB56 - Place error,#FF0000,No,None,,,0,0,0,0
+113,JOB57 - Pick error,#FF0000,No,None,,,0,0,0,0
+114,JOB57 - Place error,#FF0000,No,None,,,0,0,0,0
+115,JOB58 - Pick error,#FF0000,No,None,,,0,0,0,0
+116,JOB58 - Place error,#FF0000,No,None,,,0,0,0,0
+117,JOB59 - Pick error,#FF0000,No,None,,,0,0,0,0
+118,JOB59 - Place error,#FF0000,No,None,,,0,0,0,0
+119,JOB60 - Pick error,#FF0000,No,None,,,0,0,0,0
+120,JOB60 - Place error,#FF0000,No,None,,,0,0,0,0
+121,JOB61 - Pick error,#FF0000,No,None,,,0,0,0,0
+122,JOB61 - Place error,#FF0000,No,None,,,0,0,0,0
+123,JOB62 - Pick error,#FF0000,No,None,,,0,0,0,0
+124,JOB62 - Place error,#FF0000,No,None,,,0,0,0,0
+125,JOB63 - Pick error,#FF0000,No,None,,,0,0,0,0
+126,JOB63 - Place error,#FF0000,No,None,,,0,0,0,0
+127,JOB64 - Pick error,#FF0000,No,None,,,0,0,0,0
+128,JOB64 - Place error,#FF0000,No,None,,,0,0,0,0
+129,JOB65 - Pick error,#FF0000,No,None,,,0,0,0,0
+130,JOB65 - Place error,#FF0000,No,None,,,0,0,0,0
+131,JOB66 - Pick error,#FF0000,No,None,,,0,0,0,0
+132,JOB66 - Place error,#FF0000,No,None,,,0,0,0,0
+133,JOB67 - Pick error,#FF0000,No,None,,,0,0,0,0
+134,JOB67 - Place error,#FF0000,No,None,,,0,0,0,0
+135,JOB68 - Pick error,#FF0000,No,None,,,0,0,0,0
+136,JOB68 - Place error,#FF0000,No,None,,,0,0,0,0
+137,JOB69 - Pick error,#FF0000,No,None,,,0,0,0,0
+138,JOB69 - Place error,#FF0000,No,None,,,0,0,0,0
+139,JOB70 - Pick error,#FF0000,No,None,,,0,0,0,0
+140,JOB70 - Place error,#FF0000,No,None,,,0,0,0,0
+141,JOB71 - Pick error,#FF0000,No,None,,,0,0,0,0
+142,JOB71 - Place error,#FF0000,No,None,,,0,0,0,0
+143,JOB72 - Pick error,#FF0000,No,None,,,0,0,0,0
+144,JOB72 - Place error,#FF0000,No,None,,,0,0,0,0
+145,JOB73 - Pick error,#FF0000,No,None,,,0,0,0,0
+146,JOB73 - Place error,#FF0000,No,None,,,0,0,0,0
+147,JOB74 - Pick error,#FF0000,No,None,,,0,0,0,0
+148,JOB74 - Place error,#FF0000,No,None,,,0,0,0,0
+149,JOB75 - Pick error,#FF0000,No,None,,,0,0,0,0
+150,JOB75 - Place error,#FF0000,No,None,,,0,0,0,0
+151,JOB76 - Pick error,#FF0000,No,None,,,0,0,0,0
+152,JOB76 - Place error,#FF0000,No,None,,,0,0,0,0
+153,JOB77 - Pick error,#FF0000,No,None,,,0,0,0,0
+154,JOB77 - Place error,#FF0000,No,None,,,0,0,0,0
+155,JOB78 - Pick error,#FF0000,No,None,,,0,0,0,0
+156,JOB78 - Place error,#FF0000,No,None,,,0,0,0,0
+157,JOB79 - Pick error,#FF0000,No,None,,,0,0,0,0
+158,JOB79 - Place error,#FF0000,No,None,,,0,0,0,0
+159,JOB80 - Pick error,#FF0000,No,None,,,0,0,0,0
+160,JOB80 - Place error,#FF0000,No,None,,,0,0,0,0
+161,JOB81 - Pick error,#FF0000,No,None,,,0,0,0,0
+162,JOB81 - Place error,#FF0000,No,None,,,0,0,0,0
+163,JOB82 - Pick error,#FF0000,No,None,,,0,0,0,0
+164,JOB82 - Place error,#FF0000,No,None,,,0,0,0,0
+165,JOB83 - Pick error,#FF0000,No,None,,,0,0,0,0
+166,JOB83 - Place error,#FF0000,No,None,,,0,0,0,0
+167,JOB84 - Pick error,#FF0000,No,None,,,0,0,0,0
+168,JOB84 - Place error,#FF0000,No,None,,,0,0,0,0
+169,JOB85 - Pick error,#FF0000,No,None,,,0,0,0,0
+170,JOB85 - Place error,#FF0000,No,None,,,0,0,0,0
+171,JOB86 - Pick error,#FF0000,No,None,,,0,0,0,0
+172,JOB86 - Place error,#FF0000,No,None,,,0,0,0,0
+173,JOB87 - Pick error,#FF0000,No,None,,,0,0,0,0
+174,JOB87 - Place error,#FF0000,No,None,,,0,0,0,0
+175,JOB88 - Pick error,#FF0000,No,None,,,0,0,0,0
+176,JOB88 - Place error,#FF0000,No,None,,,0,0,0,0
+177,JOB89 - Pick error,#FF0000,No,None,,,0,0,0,0
+178,JOB89 - Place error,#FF0000,No,None,,,0,0,0,0
+179,JOB90 - Pick error,#FF0000,No,None,,,0,0,0,0
+180,JOB90 - Place error,#FF0000,No,None,,,0,0,0,0
+181,JOB91 - Pick error,#FF0000,No,None,,,0,0,0,0
+182,JOB91 - Place error,#FF0000,No,None,,,0,0,0,0
+183,JOB92 - Pick error,#FF0000,No,None,,,0,0,0,0
+184,JOB92 - Place error,#FF0000,No,None,,,0,0,0,0
+185,JOB93 - Pick error,#FF0000,No,None,,,0,0,0,0
+186,JOB93 - Place error,#FF0000,No,None,,,0,0,0,0
+187,JOB94 - Pick error,#FF0000,No,None,,,0,0,0,0
+188,JOB94 - Place error,#FF0000,No,None,,,0,0,0,0
+189,JOB95 - Pick error,#FF0000,No,None,,,0,0,0,0
+190,JOB95 - Place error,#FF0000,No,None,,,0,0,0,0
+191,JOB96 - Pick error,#FF0000,No,None,,,0,0,0,0
+192,JOB96 - Place error,#FF0000,No,None,,,0,0,0,0
+193,JOB97 - Pick error,#FF0000,No,None,,,0,0,0,0
+194,JOB97 - Place error,#FF0000,No,None,,,0,0,0,0
+195,JOB98 - Pick error,#FF0000,No,None,,,0,0,0,0
+196,JOB98 - Place error,#FF0000,No,None,,,0,0,0,0
+197,JOB99 - Pick error,#FF0000,No,None,,,0,0,0,0
+198,JOB99 - Place error,#FF0000,No,None,,,0,0,0,0
+199,JOB100 - Pick error,#FF0000,No,None,,,0,0,0,0
+200,Vac tool - origin timeout,#FF0000,No,None,,,0,0,0,0
+201,Aftermove place - Sheet on alignment unit,#FF0000,No,None,,,0,0,0,0
+202,Aftermove place - Sheet on fixture,#FF0000,No,None,,,0,0,0,0
+203,Alignment unit Org sensor is ON when should be OFF,#FF0000,No,None,,,0,0,0,0
+204,Align unit - Org sensor is off when should be on,#FF0000,No,None,,,0,0,0,0
+205,Aftermove Error 5,#FF0000,No,None,,,0,0,0,0
+206,Aftermove Error 6,#FF0000,No,None,,,0,0,0,0
+207,Aftermove Error 7,#FF0000,No,None,,,0,0,0,0
+208,Aftermove Error 8,#FF0000,No,None,,,0,0,0,0
+209,Aftermove pick - Sheet from alignment unit,#FF0000,No,None,,,0,0,0,0
+210,Aftermove Error 10,#FF0000,No,None,,,0,0,0,0
+211,Aftermove pick - PWB1 from fixture,#FF0000,No,None,,,0,0,0,0
+212,Aftermove pick - PWB2 from fixture,#FF0000,No,None,,,0,0,0,0
+213,Aftermove pick - PWB3 from fixture,#FF0000,No,None,,,0,0,0,0
+214,Aftermove pick - PWB4 from fixture,#FF0000,No,None,,,0,0,0,0
+215,Aftermove pick - PWB5 from fixture,#FF0000,No,None,,,0,0,0,0
+216,Aftermove pick - PWB6 from fixture,#FF0000,No,None,,,0,0,0,0
+217,Aftermove pick - PWB7 from fixture,#FF0000,No,None,,,0,0,0,0
+218,Aftermove pick - PWB8 from fixture,#FF0000,No,None,,,0,0,0,0
+219,Aftermove pick - PWB9 from fixture,#FF0000,No,None,,,0,0,0,0
+220,Aftermove pick - PWB10 from fixture,#FF0000,No,None,,,0,0,0,0
+221,Aftermove pick - PWB11 from fixture,#FF0000,No,None,,,0,0,0,0
+222,Aftermove pick - PWB12 from fixture,#FF0000,No,None,,,0,0,0,0
+223,Aftermove pick - PWB13 from fixture,#FF0000,No,None,,,0,0,0,0
+224,Aftermove pick - PWB14 from fixture,#FF0000,No,None,,,0,0,0,0
+225,Aftermove pick - PWB15 from fixture,#FF0000,No,None,,,0,0,0,0
+226,Aftermove pick - PWB16 from fixture,#FF0000,No,None,,,0,0,0,0
+227,Aftermove pick - PWB17 from fixture,#FF0000,No,None,,,0,0,0,0
+228,Aftermove pick - PWB18 from fixture,#FF0000,No,None,,,0,0,0,0
+229,Aftermove pick - PWB19 from fixture,#FF0000,No,None,,,0,0,0,0
+230,Aftermove pick - PWB20 from fixture,#FF0000,No,None,,,0,0,0,0
+231,Aftermove pick - PWB21 from fixture,#FF0000,No,None,,,0,0,0,0
+232,Aftermove pick - PWB22 from fixture,#FF0000,No,None,,,0,0,0,0
+233,Aftermove Error 33,#FF0000,No,None,,,0,0,0,0
+234,Aftermove Error 34,#FF0000,No,None,,,0,0,0,0
+235,Aftermove Error 35,#FF0000,No,None,,,0,0,0,0
+236,Aftermove Error 36,#FF0000,No,None,,,0,0,0,0
+237,Aftermove Error 37,#FF0000,No,None,,,0,0,0,0
+238,Aftermove Error 38,#FF0000,No,None,,,0,0,0,0
+239,Aftermove Error 39,#FF0000,No,None,,,0,0,0,0
+240,Aftermove Error 40,#FF0000,No,None,,,0,0,0,0
+241,Aftermove Error 41,#FF0000,No,None,,,0,0,0,0
+242,Aftermove Error 42,#FF0000,No,None,,,0,0,0,0
+243,Aftermove Error 43,#FF0000,No,None,,,0,0,0,0
+244,Aftermove Error 44,#FF0000,No,None,,,0,0,0,0
+245,Aftermove Error 45,#FF0000,No,None,,,0,0,0,0
+246,Aftermove Error 46,#FF0000,No,None,,,0,0,0,0
+247,Aftermove Error 47,#FF0000,No,None,,,0,0,0,0
+248,Aftermove Error 48,#FF0000,No,None,,,0,0,0,0
+249,Aftermove Error 49,#FF0000,No,None,,,0,0,0,0
+250,Aftermove pick - Outer edge from fixture,#FF0000,No,None,,,0,0,0,0
+251,Aftermove pick - Middle edge from fixture,#FF0000,No,None,,,0,0,0,0
+252,Aftermove Error 52,#FF0000,No,None,,,0,0,0,0
+253,Aftermove Error 53,#FF0000,No,None,,,0,0,0,0
+254,Aftermove Error 54,#FF0000,No,None,,,0,0,0,0
+255,Aftermove Error 55,#FF0000,No,None,,,0,0,0,0
+256,Aftermove Error 56,#FF0000,No,None,,,0,0,0,0
+257,Aftermove Error 57,#FF0000,No,None,,,0,0,0,0
+258,Aftermove Error 58,#FF0000,No,None,,,0,0,0,0
+259,Aftermove Error 59,#FF0000,No,None,,,0,0,0,0
+260,Aftermove Error 60,#FF0000,No,None,,,0,0,0,0
+261,Aftermove place - PWB1 to transport1,#FF0000,No,None,,,0,0,0,0
+262,Aftermove place - PWB2 to transport1,#FF0000,No,None,,,0,0,0,0
+263,Aftermove place - PWB3 to transport1,#FF0000,No,None,,,0,0,0,0
+264,Aftermove place - PWB4 to transport1,#FF0000,No,None,,,0,0,0,0
+265,Aftermove place - PWB5 to transport1,#FF0000,No,None,,,0,0,0,0
+266,Aftermove place - PWB6 to transport1,#FF0000,No,None,,,0,0,0,0
+267,Aftermove place - PWB7 to transport1,#FF0000,No,None,,,0,0,0,0
+268,Aftermove place - PWB8 to transport1,#FF0000,No,None,,,0,0,0,0
+269,Aftermove place - PWB9 to transport1,#FF0000,No,None,,,0,0,0,0
+270,Aftermove place - PWB10 to transport1,#FF0000,No,None,,,0,0,0,0
+271,Aftermove place - PWB11 to transport1,#FF0000,No,None,,,0,0,0,0
+272,Aftermove place - PWB12 to transport1,#FF0000,No,None,,,0,0,0,0
+273,Aftermove place - PWB13 to transport1,#FF0000,No,None,,,0,0,0,0
+274,Aftermove place - PWB14 to transport1,#FF0000,No,None,,,0,0,0,0
+275,Aftermove place - PWB15 to transport1,#FF0000,No,None,,,0,0,0,0
+276,Aftermove place - PWB16 to transport1,#FF0000,No,None,,,0,0,0,0
+277,Aftermove place - PWB17 to transport1,#FF0000,No,None,,,0,0,0,0
+278,Aftermove place - PWB18 to transport1,#FF0000,No,None,,,0,0,0,0
+279,Aftermove place - PWB19 to transport1,#FF0000,No,None,,,0,0,0,0
+280,Aftermove place - PWB20 to transport1,#FF0000,No,None,,,0,0,0,0
+281,Aftermove place - PWB21 to transport1,#FF0000,No,None,,,0,0,0,0
+282,Aftermove place - PWB22 to transport1,#FF0000,No,None,,,0,0,0,0
+283,Aftermove Error 83,#FF0000,No,None,,,0,0,0,0
+284,Aftermove Error 84,#FF0000,No,None,,,0,0,0,0
+285,Aftermove Error 85,#FF0000,No,None,,,0,0,0,0
+286,Aftermove Error 86,#FF0000,No,None,,,0,0,0,0
+287,Aftermove Error 87,#FF0000,No,None,,,0,0,0,0
+288,Aftermove Error 88,#FF0000,No,None,,,0,0,0,0
+289,Aftermove Error 89,#FF0000,No,None,,,0,0,0,0
+290,Aftermove Error 90,#FF0000,No,None,,,0,0,0,0
+291,Aftermove place - PWB1 to transport2,#FF0000,No,None,,,0,0,0,0
+292,Aftermove place - PWB2 to transport2,#FF0000,No,None,,,0,0,0,0
+293,Aftermove place - PWB3 to transport2,#FF0000,No,None,,,0,0,0,0
+294,Aftermove place - PWB4 to transport2,#FF0000,No,None,,,0,0,0,0
+295,Aftermove place - PWB5 to transport2,#FF0000,No,None,,,0,0,0,0
+296,Aftermove place - PWB6 to transport2,#FF0000,No,None,,,0,0,0,0
+297,Aftermove place - PWB7 to transport2,#FF0000,No,None,,,0,0,0,0
+298,Aftermove place - PWB8 to transport2,#FF0000,No,None,,,0,0,0,0
+299,Aftermove place - PWB9 to transport2,#FF0000,No,None,,,0,0,0,0
+300,Aftermove place - PWB10 to transport2,#FF0000,No,None,,,0,0,0,0
+301,Aftermove place - PWB11 to transport2,#FF0000,No,None,,,0,0,0,0
+302,Aftermove place - PWB12 to transport2,#FF0000,No,None,,,0,0,0,0
+303,Aftermove place - PWB13 to transport2,#FF0000,No,None,,,0,0,0,0
+304,Aftermove place - PWB14 to transport2,#FF0000,No,None,,,0,0,0,0
+305,Aftermove place - PWB15 to transport2,#FF0000,No,None,,,0,0,0,0
+306,Aftermove place - PWB16 to transport2,#FF0000,No,None,,,0,0,0,0
+307,Aftermove place - PWB17 to transport2,#FF0000,No,None,,,0,0,0,0
+308,Aftermove place - PWB18 to transport2,#FF0000,No,None,,,0,0,0,0
+309,Aftermove place - PWB19 to transport2,#FF0000,No,None,,,0,0,0,0
+310,Aftermove place - PWB20 to transport2,#FF0000,No,None,,,0,0,0,0
+311,Aftermove place - PWB21 to transport2,#FF0000,No,None,,,0,0,0,0
+312,Aftermove place - PWB22 to transport2,#FF0000,No,None,,,0,0,0,0
+313,Aftermove Error 113,#FF0000,No,None,,,0,0,0,0
+314,Aftermove Error 114,#FF0000,No,None,,,0,0,0,0
+315,Aftermove Error 115,#FF0000,No,None,,,0,0,0,0
+316,Aftermove Error 116,#FF0000,No,None,,,0,0,0,0
+317,Aftermove Error 117,#FF0000,No,None,,,0,0,0,0
+318,Aftermove Error 118,#FF0000,No,None,,,0,0,0,0
+319,Aftermove Error 119,#FF0000,No,None,,,0,0,0,0
+320,Aftermove Error 120,#FF0000,No,None,,,0,0,0,0
+321,Aftermove place - Sheet on alignment unit - Buf1 counter1,#FF0000,No,None,,,0,0,0,0
+322,Aftermove place - Sheet on alignment unit - Buf1 counter2,#FF0000,No,None,,,0,0,0,0
+323,Aftermove place - Sheet on alignment unit - Buf1 counter3,#FF0000,No,None,,,0,0,0,0
+324,Aftermove place - Sheet on alignment unit - Buf1 counter4,#FF0000,No,None,,,0,0,0,0
+325,Aftermove place - Sheet on alignment unit - Buf1 counter5,#FF0000,No,None,,,0,0,0,0
+326,Aftermove place - Sheet on alignment unit - Buf1 counter6,#FF0000,No,None,,,0,0,0,0
+327,Aftermove place - Sheet on alignment unit - Buf1 counter7,#FF0000,No,None,,,0,0,0,0
+328,Aftermove place - Sheet on alignment unit - Buf1 counter8,#FF0000,No,None,,,0,0,0,0
+329,Aftermove place - Sheet on alignment unit - Buf1 counter9,#FF0000,No,None,,,0,0,0,0
+330,Aftermove place - Sheet on alignment unit - Buf1 counter10,#FF0000,No,None,,,0,0,0,0
+331,Aftermove place - Sheet on alignment unit - Buf1 counter11,#FF0000,No,None,,,0,0,0,0
+332,Aftermove place - Sheet on alignment unit - Buf1 counter12,#FF0000,No,None,,,0,0,0,0
+333,Aftermove place - Sheet on alignment unit - Buf1 counter13,#FF0000,No,None,,,0,0,0,0
+334,Aftermove place - Sheet on alignment unit - Buf1 counter14,#FF0000,No,None,,,0,0,0,0
+335,Aftermove place - Sheet on alignment unit - Buf1 counter15,#FF0000,No,None,,,0,0,0,0
+336,Aftermove place - Sheet on alignment unit - Buf1 counter16,#FF0000,No,None,,,0,0,0,0
+337,Aftermove place - Sheet on alignment unit - Buf1 counter17,#FF0000,No,None,,,0,0,0,0
+338,Aftermove place - Sheet on alignment unit - Buf1 counter18,#FF0000,No,None,,,0,0,0,0
+339,Aftermove place - Sheet on alignment unit - Buf1 counter19,#FF0000,No,None,,,0,0,0,0
+340,Aftermove place - Sheet on alignment unit - Buf1 counter20,#FF0000,No,None,,,0,0,0,0
+341,Aftermove place - Sheet on alignment unit - Buf1 counter21,#FF0000,No,None,,,0,0,0,0
+342,Aftermove place - Sheet on alignment unit - Buf1 counter22,#FF0000,No,None,,,0,0,0,0
+343,Aftermove place - Sheet on alignment unit - Buf1 counter23,#FF0000,No,None,,,0,0,0,0
+344,Aftermove place - Sheet on alignment unit - Buf1 counter24,#FF0000,No,None,,,0,0,0,0
+345,Aftermove place - Sheet on alignment unit - Buf1 counter25,#FF0000,No,None,,,0,0,0,0
+346,Error 946,#FF0000,No,None,,,0,0,0,0
+347,Error 947,#FF0000,No,None,,,0,0,0,0
+348,Error 948,#FF0000,No,None,,,0,0,0,0
+349,Error 949,#FF0000,No,None,,,0,0,0,0
+350,Error 950,#FF0000,No,None,,,0,0,0,0
+351,Aftermove place - Sheet on alignment unit - Buf2 counter1,#FF0000,No,None,,,0,0,0,0
+352,Aftermove place - Sheet on alignment unit - Buf2 counter2,#FF0000,No,None,,,0,0,0,0
+353,Aftermove place - Sheet on alignment unit - Buf2 counter3,#FF0000,No,None,,,0,0,0,0
+354,Aftermove place - Sheet on alignment unit - Buf2 counter4,#FF0000,No,None,,,0,0,0,0
+355,Aftermove place - Sheet on alignment unit - Buf2 counter5,#FF0000,No,None,,,0,0,0,0
+356,Aftermove place - Sheet on alignment unit - Buf2 counter6,#FF0000,No,None,,,0,0,0,0
+357,Aftermove place - Sheet on alignment unit - Buf2 counter7,#FF0000,No,None,,,0,0,0,0
+358,Aftermove place - Sheet on alignment unit - Buf2 counter8,#FF0000,No,None,,,0,0,0,0
+359,Aftermove place - Sheet on alignment unit - Buf2 counter9,#FF0000,No,None,,,0,0,0,0
+360,Aftermove place - Sheet on alignment unit - Buf2 counter10,#FF0000,No,None,,,0,0,0,0
+361,Aftermove place - Sheet on alignment unit - Buf2 counter11,#FF0000,No,None,,,0,0,0,0
+362,Aftermove place - Sheet on alignment unit - Buf2 counter12,#FF0000,No,None,,,0,0,0,0
+363,Aftermove place - Sheet on alignment unit - Buf2 counter13,#FF0000,No,None,,,0,0,0,0
+364,Aftermove place - Sheet on alignment unit - Buf2 counter14,#FF0000,No,None,,,0,0,0,0
+365,Aftermove place - Sheet on alignment unit - Buf2 counter15,#FF0000,No,None,,,0,0,0,0
+366,Aftermove place - Sheet on alignment unit - Buf2 counter16,#FF0000,No,None,,,0,0,0,0
+367,Aftermove place - Sheet on alignment unit - Buf2 counter17,#FF0000,No,None,,,0,0,0,0
+368,Aftermove place - Sheet on alignment unit - Buf2 counter18,#FF0000,No,None,,,0,0,0,0
+369,Aftermove place - Sheet on alignment unit - Buf2 counter19,#FF0000,No,None,,,0,0,0,0
+370,Aftermove place - Sheet on alignment unit - Buf2 counter20,#FF0000,No,None,,,0,0,0,0
+371,Aftermove place - Sheet on alignment unit - Buf2 counter21,#FF0000,No,None,,,0,0,0,0
+372,Aftermove place - Sheet on alignment unit - Buf2 counter22,#FF0000,No,None,,,0,0,0,0
+373,Aftermove place - Sheet on alignment unit - Buf2 counter23,#FF0000,No,None,,,0,0,0,0
+374,Aftermove place - Sheet on alignment unit - Buf2 counter24,#FF0000,No,None,,,0,0,0,0
+375,Aftermove place - Sheet on alignment unit - Buf2 counter25,#FF0000,No,None,,,0,0,0,0
+376,Error 376,#FF0000,No,None,,,0,0,0,0
+377,Error 377,#FF0000,No,None,,,0,0,0,0
+378,Error 378,#FF0000,No,None,,,0,0,0,0
+379,Error 379,#FF0000,No,None,,,0,0,0,0
+380,Error 380,#FF0000,No,None,,,0,0,0,0
+381,Pick Error - Pick PWB1 from fixture (To transport1),#FF0000,No,None,,,0,0,0,0
+382,Pick Error - Pick PWB2 from fixture (To transport1),#FF0000,No,None,,,0,0,0,0
+383,Pick Error - Pick PWB3 from fixture (To transport1),#FF0000,No,None,,,0,0,0,0
+384,Pick Error - Pick PWB4 from fixture (To transport1),#FF0000,No,None,,,0,0,0,0
+385,Pick Error - Pick PWB5 from fixture (To transport1),#FF0000,No,None,,,0,0,0,0
+386,Pick Error - Pick PWB6 from fixture (To transport1),#FF0000,No,None,,,0,0,0,0
+387,Pick Error - Pick PWB7 from fixture (To transport1),#FF0000,No,None,,,0,0,0,0
+388,Pick Error - Pick PWB8 from fixture (To transport1),#FF0000,No,None,,,0,0,0,0
+389,Pick Error - Pick PWB9 from fixture (To transport1),#FF0000,No,None,,,0,0,0,0
+390,Pick Error - Pick PWB10 from fixture (To transport1),#FF0000,No,None,,,0,0,0,0
+391,Pick Error - Pick PWB11 from fixture (To transport1),#FF0000,No,None,,,0,0,0,0
+392,Pick Error - Pick PWB12 from fixture (To transport1),#FF0000,No,None,,,0,0,0,0
+393,Pick Error - Pick PWB13 from fixture (To transport1),#FF0000,No,None,,,0,0,0,0
+394,Pick Error - Pick PWB14 from fixture (To transport1),#FF0000,No,None,,,0,0,0,0
+395,Pick Error - Pick PWB15 from fixture (To transport1),#FF0000,No,None,,,0,0,0,0
+396,Pick Error - Pick PWB16 from fixture (To transport1),#FF0000,No,None,,,0,0,0,0
+397,Pick Error - Pick PWB17 from fixture (To transport1),#FF0000,No,None,,,0,0,0,0
+398,Pick Error - Pick PWB18 from fixture (To transport1),#FF0000,No,None,,,0,0,0,0
+399,Pick Error - Pick PWB19 from fixture (To transport1),#FF0000,No,None,,,0,0,0,0
+400,Pick Error - Pick PWB20 from fixture (To transport1),#FF0000,No,None,,,0,0,0,0
+401,Pick Error - Pick PWB21 from fixture (To transport1),#FF0000,No,None,,,0,0,0,0
+402,Pick Error - Pick PWB22 from fixture (To transport1),#FF0000,No,None,,,0,0,0,0
+403,Error 403,#FF0000,No,None,,,0,0,0,0
+404,Error 404,#FF0000,No,None,,,0,0,0,0
+405,Error 405,#FF0000,No,None,,,0,0,0,0
+406,Error 406,#FF0000,No,None,,,0,0,0,0
+407,Error 407,#FF0000,No,None,,,0,0,0,0
+408,Error 408,#FF0000,No,None,,,0,0,0,0
+409,Error 409,#FF0000,No,None,,,0,0,0,0
+410,Error 410,#FF0000,No,None,,,0,0,0,0
+411,Pick Error - Pick PWB1 from fixture (To transport2),#FF0000,No,None,,,0,0,0,0
+412,Pick Error - Pick PWB2 from fixture (To transport2),#FF0000,No,None,,,0,0,0,0
+413,Pick Error - Pick PWB3 from fixture (To transport2),#FF0000,No,None,,,0,0,0,0
+414,Pick Error - Pick PWB4 from fixture (To transport2),#FF0000,No,None,,,0,0,0,0
+415,Pick Error - Pick PWB5 from fixture (To transport2),#FF0000,No,None,,,0,0,0,0
+416,Pick Error - Pick PWB6 from fixture (To transport2),#FF0000,No,None,,,0,0,0,0
+417,Pick Error - Pick PWB7 from fixture (To transport2),#FF0000,No,None,,,0,0,0,0
+418,Pick Error - Pick PWB8 from fixture (To transport2),#FF0000,No,None,,,0,0,0,0
+419,Pick Error - Pick PWB9 from fixture (To transport2),#FF0000,No,None,,,0,0,0,0
+420,Pick Error - Pick PWB10 from fixture (To transport2),#FF0000,No,None,,,0,0,0,0
+421,Pick Error - Pick PWB11 from fixture (To transport2),#FF0000,No,None,,,0,0,0,0
+422,Pick Error - Pick PWB12 from fixture (To transport2),#FF0000,No,None,,,0,0,0,0
+423,Pick Error - Pick PWB13 from fixture (To transport2),#FF0000,No,None,,,0,0,0,0
+424,Pick Error - Pick PWB14 from fixture (To transport2),#FF0000,No,None,,,0,0,0,0
+425,Pick Error - Pick PWB15 from fixture (To transport2),#FF0000,No,None,,,0,0,0,0
+426,Pick Error - Pick PWB16 from fixture (To transport2),#FF0000,No,None,,,0,0,0,0
+427,Pick Error - Pick PWB17 from fixture (To transport2),#FF0000,No,None,,,0,0,0,0
+428,Pick Error - Pick PWB18 from fixture (To transport2),#FF0000,No,None,,,0,0,0,0
+429,Pick Error - Pick PWB19 from fixture (To transport2),#FF0000,No,None,,,0,0,0,0
+430,Pick Error - Pick PWB20 from fixture (To transport2),#FF0000,No,None,,,0,0,0,0
+431,Pick Error - Pick PWB21 from fixture (To transport2),#FF0000,No,None,,,0,0,0,0
+432,Pick Error - Pick PWB22 from fixture (To transport2),#FF0000,No,None,,,0,0,0,0
+433,Error 433,#FF0000,No,None,,,0,0,0,0
+434,Error 434,#FF0000,No,None,,,0,0,0,0
+435,Error 435,#FF0000,No,None,,,0,0,0,0
+436,Error 436,#FF0000,No,None,,,0,0,0,0
+437,Error 437,#FF0000,No,None,,,0,0,0,0
+438,Error 438,#FF0000,No,None,,,0,0,0,0
+439,Error 439,#FF0000,No,None,,,0,0,0,0
+440,Error 440,#FF0000,No,None,,,0,0,0,0
+441,Error 441,#FF0000,No,None,,,0,0,0,0
+442,Error 442,#FF0000,No,None,,,0,0,0,0
+443,Error 443,#FF0000,No,None,,,0,0,0,0
+444,Error 444,#FF0000,No,None,,,0,0,0,0
+445,Error 445,#FF0000,No,None,,,0,0,0,0
+446,Error 446,#FF0000,No,None,,,0,0,0,0
+447,Error 447,#FF0000,No,None,,,0,0,0,0
+448,Error 448,#FF0000,No,None,,,0,0,0,0
+449,Error 449,#FF0000,No,None,,,0,0,0,0
+450,Error 450,#FF0000,No,None,,,0,0,0,0
+451,Error 451,#FF0000,No,None,,,0,0,0,0
+452,Error 452,#FF0000,No,None,,,0,0,0,0
+453,Error 453,#FF0000,No,None,,,0,0,0,0
+454,Error 454,#FF0000,No,None,,,0,0,0,0
+455,Error 455,#FF0000,No,None,,,0,0,0,0
+456,Error 456,#FF0000,No,None,,,0,0,0,0
+457,Error 457,#FF0000,No,None,,,0,0,0,0
+458,Error 458,#FF0000,No,None,,,0,0,0,0
+459,Error 459,#FF0000,No,None,,,0,0,0,0
+460,Error 460,#FF0000,No,None,,,0,0,0,0
+461,Error 461,#FF0000,No,None,,,0,0,0,0
+462,Error 462,#FF0000,No,None,,,0,0,0,0
+463,Error 463,#FF0000,No,None,,,0,0,0,0
+464,Error 464,#FF0000,No,None,,,0,0,0,0
+465,Error 465,#FF0000,No,None,,,0,0,0,0
+466,Error 466,#FF0000,No,None,,,0,0,0,0
+467,Error 467,#FF0000,No,None,,,0,0,0,0
+468,Error 468,#FF0000,No,None,,,0,0,0,0
+469,Error 469,#FF0000,No,None,,,0,0,0,0
+470,Error 470,#FF0000,No,None,,,0,0,0,0
+471,Error 471,#FF0000,No,None,,,0,0,0,0
+472,Error 472,#FF0000,No,None,,,0,0,0,0
+473,Error 473,#FF0000,No,None,,,0,0,0,0
+474,Error 474,#FF0000,No,None,,,0,0,0,0
+475,Error 475,#FF0000,No,None,,,0,0,0,0
+476,Error 476,#FF0000,No,None,,,0,0,0,0
+477,Error 477,#FF0000,No,None,,,0,0,0,0
+478,Error 478,#FF0000,No,None,,,0,0,0,0
+479,Error 479,#FF0000,No,None,,,0,0,0,0
+480,Error 480,#FF0000,No,None,,,0,0,0,0
+481,Error 481,#FF0000,No,None,,,0,0,0,0
+482,Error 482,#FF0000,No,None,,,0,0,0,0
+483,Error 483,#FF0000,No,None,,,0,0,0,0
+484,Error 484,#FF0000,No,None,,,0,0,0,0
+485,Error 485,#FF0000,No,None,,,0,0,0,0
+486,Error 486,#FF0000,No,None,,,0,0,0,0
+487,Error 487,#FF0000,No,None,,,0,0,0,0
+488,Error 488,#FF0000,No,None,,,0,0,0,0
+489,Error 489,#FF0000,No,None,,,0,0,0,0
+490,Error 490,#FF0000,No,None,,,0,0,0,0
+491,Error 491,#FF0000,No,None,,,0,0,0,0
+492,Error 492,#FF0000,No,None,,,0,0,0,0
+493,Error 493,#FF0000,No,None,,,0,0,0,0
+494,Error 494,#FF0000,No,None,,,0,0,0,0
+495,Error 495,#FF0000,No,None,,,0,0,0,0
+496,Error 496,#FF0000,No,None,,,0,0,0,0
+497,Error 497,#FF0000,No,None,,,0,0,0,0
+498,Error 498,#FF0000,No,None,,,0,0,0,0
+499,Error 499,#FF0000,No,None,,,0,0,0,0
+500,Robot system error,#FF0000,No,None,,,0,0,0,0
+1001,H0001 Fail safe error (SRVOFF),#FFFFFF,No,None,,,0,0,0,0
+1002,H0002 Fail safe error (STOP),#FFFFFF,No,None,,,0,0,0,0
+1003,H0003 System fail,#FFFFFF,No,None,,,0,0,0,0
+1004,H0004 CPU Watch dog error,#FFFFFF,No,None,,,0,0,0,0
+1005,H0005 Turn the power OFF and ON once,#FFFFFF,No,None,,,0,0,0,0
+1006,H0006 CPU process error,#FFFFFF,No,None,,,0,0,0,0
+1008,H0008 CPU synchronization error,#FFFFFF,No,None,,,0,0,0,0
+1009,H0009 Version UP (ALL),#FFFFFF,No,None,,,0,0,0,0
+1010,H0010 Illeagal Version (file),#FFFFFF,No,None,,,0,0,0,0
+1011,H0011 Illeagal Version (system data),#FFFFFF,No,None,,,0,0,0,0
+1012,H0012 Initialize (error log),#FFFFFF,No,None,,,0,0,0,0
+1013,H0013 Illeagal file,#FFFFFF,No,None,,,0,0,0,0
+1014,H0014 System error (illegal MECHA),#FFFFFF,No,None,,,0,0,0,0
+1015,H0015 Illeagal Version (file),#FFFFFF,No,None,,,0,0,0,0
+1016,H0016 Turn the power OFF and ON once,#FFFFFF,No,None,,,0,0,0,0
+1017,H0017  EEPROM error,#FFFFFF,No,None,,,0,0,0,0
+1018,H0018 Illegal Version (add memory),#FFFFFF,No,None,,,0,0,0,0
+1019,H0019 Illegal RotSW on CPU,#FFFFFF,No,None,,,0,0,0,0
+1020,H0020 System Error(same name is Backup data.),#FFFFFF,No,None,,,0,0,0,0
+1021,H0021 System Error(Backup data is Count over.),#FFFFFF,No,None,,,0,0,0,0
+1022,H0022 System Error(Backup data is no area.),#FFFFFF,No,None,,,0,0,0,0
+1023,C0023 Add memory was detached/attached,#FFFFFF,No,None,,,0,0,0,0
+1025,H0025 Files will be saved to ROM,#FFFFFF,No,None,,,0,0,0,0
+1026,H0026 Files will be loaded from ROM,#FFFFFF,No,None,,,0,0,0,0
+1027,H0027 Backup or restore is canceled,#FFFFFF,No,None,,,0,0,0,0
+1028,H0028 Memory error (ECC),#FFFFFF,No,None,,,0,0,0,0
+1029,C0029 Memory error (ECC),#FFFFFF,No,None,,,0,0,0,0
+1030,L0030 Hand error. LS release,#FFFFFF,No,None,,,0,0,0,0
+1031,L0031 Air pressure error,#FFFFFF,No,None,,,0,0,0,0
+1032,C0032 HIOTYPE parameter not set,#FFFFFF,No,None,,,0,0,0,0
+1039,H0039 Door Switch Signal line is faulty.,#FFFFFF,No,None,,,0,0,0,0
+1040,H0040 Door Switch Signal is Input,#FFFFFF,No,None,,,0,0,0,0
+1041,H0041 Comm. error (Remote I/O #1),#FFFFFF,No,None,,,0,0,0,0
+1042,H0042 Comm. error (Remote I/O #2),#FFFFFF,No,None,,,0,0,0,0
+1043,H0043 Comm. error (Remote I/O #13,#FFFFFF,No,None,,,0,0,0,0
+1044,H0044 Faulty line (O/P Mode Key),#FFFFFF,No,None,,,0,0,0,0
+1045,H0045 Faulty Line (T/B Enable Switch),#FFFFFF,No,None,,,0,0,0,0
+1046,H0046 Faulty wiring (Enabling Device),#FFFFFF,No,None,,,0,0,0,0
+1047,H0047 OCL detect,#FFFFFF,No,None,,,0,0,0,0
+1048,H0048 The state of doubled line is not matching (O/P Mode Key),#FFFFFF,No,None,,,0,0,0,0
+1049,H0049 The state of doubled line is not matching (T/B Enable Switch),#FFFFFF,No,None,,,0,0,0,0
+1050,H0050 EMG signal is input. (external),#FFFFFF,No,None,,,0,0,0,0
+1051,H0051 EMG line is faulty.(external),#FFFFFF,No,None,,,0,0,0,0
+1052,H0052 EMG signal is input.(Add.Axis1),#FFFFFF,No,None,,,0,0,0,0
+1053,H0053 EMG signal is input.(Add.Axis2),#FFFFFF,No,None,,,0,0,0,0
+1054,H0054 Faulty wiring (External EMG power),#FFFFFF,No,None,,,0,0,0,0
+1060,H0060 EMG signal is input. (O.Panel),#FFFFFF,No,None,,,0,0,0,0
+1061,H0061 EMG line is faulty.(0.Panel),#FFFFFF,No,None,,,0,0,0,0
+1070,H0070 EMG signal is input. (T.Box),#FFFFFF,No,None,,,0,0,0,0
+1071,H0071 EMG line is faulty.(T.Box),#FFFFFF,No,None,,,0,0,0,0
+1072,H0072 EMG cancel operation is faulty.(T.Box),#FFFFFF,No,None,,,0,0,0,0
+1073,H0073 EMG cancel line is faulty.(T.Box),#FFFFFF,No,None,,,0,0,0,0
+1074,H0074 Faulty line (T/B Enable/Disable),#FFFFFF,No,None,,,0,0,0,0
+1075,H0075 TB communication error,#FFFFFF,No,None,,,0,0,0,0
+1077,H0077 Electric double layer overvolt.,#FFFFFF,No,None,,,0,0,0,0
+1079,H0079 Contactor of converter unit error,#FFFFFF,No,None,,,0,0,0,0
+1080,H0080 Fuse of brake line is blown,#FFFFFF,No,None,,,0,0,0,0
+1081,H0081 Fuse is blown.(motor hand I/F),#FFFFFF,No,None,,,0,0,0,0
+1082,H0082 Fuse is broken (air hand I/F),#FFFFFF,No,None,,,0,0,0,0
+1083,H0083 Fuse is broken(hand input power),#FFFFFF,No,None,,,0,0,0,0
+1084,H0084 Fuse is broken(O/P),#FFFFFF,No,None,,,0,0,0,0
+1085,H0085 Fuse is blown.(External EMG),#FFFFFF,No,None,,,0,0,0,0
+1086,H0086 Hand module overcurrent,#FFFFFF,No,None,,,0,0,0,0
+1087,H0087 Fuse is blown.(Brake),#FFFFFF,No,None,,,0,0,0,0
+1088,H0088 Fuse is blown.(Service I/F),#FFFFFF,No,None,,,0,0,0,0
+1089,H0089 Fuse of external battery is blown.,#FFFFFF,No,None,,,0,0,0,0
+1090,H0090 DC24V fuse is blown.,#FFFFFF,No,None,,,0,0,0,0
+1091,L0091 Can't access the Special signal,#FFFFFF,No,None,,,0,0,0,0
+1092,L0092 Can't use Electric hand signal,#FFFFFF,No,None,,,0,0,0,0
+1093,H0093 Safety relay fuse is blown.,#FFFFFF,No,None,,,0,0,0,0
+1094,H0094 The fuse in the T/B was blown.,#FFFFFF,No,None,,,0,0,0,0
+1095,L0095 Brake release switch is turning on.,#FFFFFF,No,None,,,0,0,0,0
+1097,H0097 Faulty status (MC),#FFFFFF,No,None,,,0,0,0,0
+1098,H0098 Faulty status (SR),#FFFFFF,No,None,,,0,0,0,0
+1099,H0099 Servo version is illegal (%s),#FFFFFF,No,None,,,0,0,0,0
+1100,H0100 Temperature in the Controlle is too high,#FFFFFF,No,None,,,0,0,0,0
+1101,L0101 Temperature in the Controlle is too high,#FFFFFF,No,None,,,0,0,0,0
+1102,C0102 Temperature in the Controlle is too high,#FFFFFF,No,None,,,0,0,0,0
+1103,H0103 Temp. in robot CPU is too high,#FFFFFF,No,None,,,0,0,0,0
+1104,L0104 Temp. in robot CPU is too high,#FFFFFF,No,None,,,0,0,0,0
+1105,C0105 Temp. in robot CPU is too high,#FFFFFF,No,None,,,0,0,0,0
+1110,L0110 Overload(UPS),#FFFFFF,No,None,,,0,0,0,0
+1111,C0111 No UPS's battery voltage,#FFFFFF,No,None,,,0,0,0,0
+1112,C0112 Open the UPS's battery cover,#FFFFFF,No,None,,,0,0,0,0
+1113,L0113 UPS's power supply error,#FFFFFF,No,None,,,0,0,0,0
+1114,C0114 Occur the UPS's warning,#FFFFFF,No,None,,,0,0,0,0
+1117,H0117 12V power supply error (brake),#FFFFFF,No,None,,,0,0,0,0
+1120,C0120 Instantaneous power failure,#FFFFFF,No,None,,,0,0,0,0
+1130,H0130 System RemoteI/O down,#FFFFFF,No,None,,,0,0,0,0
+1131,H0131 Plural Ope-panel are installed.,#FFFFFF,No,None,,,0,0,0,0
+1140,H0140 Fuse is blown.(Safety unit),#FFFFFF,No,None,,,0,0,0,0
+1141,H0141 Wiring error of EMGIN connector,#FFFFFF,No,None,,,0,0,0,0
+1150,C0150 Undefined robot serial number,#FFFFFF,No,None,,,0,0,0,0
+1151,C0151 Undefined robot serial number,#FFFFFF,No,None,,,0,0,0,0
+1152,C0152 Unmatched robot serial number,#FFFFFF,No,None,,,0,0,0,0
+1160,H0160 Cannot use PIO I/F and Unit,#FFFFFF,No,None,,,0,0,0,0
+1162,H0162 Cannot use PIO I/F and Unit,#FFFFFF,No,None,,,0,0,0,0
+1163,H0163 Cannot use PIO I/F and Unit,#FFFFFF,No,None,,,0,0,0,0
+1170,H0170 Parallel I/O interface H/W error.,#FFFFFF,No,None,,,0,0,0,0
+1172,H0172 Parallel I/O interface H/W error.,#FFFFFF,No,None,,,0,0,0,0
+1173,H0173 Parallel I/O interface H/W error.,#FFFFFF,No,None,,,0,0,0,0
+1180,H0180 Fuse is blown.(PIO) (Slot 1-Fn),#FFFFFF,No,None,,,0,0,0,0
+1182,H0182 Fuse is blown.(PIO) (Slot 2-Fn),#FFFFFF,No,None,,,0,0,0,0
+1183,H0183 Fuse is blown.(PIO) (Slot 3-Fn),#FFFFFF,No,None,,,0,0,0,0
+1190,C0190 TB not apply present tool No.,#FFFFFF,No,None,,,0,0,0,0
+1200,C0200 Err.definition file is illegal.,#FFFFFF,No,None,,,0,0,0,0
+1201,C0201 Err.definition file is illegal.,#FFFFFF,No,None,,,0,0,0,0
+1202,C0202 Err.definition file is illegal.,#FFFFFF,No,None,,,0,0,0,0
+1203,C0203 Err.definition file is illegal.,#FFFFFF,No,None,,,0,0,0,0
+1204,C0204 Illegal link table was used.,#FFFFFF,No,None,,,0,0,0,0
+1205,C0205 Illegal Error No.,#FFFFFF,No,None,,,0,0,0,0
+1210,H0210 Power supply error (5V),#FFFFFF,No,None,,,0,0,0,0
+1211,H0211 Power supply error (3.3V),#FFFFFF,No,None,,,0,0,0,0
+1212,H0212 Power supply error (2.5V),#FFFFFF,No,None,,,0,0,0,0
+1213,H0213 Power supply error (1.3V),#FFFFFF,No,None,,,0,0,0,0
+1220,H0220 Memory error (Main CPU),#FFFFFF,No,None,,,0,0,0,0
+1230,H0230 Safety parameter error,#FFFFFF,No,None,,,0,0,0,0
+1231,H0231 Parameter CRC error,#FFFFFF,No,None,,,0,0,0,0
+1240,C0240 Setting mismatch of safety func.,#FFFFFF,No,None,,,0,0,0,0
+1241,H0241 Fault in Safety Communication,#FFFFFF,No,None,,,0,0,0,0
+1242,H0242 Fault in Safety Data,#FFFFFF,No,None,,,0,0,0,0
+1243,H0243 Safety function unavailable,#FFFFFF,No,None,,,0,0,0,0
+1260,H0260 EMG circuit diagnosis error,#FFFFFF,No,None,,,0,0,0,0
+1270,H0270 Voltage diagnosis error,#FFFFFF,No,None,,,0,0,0,0
+1280,H0280 STO circuit diagnosis error,#FFFFFF,No,None,,,0,0,0,0
+1290,H0290 PLD control error,#FFFFFF,No,None,,,0,0,0,0
+1300,H0300 CR800 test H-Error,#FFFFFF,No,None,,,0,0,0,0
+1301,L0301 CR800 test L-Error,#FFFFFF,No,None,,,0,0,0,0
+1302,C0302 CR800 test Caution,#FFFFFF,No,None,,,0,0,0,0
+1310,H0310 Mecha board access error,#FFFFFF,No,None,,,0,0,0,0
+1311,H0311 RemoteI/O unit config error,#FFFFFF,No,None,,,0,0,0,0
+1315,H0315 Can't access the D-device area,#FFFFFF,No,None,,,0,0,0,0
+1316,H0316 The D-device area is out of range,#FFFFFF,No,None,,,0,0,0,0
+1317,H0317 The D-device variable duplication,#FFFFFF,No,None,,,0,0,0,0
+1430,C0430 Servo amplifier motor overheat,#FFFFFF,No,None,,,0,0,0,0
+1460,C0460 Motor thermal error(Add.Axis),#FFFFFF,No,None,,,0,0,0,0
+1470,H0470 Abnormality of DB(Add.Axis),#FFFFFF,No,None,,,0,0,0,0
+1480,L0480 THR-RR error(Add.Axis),#FFFFFF,No,None,,,0,0,0,0
+1490,H0490 Alarm of fan in the robot,#FFFFFF,No,None,,,0,0,0,0
+1491,H0491 Alarm of fan1 in the robot,#FFFFFF,No,None,,,0,0,0,0
+1492,H0492 Alarm of fan2 in the robot,#FFFFFF,No,None,,,0,0,0,0
+1493,H0493 Alarm of fan3 in the robot,#FFFFFF,No,None,,,0,0,0,0
+1494,H0494 Alarm of fan4 in the robot,#FFFFFF,No,None,,,0,0,0,0
+1495,H0495 Alarm of fan5 in the robot,#FFFFFF,No,None,,,0,0,0,0
+1496,H0496 Alarm of fan6 in the robot,#FFFFFF,No,None,,,0,0,0,0
+1497,H0497 Alarm of fan7 in the robot,#FFFFFF,No,None,,,0,0,0,0
+1498,H0498 Alarm of fan8 in the robot,#FFFFFF,No,None,,,0,0,0,0
+1500,H0500 Servo axis setting error,#FFFFFF,No,None,,,0,0,0,0
+1510,H0510 The converter setting is illegal,#FFFFFF,No,None,,,0,0,0,0
+1520,H0520 Robot axis setting illegal,#FFFFFF,No,None,,,0,0,0,0
+1530,H0530 Servo sys. error (memory),#FFFFFF,No,None,,,0,0,0,0
+1540,H0540 Servo sys. error (over run),#FFFFFF,No,None,,,0,0,0,0
+1550,H0550 Servo sys. error (mag. pole pos),#FFFFFF,No,None,,,0,0,0,0
+1560,H0560 Servo sys. error (A/D),#FFFFFF,No,None,,,0,0,0,0
+1570,H0570 Encoder error (EEPROM),#FFFFFF,No,None,,,0,0,0,0
+1580,H0580 Encoder error (LED),#FFFFFF,No,None,,,0,0,0,0
+1590,H0590 Encoder error (position data),#FFFFFF,No,None,,,0,0,0,0
+1600,H0600 Encoder no-signal detection 1,#FFFFFF,No,None,,,0,0,0,0
+1610,H0610 Encoder no-signal detection 2,#FFFFFF,No,None,,,0,0,0,0
+1620,H0620 Servo amplifier LSI error,#FFFFFF,No,None,,,0,0,0,0
+1630,H0630 Unused axis servo error,#FFFFFF,No,None,,,0,0,0,0
+1640,H0640 System error (ABS CPU),#FFFFFF,No,None,,,0,0,0,0
+1650,H0650 Absolute position error,#FFFFFF,No,None,,,0,0,0,0
+1660,H0660 Incremental position error,#FFFFFF,No,None,,,0,0,0,0
+1670,H0670 Encoder CPU error,#FFFFFF,No,None,,,0,0,0,0
+1680,H0680 Encoder LED error,#FFFFFF,No,None,,,0,0,0,0
+1690,H0690 regeneration circuit error,#FFFFFF,No,None,,,0,0,0,0
+1700,H0700 P.S. external contactor fusing,#FFFFFF,No,None,,,0,0,0,0
+1710,H0710 Power supply rush relay error,#FFFFFF,No,None,,,0,0,0,0
+1711,H0711 Power supply relay error,#FFFFFF,No,None,,,0,0,0,0
+1712,H0712 Converter fuse fusing,#FFFFFF,No,None,,,0,0,0,0
+1713,H0713 Encoder power supply fuse trip,#FFFFFF,No,None,,,0,0,0,0
+1720,H0720 Power supply watch dog,#FFFFFF,No,None,,,0,0,0,0
+1730,H0730 Power supply rush relay fusing,#FFFFFF,No,None,,,0,0,0,0
+1740,H0740 Power supply main circuit error,#FFFFFF,No,None,,,0,0,0,0
+1742,H0742 Power supply main circuit error2,#FFFFFF,No,None,,,0,0,0,0
+1743,H0743 Power supply main circuit error3,#FFFFFF,No,None,,,0,0,0,0
+1750,H0750 Power supply memory error,#FFFFFF,No,None,,,0,0,0,0
+1760,H0760 Power supply error,#FFFFFF,No,None,,,0,0,0,0
+1770,H0770 Power supply no signal,#FFFFFF,No,None,,,0,0,0,0
+1780,H0780 Servo amplifier watch dog,#FFFFFF,No,None,,,0,0,0,0
+1790,H0790 Servo amplifier boad error,#FFFFFF,No,None,,,0,0,0,0
+1800,H0800 Servo amplifier clock error,#FFFFFF,No,None,,,0,0,0,0
+1810,H0810 Power supply undervoltage,#FFFFFF,No,None,,,0,0,0,0
+1820,H0820 Motor ground fault,#FFFFFF,No,None,,,0,0,0,0
+1830,H0830 Servo amplifier overvoltage,#FFFFFF,No,None,,,0,0,0,0
+1840,H0840 Instantaneous power failure(SRV),#FFFFFF,No,None,,,0,0,0,0
+1850,H0850 Power supply voltage incorrect,#FFFFFF,No,None,,,0,0,0,0
+1860,H0860 Power supply overvoltage,#FFFFFF,No,None,,,0,0,0,0
+1870,H0870 Power module overheat (Fan Stop),#FFFFFF,No,None,,,0,0,0,0
+1880,H0880 Power module overheat,#FFFFFF,No,None,,,0,0,0,0
+1890,H0890 Servo amplifier motor overheat,#FFFFFF,No,None,,,0,0,0,0
+1900,H0900 Absolute position overspeed,#FFFFFF,No,None,,,0,0,0,0
+1910,H0910 Servo amplifier overspeed,#FFFFFF,No,None,,,0,0,0,0
+1920,H0920 Power module overcurrent,#FFFFFF,No,None,,,0,0,0,0
+1930,H0930 Motor overcurrent,#FFFFFF,No,None,,,0,0,0,0
+1940,H0940 Overload 1,#FFFFFF,No,None,,,0,0,0,0
+1950,H0950 Overload 2,#FFFFFF,No,None,,,0,0,0,0
+1960,H0960 Excessive error 1,#FFFFFF,No,None,,,0,0,0,0
+1970,H0970 Excessive error 2,#FFFFFF,No,None,,,0,0,0,0
+1980,H0980 Excessive error 3,#FFFFFF,No,None,,,0,0,0,0
+1990,H0990 Collision detection 0,#FFFFFF,No,None,,,0,0,0,0
+2000,H1000 Collision detection 1,#FFFFFF,No,None,,,0,0,0,0
+2010,H1010 Collision detection,#FFFFFF,No,None,,,0,0,0,0
+2020,H1020 Servo AMP over-regeneration,#FFFFFF,No,None,,,0,0,0,0
+2021,H1021 Servo AMP over-regeneration,#FFFFFF,No,None,,,0,0,0,0
+2022,H1022 Servo AMP over-regeneration,#FFFFFF,No,None,,,0,0,0,0
+2023,H1023 Servo AMP over-regeneration,#FFFFFF,No,None,,,0,0,0,0
+2024,H1024 Servo AMP over-regeneration,#FFFFFF,No,None,,,0,0,0,0
+2025,H1025 Servo AMP over-regeneration,#FFFFFF,No,None,,,0,0,0,0
+2026,H1026 Servo AMP over-regeneration,#FFFFFF,No,None,,,0,0,0,0
+2027,H1027 Servo AMP over-regeneration,#FFFFFF,No,None,,,0,0,0,0
+2028,H1028 Servo AMP over-regeneration,#FFFFFF,No,None,,,0,0,0,0
+2029,H1029 Servo AMP over-regeneration,#FFFFFF,No,None,,,0,0,0,0
+2030,H1030 Power supply over-regeneration,#FFFFFF,No,None,,,0,0,0,0
+2040,H1040 Encoder init communication error,#FFFFFF,No,None,,,0,0,0,0
+2050,H1050 Encoder init communication error,#FFFFFF,No,None,,,0,0,0,0
+2060,H1060 Encoder communication error,#FFFFFF,No,None,,,0,0,0,0
+2070,H1070 Encoder communication error,#FFFFFF,No,None,,,0,0,0,0
+2080,H1080 Servo AMP communication error,#FFFFFF,No,None,,,0,0,0,0
+2090,H1090 Servo AMP initialization error,#FFFFFF,No,None,,,0,0,0,0
+2091,H1091 Servo AMP initialization error,#FFFFFF,No,None,,,0,0,0,0
+2092,H1092 Servo AMP initialization error,#FFFFFF,No,None,,,0,0,0,0
+2093,H1093 Servo AMP initialization error,#FFFFFF,No,None,,,0,0,0,0
+2094,H1094 Servo AMP initialization error,#FFFFFF,No,None,,,0,0,0,0
+2095,H1095 Servo AMP initialization error,#FFFFFF,No,None,,,0,0,0,0
+2096,H1096 Servo AMP initialization error,#FFFFFF,No,None,,,0,0,0,0
+2097,H1097 Servo AMP initialization error,#FFFFFF,No,None,,,0,0,0,0
+2098,H1098 Servo AMP initialization error,#FFFFFF,No,None,,,0,0,0,0
+2099,H1099 Servo AMP initialization error,#FFFFFF,No,None,,,0,0,0,0
+2100,H1100 Servo com. receive error,#FFFFFF,No,None,,,0,0,0,0
+2110,H1110 Servo com. receive error,#FFFFFF,No,None,,,0,0,0,0
+2120,H1120 Encoder ABS position data lost,#FFFFFF,No,None,,,0,0,0,0
+2121,H1121 Encoder ABS position data lost,#FFFFFF,No,None,,,0,0,0,0
+2122,H1122 Encoder ABS position data lost,#FFFFFF,No,None,,,0,0,0,0
+2123,H1123 Encoder ABS position data lost,#FFFFFF,No,None,,,0,0,0,0
+2124,H1124 Encoder ABS position data lost,#FFFFFF,No,None,,,0,0,0,0
+2125,H1125 Encoder ABS position data lost,#FFFFFF,No,None,,,0,0,0,0
+2126,H1126 Encoder ABS position data lost,#FFFFFF,No,None,,,0,0,0,0
+2127,H1127 Encoder ABS position data lost,#FFFFFF,No,None,,,0,0,0,0
+2128,H1128 Encoder ABS position data lost,#FFFFFF,No,None,,,0,0,0,0
+2129,H1129 Encoder ABS position data lost,#FFFFFF,No,None,,,0,0,0,0
+2130,H1130 Encoder per rotation data error,#FFFFFF,No,None,,,0,0,0,0
+2140,H1140 SRV-AMP Comm. data error (CRC),#FFFFFF,No,None,,,0,0,0,0
+2150,H1150 Large command position,#FFFFFF,No,None,,,0,0,0,0
+2160,H1160 SRV-AMP Comm. error (frame),#FFFFFF,No,None,,,0,0,0,0
+2170,H1170 SRV-AMP Comm. error (info),#FFFFFF,No,None,,,0,0,0,0
+2180,H1180 Servo amplifier feedback error 1,#FFFFFF,No,None,,,0,0,0,0
+2190,H1190 Servo amplifier feedback error 2,#FFFFFF,No,None,,,0,0,0,0
+2200,H1200 SRV-AMP Comm. data error (CRC),#FFFFFF,No,None,,,0,0,0,0
+2210,H1210 SRV-AMP Comm. data error (ID),#FFFFFF,No,None,,,0,0,0,0
+2220,H1220 SRV-AMP Comm. data error(axisNo),#FFFFFF,No,None,,,0,0,0,0
+2230,H1230 SRV-AMP Comm. data error(SubID),#FFFFFF,No,None,,,0,0,0,0
+2240,H1240 SRV-AMP Comm. data error(frame),#FFFFFF,No,None,,,0,0,0,0
+2250,H1250 Servo amplifier parameter error,#FFFFFF,No,None,,,0,0,0,0
+2260,C1260 Encoder communication error,#FFFFFF,No,None,,,0,0,0,0
+2270,C1270 Encoder communication error,#FFFFFF,No,None,,,0,0,0,0
+2280,C1280 Encoder serial format error,#FFFFFF,No,None,,,0,0,0,0
+2290,C1290 Absolute position fluctuation,#FFFFFF,No,None,,,0,0,0,0
+2300,C1300 Servo AMP MP scale F/B error,#FFFFFF,No,None,,,0,0,0,0
+2310,C1310 Servo AMP MP scale offset error,#FFFFFF,No,None,,,0,0,0,0
+2320,C1320 Multi-rotation data error,#FFFFFF,No,None,,,0,0,0,0
+2330,C1330 Encoder battery voltage low,#FFFFFF,No,None,,,0,0,0,0
+2340,C1340 Over-regeneration warning,#FFFFFF,No,None,,,0,0,0,0
+2341,C1341 Over-regeneration warning,#FFFFFF,No,None,,,0,0,0,0
+2342,C1342 Over-regeneration warning,#FFFFFF,No,None,,,0,0,0,0
+2343,C1343 Over-regeneration warning,#FFFFFF,No,None,,,0,0,0,0
+2344,C1344 Over-regeneration warning,#FFFFFF,No,None,,,0,0,0,0
+2345,C1345 Over-regeneration warning,#FFFFFF,No,None,,,0,0,0,0
+2346,C1346 Over-regeneration warning,#FFFFFF,No,None,,,0,0,0,0
+2347,C1347 Over-regeneration warning,#FFFFFF,No,None,,,0,0,0,0
+2348,C1348 Over-regeneration warning,#FFFFFF,No,None,,,0,0,0,0
+2349,C1349 Over-regeneration warning,#FFFFFF,No,None,,,0,0,0,0
+2350,C1350 Overload warning,#FFFFFF,No,None,,,0,0,0,0
+2360,H1360 Absolute position counter error,#FFFFFF,No,None,,,0,0,0,0
+2370,C1370 Illegal parameter (servo),#FFFFFF,No,None,,,0,0,0,0
+2380,H1380 Removing control axis (servo),#FFFFFF,No,None,,,0,0,0,0
+2390,H1390 Emergency stop (Servo amplifier),#FFFFFF,No,None,,,0,0,0,0
+2400,C1400 regeneration(AUX) frequency over,#FFFFFF,No,None,,,0,0,0,0
+2410,H1410 Instantaneous power failure(SRV),#FFFFFF,No,None,,,0,0,0,0
+2420,C1420 Over-regeneration warning,#FFFFFF,No,None,,,0,0,0,0
+2430,C1430 Servo amplifier main circuit OFF,#FFFFFF,No,None,,,0,0,0,0
+2440,H1440 System error (servo 1),#FFFFFF,No,None,,,0,0,0,0
+2450,H1450 Instantaneous power interruption,#FFFFFF,No,None,,,0,0,0,0
+2460,H1460 Power supply overcurrent,#FFFFFF,No,None,,,0,0,0,0
+2470,H1470 Frequency error,#FFFFFF,No,None,,,0,0,0,0
+2480,H1480 Power supply parameter error,#FFFFFF,No,None,,,0,0,0,0
+2490,H1490 Power supply overheat,#FFFFFF,No,None,,,0,0,0,0
+2491,H1491 Illegal converter thermal  servo AMP.,#FFFFFF,No,None,,,0,0,0,0
+2492,H1492 Power supply converter overheat,#FFFFFF,No,None,,,0,0,0,0
+2493,H1493 Rush resistance overheat,#FFFFFF,No,None,,,0,0,0,0
+2494,H1494 Discharge resistance overheat,#FFFFFF,No,None,,,0,0,0,0
+2500,H1500 Motor combination error,#FFFFFF,No,None,,,0,0,0,0
+2510,H1510 SRV-AMP USB comm. Error,#FFFFFF,No,None,,,0,0,0,0
+2520,C1520 Servo motor output watt over,#FFFFFF,No,None,,,0,0,0,0
+2530,H1530 Encoder memory error,#FFFFFF,No,None,,,0,0,0,0
+2540,H1540 Communication error between units,#FFFFFF,No,None,,,0,0,0,0
+2550,H1550 Emergency stop is a breakdown,#FFFFFF,No,None,,,0,0,0,0
+2560,H1561 Excessive error 4,#FFFFFF,No,None,,,0,0,0,0
+2570,H1570 Non-registered servo error,#FFFFFF,No,None,,,0,0,0,0
+2571,H1571 Non-registered servo error,#FFFFFF,No,None,,,0,0,0,0
+2572,H1572 Non-registered servo error,#FFFFFF,No,None,,,0,0,0,0
+2573,H1573 Non-registered servo error,#FFFFFF,No,None,,,0,0,0,0
+2574,H1574 Non-registered servo error,#FFFFFF,No,None,,,0,0,0,0
+2575,H1575 Non-registered servo error,#FFFFFF,No,None,,,0,0,0,0
+2576,H1576 Non-registered servo error,#FFFFFF,No,None,,,0,0,0,0
+2577,H1577 Non-registered servo error,#FFFFFF,No,None,,,0,0,0,0
+2578,H1578 Non-registered servo error,#FFFFFF,No,None,,,0,0,0,0
+2579,H1579 Non-registered servo error,#FFFFFF,No,None,,,0,0,0,0
+2580,C1580 Non-registered servo warning,#FFFFFF,No,None,,,0,0,0,0
+2581,C1581 Non-registered servo warning,#FFFFFF,No,None,,,0,0,0,0
+2582,C1582 Non-registered servo warning,#FFFFFF,No,None,,,0,0,0,0
+2583,C1583 Non-registered servo warning,#FFFFFF,No,None,,,0,0,0,0
+2584,C1584 Non-registered servo warning,#FFFFFF,No,None,,,0,0,0,0
+2585,C1585 Non-registered servo warning,#FFFFFF,No,None,,,0,0,0,0
+2586,C1586 Non-registered servo warning,#FFFFFF,No,None,,,0,0,0,0
+2587,C1587 Non-registered servo warning,#FFFFFF,No,None,,,0,0,0,0
+2588,C1588 Non-registered servo warning,#FFFFFF,No,None,,,0,0,0,0
+2589,C1589 Non-registered servo warning,#FFFFFF,No,None,,,0,0,0,0
+2590,H1590 System error (illegal EMG),#FFFFFF,No,None,,,0,0,0,0
+2600,H1600 System error (No robot setted),#FFFFFF,No,None,,,0,0,0,0
+2601,H1601 Unmatched robot model,#FFFFFF,No,None,,,0,0,0,0
+2610,H1610 System error (illegal MEMECH),#FFFFFF,No,None,,,0,0,0,0
+2620,C1620 Illegal robot No.,#FFFFFF,No,None,,,0,0,0,0
+2630,C1630 Cannot servo ON (during error),#FFFFFF,No,None,,,0,0,0,0
+2640,L1640 Cannot servo ON (DEADMAN OFF),#FFFFFF,No,None,,,0,0,0,0
+2650,C1650 Cannot servo ON (brake OFF),#FFFFFF,No,None,,,0,0,0,0
+2660,C1660 Cannot servo ON (SRVON process),#FFFFFF,No,None,,,0,0,0,0
+2670,C1670 Cannot servo ON (SRVOFF process),#FFFFFF,No,None,,,0,0,0,0
+2680,H1680 Cannot servo ON (timeout),#FFFFFF,No,None,,,0,0,0,0
+2681,H1681 Unexpected servo OFF,#FFFFFF,No,None,,,0,0,0,0
+2682,H1682 Servo ON Timeout(Safety relay),#FFFFFF,No,None,,,0,0,0,0
+2683,H1683 Servo ON Timeout.(Contactor),#FFFFFF,No,None,,,0,0,0,0
+2690,C1690 Cannot brake operation (DEADMAN),#FFFFFF,No,None,,,0,0,0,0
+2700,C1700 Cannot brake operation (EMG),#FFFFFF,No,None,,,0,0,0,0
+2710,C1710 Cannot brake operation (SRVON),#FFFFFF,No,None,,,0,0,0,0
+2720,C1720 Cannot brake operation (BRK OFF),#FFFFFF,No,None,,,0,0,0,0
+2730,C1730 Cannot brake operation (BRK ON),#FFFFFF,No,None,,,0,0,0,0
+2740,C1740 Servo parameter change failure,#FFFFFF,No,None,,,0,0,0,0
+2750,C1750 Servo parameter change failure,#FFFFFF,No,None,,,0,0,0,0
+2760,C1760 Illegal origin data,#FFFFFF,No,None,,,0,0,0,0
+2761,C1761 Illegal origin data in robot arm,#FFFFFF,No,None,,,0,0,0,0
+2770,C1770 Origin setting incomplete,#FFFFFF,No,None,,,0,0,0,0
+2780,C1780 Cannot set origin (illegal axis),#FFFFFF,No,None,,,0,0,0,0
+2781,C1781 Cannot set origin (SRVON),#FFFFFF,No,None,,,0,0,0,0
+2790,H1790 Illegal parameter (MEJAR),#FFFFFF,No,None,,,0,0,0,0
+2800,H1800 Illegal parameter (MEMAR),#FFFFFF,No,None,,,0,0,0,0
+2810,H1810 Illegal parameter (USERORG),#FFFFFF,No,None,,,0,0,0,0
+2820,L1820 Pos. data disagree.Check origin,#FFFFFF,No,None,,,0,0,0,0
+2830,L1830 JRC. Exseeds the Pos. limit,#FFFFFF,No,None,,,0,0,0,0
+2840,L1840 JRC Qtt. Setting Too Large,#FFFFFF,No,None,,,0,0,0,0
+2850,C1850 Instantaneous power failure,#FFFFFF,No,None,,,0,0,0,0
+2860,L1860 Illegal parameter (TLC),#FFFFFF,No,None,,,0,0,0,0
+2861,H1861 Illegal parameter (J1OFFSET),#FFFFFF,No,None,,,0,0,0,0
+2862,L1862 Illegal parameter (Servo Data Log),#FFFFFF,No,None,,,0,0,0,0
+2863,L1863 Illegal parameter (F.Ctrl),#FFFFFF,No,None,,,0,0,0,0
+2864,L1864 Illegal parameter (FTP),#FFFFFF,No,None,,,0,0,0,0
+2865,L1865 Illegal parameter (OADL),#FFFFFF,No,None,,,0,0,0,0
+2870,C1870 Cooling fan stopped,#FFFFFF,No,None,,,0,0,0,0
+2871,C1871 J1 cooling fan stopped,#FFFFFF,No,None,,,0,0,0,0
+2872,C1872 J2 cooling fan stopped,#FFFFFF,No,None,,,0,0,0,0
+2873,C1873 J3 cooling fan stopped,#FFFFFF,No,None,,,0,0,0,0
+2874,C1874 J4 cooling fan stopped,#FFFFFF,No,None,,,0,0,0,0
+2875,C1875 J5 cooling fan stopped,#FFFFFF,No,None,,,0,0,0,0
+2876,C1876 J6 cooling fan stopped,#FFFFFF,No,None,,,0,0,0,0
+2877,C1877 J7 cooling fan stopped,#FFFFFF,No,None,,,0,0,0,0
+2878,C1878 J8 cooling fan stopped,#FFFFFF,No,None,,,0,0,0,0
+2881,H1881 Cooling fan stopped (add. axis),#FFFFFF,No,None,,,0,0,0,0
+2882,H1882 Cooling fan stopped (add. axis),#FFFFFF,No,None,,,0,0,0,0
+2883,H1883 Cooling fan stopped (add. axis),#FFFFFF,No,None,,,0,0,0,0
+2884,H1884 Cooling fan stopped (add. axis),#FFFFFF,No,None,,,0,0,0,0
+2885,H1885 Cooling fan stopped (add. axis),#FFFFFF,No,None,,,0,0,0,0
+2886,H1886 Cooling fan stopped (add. axis),#FFFFFF,No,None,,,0,0,0,0
+2887,H1887 Cooling fan stopped (add. axis),#FFFFFF,No,None,,,0,0,0,0
+2888,H1888 Cooling fan stopped (add. axis),#FFFFFF,No,None,,,0,0,0,0
+2890,C1890 ,#FFFFFF,No,None,,,0,0,0,0
+2891,C1891 Cooling fan low rev. (add. axis),#FFFFFF,No,None,,,0,0,0,0
+2892,C1892 Cooling fan low rev. (add. axis),#FFFFFF,No,None,,,0,0,0,0
+2893,C1893 Cooling fan low rev. (add. axis),#FFFFFF,No,None,,,0,0,0,0
+2894,C1894 Cooling fan low rev. (add. axis),#FFFFFF,No,None,,,0,0,0,0
+2895,C1895 Cooling fan low rev. (add. axis),#FFFFFF,No,None,,,0,0,0,0
+2896,C1896 Cooling fan low rev. (add. axis),#FFFFFF,No,None,,,0,0,0,0
+2897,C1897 Cooling fan low rev. (add. axis),#FFFFFF,No,None,,,0,0,0,0
+2898,C1898 Cooling fan low rev. (add. axis),#FFFFFF,No,None,,,0,0,0,0
+2900,H1900 Cooling fan stopped (pow. sup.),#FFFFFF,No,None,,,0,0,0,0
+2910,C1910 Cooling fan stopped (amp.),#FFFFFF,No,None,,,0,0,0,0
+2920,C1920 Cooling fan stopped (pow. sup.),#FFFFFF,No,None,,,0,0,0,0
+2930,C1930 Cooling fan stopped (CPU),#FFFFFF,No,None,,,0,0,0,0
+2940,C1940 Agitating fan stopped,#FFFFFF,No,None,,,0,0,0,0
+2950,H1950 Additional axis AMP error,#FFFFFF,No,None,,,0,0,0,0
+2951,H1951 Additional axis AMP error,#FFFFFF,No,None,,,0,0,0,0
+2952,H1952 Additional axis AMP error,#FFFFFF,No,None,,,0,0,0,0
+2953,H1953 Additional axis AMP error,#FFFFFF,No,None,,,0,0,0,0
+2954,H1954 Additional axis AMP error,#FFFFFF,No,None,,,0,0,0,0
+2955,H1955 Additional axis AMP error,#FFFFFF,No,None,,,0,0,0,0
+2956,H1956 Additional axis AMP error,#FFFFFF,No,None,,,0,0,0,0
+2957,H1957 Additional axis AMP error,#FFFFFF,No,None,,,0,0,0,0
+2958,H1958 Additional axis AMP error,#FFFFFF,No,None,,,0,0,0,0
+2959,H1959 Additional axis AMP error,#FFFFFF,No,None,,,0,0,0,0
+2960,C1960 Additional axis AMP warning,#FFFFFF,No,None,,,0,0,0,0
+2961,C1961 Additional axis AMP warning,#FFFFFF,No,None,,,0,0,0,0
+2962,C1962 Additional axis AMP warning,#FFFFFF,No,None,,,0,0,0,0
+2963,C1963 Additional axis AMP warning,#FFFFFF,No,None,,,0,0,0,0
+2964,C1964 Additional axis AMP warning,#FFFFFF,No,None,,,0,0,0,0
+2965,C1965 Additional axis AMP warning,#FFFFFF,No,None,,,0,0,0,0
+2966,C1966 Additional axis AMP warning,#FFFFFF,No,None,,,0,0,0,0
+2967,C1967 Additional axis AMP warning,#FFFFFF,No,None,,,0,0,0,0
+2968,C1968 Additional axis AMP warning,#FFFFFF,No,None,,,0,0,0,0
+2969,C1969 Additional axis AMP warning,#FFFFFF,No,None,,,0,0,0,0
+2970,C1970 Agitating fan stopped (robot),#FFFFFF,No,None,,,0,0,0,0
+2990,C1990 Warning of encoder data error,#FFFFFF,No,None,,,0,0,0,0
+3000,L2000 The servo is OFF,#FFFFFF,No,None,,,0,0,0,0
+3010,L2010 Pulse output was not possible,#FFFFFF,No,None,,,0,0,0,0
+3020,L2020 Reading external position data,#FFFFFF,No,None,,,0,0,0,0
+3030,L2030 JOG operation cannot be accepted,#FFFFFF,No,None,,,0,0,0,0
+3031,H2031 Illegal parameter(JOGTSJJOGJSP),#FFFFFF,No,None,,,0,0,0,0
+3040,C2040 Work coordinate define failed,#FFFFFF,No,None,,,0,0,0,0
+3041,L2041 Cal. error of frame conv. coord.,#FFFFFF,No,None,,,0,0,0,0
+3042,L2042 Frame conv. coord. is not set,#FFFFFF,No,None,,,0,0,0,0
+3050,L2050 CPU processing time exceeds,#FFFFFF,No,None,,,0,0,0,0
+3090,H2090 In interference zone n,#FFFFFF,No,None,,,0,0,0,0
+3111,H2111 Free plane 1 overrun,#FFFFFF,No,None,,,0,0,0,0
+3112,H2112 Free plane 2 overrun,#FFFFFF,No,None,,,0,0,0,0
+3113,H2113 Free plane 3 overrun,#FFFFFF,No,None,,,0,0,0,0
+3114,H2114 Free plane 4 overrun,#FFFFFF,No,None,,,0,0,0,0
+3115,H2115 Free plane 5 overrun,#FFFFFF,No,None,,,0,0,0,0
+3116,H2116 Free plane 6 overrun,#FFFFFF,No,None,,,0,0,0,0
+3117,H2117 Free plane 7 overrun,#FFFFFF,No,None,,,0,0,0,0
+3118,H2118 Free plane 8 overrun,#FFFFFF,No,None,,,0,0,0,0
+3119,H2119 Free plane 9 overrun,#FFFFFF,No,None,,,0,0,0,0
+3120,H2120 Free plane 10 overrun,#FFFFFF,No,None,,,0,0,0,0
+3121,H2121 Free plane 11 overrun,#FFFFFF,No,None,,,0,0,0,0
+3122,H2122 Free plane 12 overrun,#FFFFFF,No,None,,,0,0,0,0
+3123,H2123 Free plane 13 overrun,#FFFFFF,No,None,,,0,0,0,0
+3124,H2124 Free plane 14 overrun,#FFFFFF,No,None,,,0,0,0,0
+3125,H2125 Free plane 15 overrun,#FFFFFF,No,None,,,0,0,0,0
+3126,H2126 Free plane 16 overrun,#FFFFFF,No,None,,,0,0,0,0
+3129,H2129 Free plane limit data illegal,#FFFFFF,No,None,,,0,0,0,0
+3130,H2130 Speed is excessive (command),#FFFFFF,No,None,,,0,0,0,0
+3131,H2131 J1 Speed is excessive (command),#FFFFFF,No,None,,,0,0,0,0
+3132,H2132 J2 Speed is excessive (command),#FFFFFF,No,None,,,0,0,0,0
+3133,H2133 J3 Speed is excessive (command),#FFFFFF,No,None,,,0,0,0,0
+3134,H2134 J4 Speed is excessive (command),#FFFFFF,No,None,,,0,0,0,0
+3135,H2135 J5 Speed is excessive (command),#FFFFFF,No,None,,,0,0,0,0
+3136,H2136 J6 Speed is excessive (command),#FFFFFF,No,None,,,0,0,0,0
+3137,H2137 J7 Speed is excessive (command),#FFFFFF,No,None,,,0,0,0,0
+3138,H2138 J8 Speed is excessive (command),#FFFFFF,No,None,,,0,0,0,0
+3140,H2140 ABS limit over,#FFFFFF,No,None,,,0,0,0,0
+3141,H2141 J1 +ABS limit over,#FFFFFF,No,None,,,0,0,0,0
+3142,H2142 J2 +ABS limit over,#FFFFFF,No,None,,,0,0,0,0
+3143,H2143 J3 +ABS limit over,#FFFFFF,No,None,,,0,0,0,0
+3144,H2144 J4 +ABS limit over,#FFFFFF,No,None,,,0,0,0,0
+3145,H2145 J5 +ABS limit over,#FFFFFF,No,None,,,0,0,0,0
+3146,H2146 J6 +ABS limit over,#FFFFFF,No,None,,,0,0,0,0
+3147,H2147 J7 +ABS limit over,#FFFFFF,No,None,,,0,0,0,0
+3148,H2148 J8 +ABS limit over,#FFFFFF,No,None,,,0,0,0,0
+3151,H2151 J1 -ABS limit over,#FFFFFF,No,None,,,0,0,0,0
+3152,H2152 J2 -ABS limit over,#FFFFFF,No,None,,,0,0,0,0
+3153,H2153 J3 -ABS limit over,#FFFFFF,No,None,,,0,0,0,0
+3154,H2154 J4 -ABS limit over,#FFFFFF,No,None,,,0,0,0,0
+3155,H2155 J5 -ABS limit over,#FFFFFF,No,None,,,0,0,0,0
+3156,H2156 J6 -ABS limit over,#FFFFFF,No,None,,,0,0,0,0
+3157,H2157 J7 -ABS limit over,#FFFFFF,No,None,,,0,0,0,0
+3158,H2158 J8 -ABS limit over,#FFFFFF,No,None,,,0,0,0,0
+3160,H2160 Joint angle exceeds the limit,#FFFFFF,No,None,,,0,0,0,0
+3161,H2161 J1 (+) angle exceeds the limit,#FFFFFF,No,None,,,0,0,0,0
+3162,H2162 J2 (+) angle exceeds the limit,#FFFFFF,No,None,,,0,0,0,0
+3163,H2163 J3 (+) angle exceeds the limit,#FFFFFF,No,None,,,0,0,0,0
+3164,H2164 J4 (+) angle exceeds the limit,#FFFFFF,No,None,,,0,0,0,0
+3165,H2165 J5 (+) angle exceeds the limit,#FFFFFF,No,None,,,0,0,0,0
+3166,H2166 J6 (+) angle exceeds the limit,#FFFFFF,No,None,,,0,0,0,0
+3167,H2167 J7 (+) angle exceeds the limit,#FFFFFF,No,None,,,0,0,0,0
+3168,H2168 J8 (+) angle exceeds the limit,#FFFFFF,No,None,,,0,0,0,0
+3171,H2171 J1 (-) angle exceeds the limit,#FFFFFF,No,None,,,0,0,0,0
+3172,H2172 J2 (-) angle exceeds the limit,#FFFFFF,No,None,,,0,0,0,0
+3173,H2173 J3 (-) angle exceeds the limit,#FFFFFF,No,None,,,0,0,0,0
+3174,H2174 J4 (-) angle exceeds the limit,#FFFFFF,No,None,,,0,0,0,0
+3175,H2175 J5 (-) angle exceeds the limit,#FFFFFF,No,None,,,0,0,0,0
+3176,H2176 J6 (-) angle exceeds the limit,#FFFFFF,No,None,,,0,0,0,0
+3177,H2177 J7 (-) angle exceeds the limit,#FFFFFF,No,None,,,0,0,0,0
+3178,H2178 J8 (-) angle exceeds the limit,#FFFFFF,No,None,,,0,0,0,0
+3180,H2180 XYZ data exceeds the limit,#FFFFFF,No,None,,,0,0,0,0
+3181,H2181 X(+) data exceeds the limit,#FFFFFF,No,None,,,0,0,0,0
+3182,H2182 Y(+) data exceeds the limit,#FFFFFF,No,None,,,0,0,0,0
+3183,H2183 Z(+) data exceeds the limit,#FFFFFF,No,None,,,0,0,0,0
+3191,H2191 X(-) data exceeds the limit,#FFFFFF,No,None,,,0,0,0,0
+3192,H2192 Y(-) data exceeds the limit,#FFFFFF,No,None,,,0,0,0,0
+3193,H2193 Z(-) data exceeds the limit,#FFFFFF,No,None,,,0,0,0,0
+3200,H2200 SLP (ROBOT position error),#FFFFFF,No,None,,,0,0,0,0
+3210,H2210 STR (ROBOT torque error),#FFFFFF,No,None,,,0,0,0,0
+3220,H2220 Mismatch of Dual Safety Input,#FFFFFF,No,None,,,0,0,0,0
+3230,H2230 Mismatch of Dual Safety Output,#FFFFFF,No,None,,,0,0,0,0
+3231,H2231 Mismatch of Dual Safety Output Feedback,#FFFFFF,No,None,,,0,0,0,0
+3240,H2240 Origin data was changed,#FFFFFF,No,None,,,0,0,0,0
+3250,C2250 Safety function is not executed,#FFFFFF,No,None,,,0,0,0,0
+3260,H2260 Safety function is not executed,#FFFFFF,No,None,,,0,0,0,0
+3261,H2261 Extended safety unit's No. error,#FFFFFF,No,None,,,0,0,0,0
+3270,L2270 Cannot servo ON (SS1/STO active),#FFFFFF,No,None,,,0,0,0,0
+3280,H2280 SS1 deceleration time exceeded,#FFFFFF,No,None,,,0,0,0,0
+3281,H2281 SS2 deceleration time exceeded,#FFFFFF,No,None,,,0,0,0,0
+3282,H2282 SOS error,#FFFFFF,No,None,,,0,0,0,0
+3300,H2300 SLS (TCP Speed Feedback error),#FFFFFF,No,None,,,0,0,0,0
+3310,H2310 SLS (TCP Speed Command error),#FFFFFF,No,None,,,0,0,0,0
+3320,H2320 SF (Robot control error),#FFFFFF,No,None,,,0,0,0,0
+3330,H2330 SF (Servo control error),#FFFFFF,No,None,,,0,0,0,0
+3340,H2340 SF (Motion command error),#FFFFFF,No,None,,,0,0,0,0
+3350,H2350 SLS (Motor drive command error),#FFFFFF,No,None,,,0,0,0,0
+3360,H2360 SF (Encoder data error),#FFFFFF,No,None,,,0,0,0,0
+3370,H2370 SF monitoring mode mismatch,#FFFFFF,No,None,,,0,0,0,0
+3380,H2380 SF (SCPU Process error),#FFFFFF,No,None,,,0,0,0,0
+3400,L2400 Collision avoidance detect,#FFFFFF,No,None,,,0,0,0,0
+3410,L2410 Collision avoidance detect,#FFFFFF,No,None,,,0,0,0,0
+3420,H2420 Collision avoidance comm. error,#FFFFFF,No,None,,,0,0,0,0
+3421,L2421 A lot of colli. avoidance models,#FFFFFF,No,None,,,0,0,0,0
+3430,L2430 Collision avoidance re-detect,#FFFFFF,No,None,,,0,0,0,0
+3500,H2500 Tracking encoder data error,#FFFFFF,No,None,,,0,0,0,0
+3510,L2510 Tracking parameter reverses,#FFFFFF,No,None,,,0,0,0,0
+3520,L2520 Tracking parameter is range over,#FFFFFF,No,None,,,0,0,0,0
+3530,L2530 There is no area where data is written.,#FFFFFF,No,None,,,0,0,0,0
+3540,L2540 There is no read data.,#FFFFFF,No,None,,,0,0,0,0
+3560,L2560 Ilegal parameter of Tracking,#FFFFFF,No,None,,,0,0,0,0
+3570,H2570 Installation slot error.,#FFFFFF,No,None,,,0,0,0,0
+3580,L2580 Workpiece isn't in tracking area,#FFFFFF,No,None,,,0,0,0,0
+3600,L2600 Position data exceeds the limit,#FFFFFF,No,None,,,0,0,0,0
+3601,L2601 Start pos. exseeds the limit,#FFFFFF,No,None,,,0,0,0,0
+3602,L2602 DSTN pos. exseeds the limit,#FFFFFF,No,None,,,0,0,0,0
+3603,L2603 Med pos. data exseeds the limit,#FFFFFF,No,None,,,0,0,0,0
+3610,L2610 Error concerning spline (file),#FFFFFF,No,None,,,0,0,0,0
+3611,L2611 Error concerning spline (path),#FFFFFF,No,None,,,0,0,0,0
+3612,L2612 Error concerning spline (cond.),#FFFFFF,No,None,,,0,0,0,0
+3613,L2613 Error concerning spline (proc.),#FFFFFF,No,None,,,0,0,0,0
+3614,L2614 Error concerning spline (combi.),#FFFFFF,No,None,,,0,0,0,0
+3615,L2615 Error concerning spline (range),#FFFFFF,No,None,,,0,0,0,0
+3621,L2621 Tracking function is effective,#FFFFFF,No,None,,,0,0,0,0
+3622,L2622 Singular point function is effective,#FFFFFF,No,None,,,0,0,0,0
+3630,H2630 Setting the value of DISPCTYP is illegal,#FFFFFF,No,None,,,0,0,0,0
+3640,H2640 Add axis FLS signal is input,#FFFFFF,No,None,,,0,0,0,0
+3650,H2650 Add axis RLS signal is input,#FFFFFF,No,None,,,0,0,0,0
+3700,L2700 CMP error (different mode),#FFFFFF,No,None,,,0,0,0,0
+3710,C2710 CMP error (displacement),#FFFFFF,No,None,,,0,0,0,0
+3721,C2721 CMP error (J1 joint angle),#FFFFFF,No,None,,,0,0,0,0
+3722,C2722 CMP error (J2 joint angle),#FFFFFF,No,None,,,0,0,0,0
+3723,C2723 CMP error (J3 joint angle),#FFFFFF,No,None,,,0,0,0,0
+3724,C2724 CMP error (J4 joint angle),#FFFFFF,No,None,,,0,0,0,0
+3725,C2725 CMP error (J5 joint angle),#FFFFFF,No,None,,,0,0,0,0
+3726,C2726 CMP error (J6 joint angle),#FFFFFF,No,None,,,0,0,0,0
+3727,C2727 CMP error (J7 joint angle),#FFFFFF,No,None,,,0,0,0,0
+3728,C2728 CMP error (J8 joint angle),#FFFFFF,No,None,,,0,0,0,0
+3731,C2731 CMP error (J1 axis speed),#FFFFFF,No,None,,,0,0,0,0
+3732,C2732 CMP error (J2 axis speed),#FFFFFF,No,None,,,0,0,0,0
+3733,C2733 CMP error (J3 axis speed),#FFFFFF,No,None,,,0,0,0,0
+3734,C2734 CMP error (J4 axis speed),#FFFFFF,No,None,,,0,0,0,0
+3735,C2735 CMP error (J5 axis speed),#FFFFFF,No,None,,,0,0,0,0
+3736,C2736 CMP error (J6 axis speed),#FFFFFF,No,None,,,0,0,0,0
+3737,C2737 CMP error (J7 axis speed),#FFFFFF,No,None,,,0,0,0,0
+3738,C2738 CMP error (J8 axis speed),#FFFFFF,No,None,,,0,0,0,0
+3740,C2740 CMP error (coordinates conv.),#FFFFFF,No,None,,,0,0,0,0
+3750,L2750 Cannot execute while tracking,#FFFFFF,No,None,,,0,0,0,0
+3760,H2760 Correction limit (F.Ctrl),#FFFFFF,No,None,,,0,0,0,0
+3770,H2770 exceeds the joint limit,#FFFFFF,No,None,,,0,0,0,0
+3780,H2780 exceeds the speed limit,#FFFFFF,No,None,,,0,0,0,0
+3790,C2790 Cannot teach accurate current position,#FFFFFF,No,None,,,0,0,0,0
+3800,L2800 Illegal position data,#FFFFFF,No,None,,,0,0,0,0
+3801,L2801 Illegal position data (start),#FFFFFF,No,None,,,0,0,0,0
+3802,L2802 Illegal position data (dstn),#FFFFFF,No,None,,,0,0,0,0
+3803,L2803 Illegal position data (intmed),#FFFFFF,No,None,,,0,0,0,0
+3804,L2804 SPDOPT can't be operated,#FFFFFF,No,None,,,0,0,0,0
+3810,L2810 Posture flag is disagree,#FFFFFF,No,None,,,0,0,0,0
+3820,H2820 Illegal ACCEL ratio,#FFFFFF,No,None,,,0,0,0,0
+3830,H2830 System error(ipol posture type),#FFFFFF,No,None,,,0,0,0,0
+3840,H2840 System error (ipol parameters),#FFFFFF,No,None,,,0,0,0,0
+3850,H2850 System error (ipol norm),#FFFFFF,No,None,,,0,0,0,0
+3860,H2860 System error (ipol type),#FFFFFF,No,None,,,0,0,0,0
+3870,H2870 System error(ipol data undef),#FFFFFF,No,None,,,0,0,0,0
+3880,H2880 System error (ipol data area),#FFFFFF,No,None,,,0,0,0,0
+3890,H2890 System error (undefined err),#FFFFFF,No,None,,,0,0,0,0
+3900,L2900 System ERROR MO0,#FFFFFF,No,None,,,0,0,0,0
+4100,L3100 PROC stack over,#FFFFFF,No,None,,,0,0,0,0
+4110,L3110 Argument value range over,#FFFFFF,No,None,,,0,0,0,0
+4120,L3120 No. of arguments is over,#FFFFFF,No,None,,,0,0,0,0
+4130,L3130 COM file is already opened,#FFFFFF,No,None,,,0,0,0,0
+4140,L3140 Can't open COM file,#FFFFFF,No,None,,,0,0,0,0
+4141,L3141 The NVOPEN is not executed,#FFFFFF,No,None,,,0,0,0,0
+4142,L3142 Can't open COM line,#FFFFFF,No,None,,,0,0,0,0
+4143,L3143 Command is not executed,#FFFFFF,No,None,,,0,0,0,0
+4150,L3150 Cannnot PTINT (INPUT mode),#FFFFFF,No,None,,,0,0,0,0
+4170,L3170 Cannot INPUT (OUTPUT mode),#FFFFFF,No,None,,,0,0,0,0
+4180,L3180 System error (array range over),#FFFFFF,No,None,,,0,0,0,0
+4200,L3200 This file is read only,#FFFFFF,No,None,,,0,0,0,0
+4210,L3210 This variable is write protected,#FFFFFF,No,None,,,0,0,0,0
+4220,L3220 Nesting over,#FFFFFF,No,None,,,0,0,0,0
+4230,L3230 FOR NEXT statements unmatch,#FFFFFF,No,None,,,0,0,0,0
+4240,L3240 Nesting over (FORWHILE),#FFFFFF,No,None,,,0,0,0,0
+4250,L3250 WHILE WEND statements unmatch,#FFFFFF,No,None,,,0,0,0,0
+4251,L3251 Number of jump destination exceeds 32,#FFFFFF,No,None,,,0,0,0,0
+4252,L3252 IF ENDIF statements unmatch,#FFFFFF,No,None,,,0,0,0,0
+4253,L3253 Nesting over (IFENDIF),#FFFFFF,No,None,,,0,0,0,0
+4254,L3254 SELECT END SELECT statements unmatch,#FFFFFF,No,None,,,0,0,0,0
+4255,L3255 IF ELSE statements unmatch,#FFFFFF,No,None,,,0,0,0,0
+4256,L3256 Function definition error,#FFFFFF,No,None,,,0,0,0,0
+4257,L3257 Include declaration error,#FFFFFF,No,None,,,0,0,0,0
+4258,L3258 Preprocessor error,#FFFFFF,No,None,,,0,0,0,0
+4260,L3260 Cannot exec for all slots,#FFFFFF,No,None,,,0,0,0,0
+4262,L3262 Illegal parameter setting HOE,#FFFFFF,No,None,,,0,0,0,0
+4270,L3270 The command size is exceeded,#FFFFFF,No,None,,,0,0,0,0
+4280,L3280 Cannot execute without GETM,#FFFFFF,No,None,,,0,0,0,0
+4281,L3281 Cannot execute during RUN,#FFFFFF,No,None,,,0,0,0,0
+4282,L3282 Can't RUN(not select attribute),#FFFFFF,No,None,,,0,0,0,0
+4284,L3284 Cannot execute while editing,#FFFFFF,No,None,,,0,0,0,0
+4285,L3285 Cannot execute (RUN or WAI),#FFFFFF,No,None,,,0,0,0,0
+4286,L3286 Program is empty,#FFFFFF,No,None,,,0,0,0,0
+4287,L3287 Cannot execute (ERROR ALWAYS),#FFFFFF,No,None,,,0,0,0,0
+4288,L3288 Cannot execute while editing,#FFFFFF,No,None,,,0,0,0,0
+4289,L3289 Program does not exist (SLT*),#FFFFFF,No,None,,,0,0,0,0
+4290,L3290 System slot cannot be executed,#FFFFFF,No,None,,,0,0,0,0
+4300,L3300 User slot cannot be executed,#FFFFFF,No,None,,,0,0,0,0
+4310,L3310 Cannot execute XRUN (Runing),#FFFFFF,No,None,,,0,0,0,0
+4320,L3320 Cannnot execute XRUN (empty),#FFFFFF,No,None,,,0,0,0,0
+4330,L3330 Cannnot execute XSTP (empty),#FFFFFF,No,None,,,0,0,0,0
+4340,L3340 Cannnot execute XRST (empty),#FFFFFF,No,None,,,0,0,0,0
+4350,L3350 Cannnot execute XRST (Running),#FFFFFF,No,None,,,0,0,0,0
+4360,L3360 Cannnot execute XLOAD (not PSA),#FFFFFF,No,None,,,0,0,0,0
+4361,L3361 Can not load the program(SLT*),#FFFFFF,No,None,,,0,0,0,0
+4370,L3370 Cannnot execute XCLR (empty),#FFFFFF,No,None,,,0,0,0,0
+4380,L3380 Cannnot execute XCLR (not PSA),#FFFFFF,No,None,,,0,0,0,0
+4390,L3390 Cannot use arc pallet,#FFFFFF,No,None,,,0,0,0,0
+4400,L3400 System error (PROC stack over),#FFFFFF,No,None,,,0,0,0,0
+4500,L3500 Ilegal format input (INPUT),#FFFFFF,No,None,,,0,0,0,0
+4501,L3501 Illegal Receive data (EBREAD),#FFFFFF,No,None,,,0,0,0,0
+4502,L3502 Illegal receive format,#FFFFFF,No,None,,,0,0,0,0
+4600,L3600 Jump destination does not exist,#FFFFFF,No,None,,,0,0,0,0
+4601,L3601 Jump destination is incorrect,#FFFFFF,No,None,,,0,0,0,0
+4700,L3700 Undefined variable,#FFFFFF,No,None,,,0,0,0,0
+4710,L3710 Nesting over (CALLP),#FFFFFF,No,None,,,0,0,0,0
+4720,L3720 RC NX statements unmatch,#FFFFFF,No,None,,,0,0,0,0
+4730,L3730 Error of GETPOS statement,#FFFFFF,No,None,,,0,0,0,0
+4740,L3740 There are a lot of Breakpoint,#FFFFFF,No,None,,,0,0,0,0
+4750,L3750 Illegal positions (DEF PLT),#FFFFFF,No,None,,,0,0,0,0
+4760,L3760 Illegal positions (DEF PLT),#FFFFFF,No,None,,,0,0,0,0
+4770,L3770 Undefined Mo-trigger,#FFFFFF,No,None,,,0,0,0,0
+4800,L3800 Cannot use this command.,#FFFFFF,No,None,,,0,0,0,0
+4810,L3810 Different argument type,#FFFFFF,No,None,,,0,0,0,0
+4820,L3820 Undefined intermediate code,#FFFFFF,No,None,,,0,0,0,0
+4821,L3821 A compilation error occured,#FFFFFF,No,None,,,0,0,0,0
+4830,L3830 Cannot execute GETM,#FFFFFF,No,None,,,0,0,0,0
+4840,L3840 RETURN without GOSUB,#FFFFFF,No,None,,,0,0,0,0
+4850,L3850 Undefined PLT,#FFFFFF,No,None,,,0,0,0,0
+4860,L3860 Illegal position data defined,#FFFFFF,No,None,,,0,0,0,0
+4870,L3870 Illegal mech No.,#FFFFFF,No,None,,,0,0,0,0
+4880,L3880 Illegal slot No.,#FFFFFF,No,None,,,0,0,0,0
+4890,L3890 System error (make MCODE),#FFFFFF,No,None,,,0,0,0,0
+4900,L3900 JRC Command is disable,#FFFFFF,No,None,,,0,0,0,0
+4910,L3910 Cannnot execute (JRC 0),#FFFFFF,No,None,,,0,0,0,0
+4920,L3920 Palletize data error,#FFFFFF,No,None,,,0,0,0,0
+4930,L3930 This command cannot be executed(COMPTORQ),#FFFFFF,No,None,,,0,0,0,0
+4940,L3940 COLCHK cannot be executed,#FFFFFF,No,None,,,0,0,0,0
+4950,L3950 NOERR cannot be executed,#FFFFFF,No,None,,,0,0,0,0
+4960,L3960 This ACT No. cannot be repealed,#FFFFFF,No,None,,,0,0,0,0
+4970,L3970 COLCHK cannot be performed,#FFFFFF,No,None,,,0,0,0,0
+4980,L3980 M_LDM cannot be executed,#FFFFFF,No,None,,,0,0,0,0
+4981,L3981 PREC cannot be executed,#FFFFFF,No,None,,,0,0,0,0
+4982,L3982 Cannot be used (singular point),#FFFFFF,No,None,,,0,0,0,0
+4983,H3983 Cannot execute CNT movement,#FFFFFF,No,None,,,0,0,0,0
+4984,L3984 Cannot be passsed (singularity),#FFFFFF,No,None,,,0,0,0,0
+4985,H3985 Cannot be passsed (singularity),#FFFFFF,No,None,,,0,0,0,0
+4986,L3986 Force control effective error,#FFFFFF,No,None,,,0,0,0,0
+4987,L3987 F.Ctrl command execution error,#FFFFFF,No,None,,,0,0,0,0
+4988,H3988 Cannot calculate the position,#FFFFFF,No,None,,,0,0,0,0
+4989,C3989 The test data is undecided,#FFFFFF,No,None,,,0,0,0,0
+4990,L3990 COLCHK cannot be used,#FFFFFF,No,None,,,0,0,0,0
+4991,L3991 Mainte.Forecast cannot be used,#FFFFFF,No,None,,,0,0,0,0
+4994,L3994 Can't use Shared Memory with MB4,#FFFFFF,No,None,,,0,0,0,0
+4995,L3995 Can't use SQ Direct and ALWENA,#FFFFFF,No,None,,,0,0,0,0
+4996,L3996 Can't use SQ Direct with MB4,#FFFFFF,No,None,,,0,0,0,0
+4998,L3998 Parameter is wrong (OPNONE).,#FFFFFF,No,None,,,0,0,0,0
+4999,L3999 Parameter is wrong (OPSIMPLE).,#FFFFFF,No,None,,,0,0,0,0
+5000,L4000 System error (time out),#FFFFFF,No,None,,,0,0,0,0
+5100,L4100 No. of registered file is full,#FFFFFF,No,None,,,0,0,0,0
+5110,L4110 Memory area is full,#FFFFFF,No,None,,,0,0,0,0
+5120,L4120 Too long program name,#FFFFFF,No,None,,,0,0,0,0
+5130,L4130 Illegal program name,#FFFFFF,No,None,,,0,0,0,0
+5140,L4140 The program was not found,#FFFFFF,No,None,,,0,0,0,0
+5150,L4150 Program is faulty,#FFFFFF,No,None,,,0,0,0,0
+5160,L4160 Not a robot program,#FFFFFF,No,None,,,0,0,0,0
+5170,L4170 The program is being edited,#FFFFFF,No,None,,,0,0,0,0
+5180,L4180 Program is running,#FFFFFF,No,None,,,0,0,0,0
+5190,L4190 The program is selected,#FFFFFF,No,None,,,0,0,0,0
+5200,L4200 Cannot write to file,#FFFFFF,No,None,,,0,0,0,0
+5201,L4201 Can't operate in ROM mode,#FFFFFF,No,None,,,0,0,0,0
+5202,L4202 Cannot read from file,#FFFFFF,No,None,,,0,0,0,0
+5210,L4210 Too long statement,#FFFFFF,No,None,,,0,0,0,0
+5220,L4220 Syntax error,#FFFFFF,No,None,,,0,0,0,0
+5230,L4230 The line No. does not exist,#FFFFFF,No,None,,,0,0,0,0
+5240,L4240 The statement is write protected,#FFFFFF,No,None,,,0,0,0,0
+5250,L4250 No more lines or variables,#FFFFFF,No,None,,,0,0,0,0
+5300,L4300 Too longvariable name,#FFFFFF,No,None,,,0,0,0,0
+5310,L4310 Ilegal character is used,#FFFFFF,No,None,,,0,0,0,0
+5320,L4320 The variable is write protected,#FFFFFF,No,None,,,0,0,0,0
+5330,L4330 The variable is read protected,#FFFFFF,No,None,,,0,0,0,0
+5340,L4340 The variable is not defined,#FFFFFF,No,None,,,0,0,0,0
+5341,L4341 The variable is not defined,#FFFFFF,No,None,,,0,0,0,0
+5350,L4350 Duplicate definition (Val.),#FFFFFF,No,None,,,0,0,0,0
+5360,L4360 Same variable used (65535 times),#FFFFFF,No,None,,,0,0,0,0
+5370,L4370 Error in the array element,#FFFFFF,No,None,,,0,0,0,0
+5380,L4380 Cannot delete variables (used),#FFFFFF,No,None,,,0,0,0,0
+5390,L4390 Variable type combination error,#FFFFFF,No,None,,,0,0,0,0
+5400,L4400 Program is faulty.,#FFFFFF,No,None,,,0,0,0,0
+5410,L4410 Renumbering data error,#FFFFFF,No,None,,,0,0,0,0
+5420,L4420 Line No exceeds 32767,#FFFFFF,No,None,,,0,0,0,0
+5430,L4430 Not found the string searched,#FFFFFF,No,None,,,0,0,0,0
+5440,L4440 Duplicate definition (label),#FFFFFF,No,None,,,0,0,0,0
+5450,L4450 The variable No. is out of range,#FFFFFF,No,None,,,0,0,0,0
+5460,L4460 Argument value range over,#FFFFFF,No,None,,,0,0,0,0
+5470,L4470 Line No can't be used,#FFFFFF,No,None,,,0,0,0,0
+5800,L4800 System error (System base prog),#FFFFFF,No,None,,,0,0,0,0
+5810,L4810 The global variable defined by user is not available,#FFFFFF,No,None,,,0,0,0,0
+5811,L4811 The global variable redefined,#FFFFFF,No,None,,,0,0,0,0
+5820,L4820 No editing program,#FFFFFF,No,None,,,0,0,0,0
+5900,L4900 System error (Prog Hndl),#FFFFFF,No,None,,,0,0,0,0
+5910,L4910 Robot Language is mismatched,#FFFFFF,No,None,,,0,0,0,0
+5920,L4920 There is no backup data in ROM,#FFFFFF,No,None,,,0,0,0,0
+5921,L4921 Not support this robot language.,#FFFFFF,No,None,,,0,0,0,0
+5922,L4922 Unsupported program version,#FFFFFF,No,None,,,0,0,0,0
+5930,L4930 CAVCHK cannot be executed,#FFFFFF,No,None,,,0,0,0,0
+5931,L4931 CMP command cannot be executed,#FFFFFF,No,None,,,0,0,0,0
+5932,L4932 TRK command cannot be executed,#FFFFFF,No,None,,,0,0,0,0
+5933,L4933 CavChk cannot be executed (CMP),#FFFFFF,No,None,,,0,0,0,0
+5934,L4934 CavChk cannot be executed (TRK),#FFFFFF,No,None,,,0,0,0,0
+5935,L4935 NOERR cannot be executed,#FFFFFF,No,None,,,0,0,0,0
+5936,L4936 This ACT No. cannot be repealed,#FFFFFF,No,None,,,0,0,0,0
+5937,L4937 A user free area size is lack,#FFFFFF,No,None,,,0,0,0,0
+5938,L4938 This robot does not correspond to collision avoidance,#FFFFFF,No,None,,,0,0,0,0
+5939,L4939 CAV version of other CPU is old,#FFFFFF,No,None,,,0,0,0,0
+5941,L4941 MvSpl command cannot be executed,#FFFFFF,No,None,,,0,0,0,0
+5950,L4950 Error in a function syntax,#FFFFFF,No,None,,,0,0,0,0
+6000,H5000 TB Enable key is ON,#FFFFFF,No,None,,,0,0,0,0
+6010,L5010 AUTOENA signal is OFF,#FFFFFF,No,None,,,0,0,0,0
+6100,L5100 No program is selected,#FFFFFF,No,None,,,0,0,0,0
+6110,L5110 Continuous RUN is not possible,#FFFFFF,No,None,,,0,0,0,0
+6120,L5120 Cannot select program (not PSA),#FFFFFF,No,None,,,0,0,0,0
+6130,L5130 Cannot execute servo on,#FFFFFF,No,None,,,0,0,0,0
+6140,L5140 Cannot read the file,#FFFFFF,No,None,,,0,0,0,0
+6150,L5150 The origin has not been set,#FFFFFF,No,None,,,0,0,0,0
+6200,L5200 Parameter error (TASKMAX),#FFFFFF,No,None,,,0,0,0,0
+6210,L5210 Parameter error (MECHAMAX),#FFFFFF,No,None,,,0,0,0,0
+6400,L5400 All robot cannot be designated,#FFFFFF,No,None,,,0,0,0,0
+6410,L5410 Non-existent mode,#FFFFFF,No,None,,,0,0,0,0
+6420,L5420 Illegal slot No.,#FFFFFF,No,None,,,0,0,0,0
+6430,L5430 Illegal robot No.,#FFFFFF,No,None,,,0,0,0,0
+6600,L5600 Cannot execute during an error,#FFFFFF,No,None,,,0,0,0,0
+6610,C5610 Cannot execute during STOP ON,#FFFFFF,No,None,,,0,0,0,0
+6620,L5620 Cannot execute during CSTOP ON,#FFFFFF,No,None,,,0,0,0,0
+6630,L5630 Cannot execute during SRVOFF ON,#FFFFFF,No,None,,,0,0,0,0
+6640,L5640 Cannot execute during RUN,#FFFFFF,No,None,,,0,0,0,0
+6650,L5650 Cannot execute during STOP,#FFFFFF,No,None,,,0,0,0,0
+6660,L5660 Edit during RUN(include ALWAYS),#FFFFFF,No,None,,,0,0,0,0
+6670,C5670 Cannot execute during wait,#FFFFFF,No,None,,,0,0,0,0
+6680,C5680 Cannot execute while CMP command is executed,#FFFFFF,No,None,,,0,0,0,0
+6990,L5990 System error (Illegal command),#FFFFFF,No,None,,,0,0,0,0
+7000,H6000 Please execute the all backup.,#FFFFFF,No,None,,,0,0,0,0
+7010,L6010 Illegal command,#FFFFFF,No,None,,,0,0,0,0
+7011,L6011 Cannot connect to CR800,#FFFFFF,No,None,,,0,0,0,0
+7020,L6020 The Operation is disable,#FFFFFF,No,None,,,0,0,0,0
+7030,L6030 The editing operation is disable,#FFFFFF,No,None,,,0,0,0,0
+7040,L6040 System error (illegal device No),#FFFFFF,No,None,,,0,0,0,0
+7050,C6050 The file cannot be opened,#FFFFFF,No,None,,,0,0,0,0
+7060,C6060 The mode is not TEACH,#FFFFFF,No,None,,,0,0,0,0
+7070,C6070 The time cannot be set,#FFFFFF,No,None,,,0,0,0,0
+7080,C6080 Com mesg is too long,#FFFFFF,No,None,,,0,0,0,0
+7090,C6090 Can not power reset of robot,#FFFFFF,No,None,,,0,0,0,0
+7100,H6100 The module is not installed,#FFFFFF,No,None,,,0,0,0,0
+7101,H6101 Unsupported module is installed,#FFFFFF,No,None,,,0,0,0,0
+7110,H6110 More TZ535 cards are installed,#FFFFFF,No,None,,,0,0,0,0
+7111,H6111 Other field cards are installed,#FFFFFF,No,None,,,0,0,0,0
+7120,H6120 Network Base card failure,#FFFFFF,No,None,,,0,0,0,0
+7130,L6130 Network Communication error,#FFFFFF,No,None,,,0,0,0,0
+7140,H6140 Parameter error,#FFFFFF,No,None,,,0,0,0,0
+7190,L6190 Network error generation,#FFFFFF,No,None,,,0,0,0,0
+7500,C6500 Not opened COM line,#FFFFFF,No,None,,,0,0,0,0
+7510,H6510 RS232C Parameter illgal,#FFFFFF,No,None,,,0,0,0,0
+7520,H6520 RS422 Parameter illgal,#FFFFFF,No,None,,,0,0,0,0
+7530,H6530 COMDEV parameter is illegal,#FFFFFF,No,None,,,0,0,0,0
+7600,L6600 COMDEV parameter is illegal,#FFFFFF,No,None,,,0,0,0,0
+7610,L6610 Cannot output (hand input),#FFFFFF,No,None,,,0,0,0,0
+7620,L6620 Cannot write (special INPUT),#FFFFFF,No,None,,,0,0,0,0
+7630,L6630 Input signal cannot be written,#FFFFFF,No,None,,,0,0,0,0
+7631,L6631 Input Skip signal cannot be written,#FFFFFF,No,None,,,0,0,0,0
+7632,L6632 Input TREN signal cannot be written,#FFFFFF,No,None,,,0,0,0,0
+7640,H6640 Illegal param (special signal),#FFFFFF,No,None,,,0,0,0,0
+7641,L6641 Duplicate setting (special IN),#FFFFFF,No,None,,,0,0,0,0
+7642,L6642 STOP is fixed signal No. 10000,#FFFFFF,No,None,,,0,0,0,0
+7643,L6643 Illegal parameter (special Sig.),#FFFFFF,No,None,,,0,0,0,0
+7650,L6650 Duplicate setting (special OUT),#FFFFFF,No,None,,,0,0,0,0
+7651,L6651 Duplicate setting (HANDTYPE),#FFFFFF,No,None,,,0,0,0,0
+7660,L6660 Cannot output (SPECIAL OUT),#FFFFFF,No,None,,,0,0,0,0
+7670,L6670 Illegal OUT reset pattern,#FFFFFF,No,None,,,0,0,0,0
+7680,H6680 Mismatch of Safety Input,#FFFFFF,No,None,,,0,0,0,0
+7681,H6681 Mismatch of Safety Input1,#FFFFFF,No,None,,,0,0,0,0
+7682,H6682 Mismatch of Safety Input2,#FFFFFF,No,None,,,0,0,0,0
+7683,H6683 Mismatch of Safety Input3,#FFFFFF,No,None,,,0,0,0,0
+7690,H6690 Safety Input Process error,#FFFFFF,No,None,,,0,0,0,0
+7800,L6800 Cancel pseudo-input mode PW OFF,#FFFFFF,No,None,,,0,0,0,0
+7900,C6900 Pseudo-input signal mode,#FFFFFF,No,None,,,0,0,0,0
+7990,L6990 Illegal user macro signal input,#FFFFFF,No,None,,,0,0,0,0
+8000,C7000 Copy source file was not found,#FFFFFF,No,None,,,0,0,0,0
+8010,C7010 Delete target file was not found,#FFFFFF,No,None,,,0,0,0,0
+8020,C7020 Rename target file was not found,#FFFFFF,No,None,,,0,0,0,0
+8030,H7030 System error (param size over),#FFFFFF,No,None,,,0,0,0,0
+8040,C7040 Parameter changes prohibited,#FFFFFF,No,None,,,0,0,0,0
+8050,H7050 File is illegal,#FFFFFF,No,None,,,0,0,0,0
+8060,H7060 System error (RAM area full),#FFFFFF,No,None,,,0,0,0,0
+8070,C7070 Memory area is full,#FFFFFF,No,None,,,0,0,0,0
+8071,L7071 Not enough memory area for CTN,#FFFFFF,No,None,,,0,0,0,0
+8080,C7080 Can not read parameter,#FFFFFF,No,None,,,0,0,0,0
+8081,C7081 Can not write parameter,#FFFFFF,No,None,,,0,0,0,0
+8082,C7082 Parameter writing failure,#FFFFFF,No,None,,,0,0,0,0
+8090,C7090 Parameter comment illgal,#FFFFFF,No,None,,,0,0,0,0
+8099,L7099 Can not read parameter[%s],#FFFFFF,No,None,,,0,0,0,0
+8100,C7100 Add memory has not enough.,#FFFFFF,No,None,,,0,0,0,0
+8200,C7200 Add memory has same file.,#FFFFFF,No,None,,,0,0,0,0
+8300,H7300 Loading the parameter file.,#FFFFFF,No,None,,,0,0,0,0
+8301,L7301 Parameter was changed,#FFFFFF,No,None,,,0,0,0,0
+8310,C7310 Changed variables weren't saved,#FFFFFF,No,None,,,0,0,0,0
+8311,L7311 The power was OFF during file saving,#FFFFFF,No,None,,,0,0,0,0
+8320,C7320 Succeeded in the backup to ROM,#FFFFFF,No,None,,,0,0,0,0
+8321,C7321 Succeeded in the restore from ROM,#FFFFFF,No,None,,,0,0,0,0
+8322,C7322 Failed in the backup to ROM,#FFFFFF,No,None,,,0,0,0,0
+8323,C7323 Failed in the restore from ROM,#FFFFFF,No,None,,,0,0,0,0
+8324,C7324 The capacity of ROM and RAM diff,#FFFFFF,No,None,,,0,0,0,0
+8330,L7330 Can't change in ROM mode,#FFFFFF,No,None,,,0,0,0,0
+8331,L7331 Can't change memory size in ROM mode,#FFFFFF,No,None,,,0,0,0,0
+8332,L7332 Can't change to RAM mode in CTN mode,#FFFFFF,No,None,,,0,0,0,0
+8340,L7340 Contine function cannot be used in DRAM mode,#FFFFFF,No,None,,,0,0,0,0
+8341,L7341 Can't change to DRAM mode in CTN mode,#FFFFFF,No,None,,,0,0,0,0
+8342,L7342 Global extension cannot be used in DRAM mode,#FFFFFF,No,None,,,0,0,0,0
+8343,L7343 Can't change to DRAM mode in PRGGBL mode,#FFFFFF,No,None,,,0,0,0,0
+8370,L7370 The password is 8 to 32 char.,#FFFFFF,No,None,,,0,0,0,0
+8371,L7371Only alphanumeric character,#FFFFFF,No,None,,,0,0,0,0
+8372,L7372 The password is unmatch,#FFFFFF,No,None,,,0,0,0,0
+8373,L7373 Password lock to the programs,#FFFFFF,No,None,,,0,0,0,0
+8374,L7374 Password lock to the parameter,#FFFFFF,No,None,,,0,0,0,0
+8375,L7375 Password lock to the files,#FFFFFF,No,None,,,0,0,0,0
+8376,L7376 The password is 1000 to 999999999,#FFFFFF,No,None,,,0,0,0,0
+8377,L7377 Password lock to the program,#FFFFFF,No,None,,,0,0,0,0
+8378,L7378 Change the password,#FFFFFF,No,None,,,0,0,0,0
+8400,L7400 Form of backup file is different,#FFFFFF,No,None,,,0,0,0,0
+8410,C7410 1 month inspection is now,#FFFFFF,No,None,,,0,0,0,0
+8420,C7420 3 month inspection is now,#FFFFFF,No,None,,,0,0,0,0
+8430,C7430 6 month inspection is now,#FFFFFF,No,None,,,0,0,0,0
+8440,C7440 1 year inspection is now,#FFFFFF,No,None,,,0,0,0,0
+8500,C7500 No battery voltage,#FFFFFF,No,None,,,0,0,0,0
+8510,C7510 Battery voltage low (R/C),#FFFFFF,No,None,,,0,0,0,0
+8520,C7520 Battery consumption time is over,#FFFFFF,No,None,,,0,0,0,0
+8530,C7530 Replenishment time of grease,#FFFFFF,No,None,,,0,0,0,0
+8540,C7540 Exchange time of the belt,#FFFFFF,No,None,,,0,0,0,0
+8550,C7550 Exchange time of the decelerator,#FFFFFF,No,None,,,0,0,0,0
+8600,H7600 Illegal parameter (AXMENO),#FFFFFF,No,None,,,0,0,0,0
+8601,H7601 Illegal parameter (AXJNO),#FFFFFF,No,None,,,0,0,0,0
+8602,H7602 Duplicate parameter (AXJNO),#FFFFFF,No,None,,,0,0,0,0
+8603,H7603 Illegal parameter (AXUNT),#FFFFFF,No,None,,,0,0,0,0
+8604,H7604 Illegal parameter (AXACC),#FFFFFF,No,None,,,0,0,0,0
+8605,H7605 Illegal parameter (AXDCC),#FFFFFF,No,None,,,0,0,0,0
+8606,H7606 Illegal parameter (AXGRTN),#FFFFFF,No,None,,,0,0,0,0
+8607,H7607 Illegal parameter (AXGRTD),#FFFFFF,No,None,,,0,0,0,0
+8608,H7608 Illegal parameter (AXMOTSET),#FFFFFF,No,None,,,0,0,0,0
+8609,H7609 Illegal parameter (AXMREV),#FFFFFF,No,None,,,0,0,0,0
+8610,H7610 Illegal parameter (AXJMX),#FFFFFF,No,None,,,0,0,0,0
+8611,H7611 Illegal parameter (AXENCR),#FFFFFF,No,None,,,0,0,0,0
+8612,H7612 Illegal parameter (AXJOGTS),#FFFFFF,No,None,,,0,0,0,0
+8613,H7613 Turn the power OFF and ON once,#FFFFFF,No,None,,,0,0,0,0
+8620,H7620 Plural Add-Axis cards are set,#FFFFFF,No,None,,,0,0,0,0
+8630,C7630 No additional-axis card,#FFFFFF,No,None,,,0,0,0,0
+8650,H7650 Number of force sensors is wrong,#FFFFFF,No,None,,,0,0,0,0
+8651,H7651 I/F unit initialization error,#FFFFFF,No,None,,,0,0,0,0
+8652,H7652 I/F unit revision is illegal,#FFFFFF,No,None,,,0,0,0,0
+8660,H7660 Force sensor error,#FFFFFF,No,None,,,0,0,0,0
+8680,L7680 Test processing error,#FFFFFF,No,None,,,0,0,0,0
+8681,C7681 Test result was NG,#FFFFFF,No,None,,,0,0,0,0
+8700,H7700 CC-Link card is illegal,#FFFFFF,No,None,,,0,0,0,0
+8710,H7710 Can't set the Master Station,#FFFFFF,No,None,,,0,0,0,0
+8720,H7720 Plural CC-Link cards are set,#FFFFFF,No,None,,,0,0,0,0
+8730,L7730 CC-Link Data link error,#FFFFFF,No,None,,,0,0,0,0
+8750,L7750 CC-Link Master Parameter error,#FFFFFF,No,None,,,0,0,0,0
+8760,H7760 CC-Link initialization error,#FFFFFF,No,None,,,0,0,0,0
+8780,L7780 Illegal CC-Link register number,#FFFFFF,No,None,,,0,0,0,0
+8781,L7781 INPUT signal No. is for CC-Link,#FFFFFF,No,None,,,0,0,0,0
+8799,H7799 CC-Link System error,#FFFFFF,No,None,,,0,0,0,0
+8800,H7800 Ethernet card initialization Err,#FFFFFF,No,None,,,0,0,0,0
+8802,H7802 Ethernet card is set in SLOT2 or 3,#FFFFFF,No,None,,,0,0,0,0
+8803,H7803 Plural Ethernet cards are set,#FFFFFF,No,None,,,0,0,0,0
+8810,H7810 Ethernet parameter ERR,#FFFFFF,No,None,,,0,0,0,0
+8820,H7820 MXT/MXScommand timeout,#FFFFFF,No,None,,,0,0,0,0
+8830,H7830 Ethernet card is not installed or command disable,#FFFFFF,No,None,,,0,0,0,0
+8840,H7840 MXT/MXS command Illegal received data,#FFFFFF,No,None,,,0,0,0,0
+8850,L7850 Cannot read MXT positional data.,#FFFFFF,No,None,,,0,0,0,0
+8860,H7860 SLMP error,#FFFFFF,No,None,,,0,0,0,0
+8861,H7861 SLMP parameter error,#FFFFFF,No,None,,,0,0,0,0
+8901,H7901 OPTION1#1 Parameter illegal,#FFFFFF,No,None,,,0,0,0,0
+8902,H7902 OPTION1#2 Parameter illegal,#FFFFFF,No,None,,,0,0,0,0
+8903,H7903 OPTION1#3 Parameter illegal,#FFFFFF,No,None,,,0,0,0,0
+8911,H7911 OPTION2#1 Parameter illegal,#FFFFFF,No,None,,,0,0,0,0
+8912,H7912 OPTION2#2 Parameter illegal,#FFFFFF,No,None,,,0,0,0,0
+8913,H7913 OPTION2#3 Parameter illegal,#FFFFFF,No,None,,,0,0,0,0
+8920,H7920 Three EX-SIO I/F are installed,#FFFFFF,No,None,,,0,0,0,0
+8930,H7930 EX-SIO card is set in SLOT3,#FFFFFF,No,None,,,0,0,0,0
+8940,L7940 Solder cont. communication error,#FFFFFF,No,None,,,0,0,0,0
+8941,L7941 Solder cont. range over,#FFFFFF,No,None,,,0,0,0,0
+8990,H7990 OptionCard illegal insert,#FFFFFF,No,None,,,0,0,0,0
+9000,H8000 ,#FFFFFF,No,None,,,0,0,0,0
+9001,H8001 ,#FFFFFF,No,None,,,0,0,0,0
+9002,H8002 ,#FFFFFF,No,None,,,0,0,0,0
+9003,H8003 ,#FFFFFF,No,None,,,0,0,0,0
+9004,H8004 ,#FFFFFF,No,None,,,0,0,0,0
+9005,H8005 ,#FFFFFF,No,None,,,0,0,0,0
+9010,H8010 ,#FFFFFF,No,None,,,0,0,0,0
+9011,H8011 ,#FFFFFF,No,None,,,0,0,0,0
+9012,H8012 ,#FFFFFF,No,None,,,0,0,0,0
+9013,H8013 ,#FFFFFF,No,None,,,0,0,0,0
+9014,H8014 ,#FFFFFF,No,None,,,0,0,0,0
+9015,H8015 Plural Vision cards are installed,#FFFFFF,No,None,,,0,0,0,0
+9016,L8016 ,#FFFFFF,No,None,,,0,0,0,0
+9020,H8020 ,#FFFFFF,No,None,,,0,0,0,0
+9021,H8021 ,#FFFFFF,No,None,,,0,0,0,0
+9022,H8022 ,#FFFFFF,No,None,,,0,0,0,0
+9023,H8023 ,#FFFFFF,No,None,,,0,0,0,0
+9024,H8024 ,#FFFFFF,No,None,,,0,0,0,0
+9025,H8025 ,#FFFFFF,No,None,,,0,0,0,0
+9026,H8026 ,#FFFFFF,No,None,,,0,0,0,0
+9027,H8027 ,#FFFFFF,No,None,,,0,0,0,0
+9028,H8028 ,#FFFFFF,No,None,,,0,0,0,0
+9029,H8029 ,#FFFFFF,No,None,,,0,0,0,0
+9030,H8030 ,#FFFFFF,No,None,,,0,0,0,0
+9031,H8031 ,#FFFFFF,No,None,,,0,0,0,0
+9032,H8032 ,#FFFFFF,No,None,,,0,0,0,0
+9033,H8033 ,#FFFFFF,No,None,,,0,0,0,0
+9034,H8034 ,#FFFFFF,No,None,,,0,0,0,0
+9035,H8035 ,#FFFFFF,No,None,,,0,0,0,0
+9036,H8036 ,#FFFFFF,No,None,,,0,0,0,0
+9037,H8037 ,#FFFFFF,No,None,,,0,0,0,0
+9038,H8038 ,#FFFFFF,No,None,,,0,0,0,0
+9039,H8039 ,#FFFFFF,No,None,,,0,0,0,0
+9040,H8040 ,#FFFFFF,No,None,,,0,0,0,0
+9050,L8050 ,#FFFFFF,No,None,,,0,0,0,0
+9051,L8051 ,#FFFFFF,No,None,,,0,0,0,0
+9052,L8052 ,#FFFFFF,No,None,,,0,0,0,0
+9053,L8053 ,#FFFFFF,No,None,,,0,0,0,0
+9054,L8054 ,#FFFFFF,No,None,,,0,0,0,0
+9055,L8055 ,#FFFFFF,No,None,,,0,0,0,0
+9056,L8056 ,#FFFFFF,No,None,,,0,0,0,0
+9057,L8057 ,#FFFFFF,No,None,,,0,0,0,0
+9059,L8059 ,#FFFFFF,No,None,,,0,0,0,0
+9060,L8060 ,#FFFFFF,No,None,,,0,0,0,0
+9061,L8061 ,#FFFFFF,No,None,,,0,0,0,0
+9062,L8062 ,#FFFFFF,No,None,,,0,0,0,0
+9063,L8063 ,#FFFFFF,No,None,,,0,0,0,0
+9064,L8064 ,#FFFFFF,No,None,,,0,0,0,0
+9065,L8065 ,#FFFFFF,No,None,,,0,0,0,0
+9066,L8066 ,#FFFFFF,No,None,,,0,0,0,0
+9067,L8067 ,#FFFFFF,No,None,,,0,0,0,0
+9068,L8068 ,#FFFFFF,No,None,,,0,0,0,0
+9069,L8069 ,#FFFFFF,No,None,,,0,0,0,0
+9070,L8070 ,#FFFFFF,No,None,,,0,0,0,0
+9071,L8071 ,#FFFFFF,No,None,,,0,0,0,0
+9072,L8072 ,#FFFFFF,No,None,,,0,0,0,0
+9073,L8073 ,#FFFFFF,No,None,,,0,0,0,0
+9074,L8074 ,#FFFFFF,No,None,,,0,0,0,0
+9075,L8075 ,#FFFFFF,No,None,,,0,0,0,0
+9076,L8076 ,#FFFFFF,No,None,,,0,0,0,0
+9077,L8077 ,#FFFFFF,No,None,,,0,0,0,0
+9078,L8078 ,#FFFFFF,No,None,,,0,0,0,0
+9079,L8079 ,#FFFFFF,No,None,,,0,0,0,0
+9090,L8090 ,#FFFFFF,No,None,,,0,0,0,0
+9100,L8100 ,#FFFFFF,No,None,,,0,0,0,0
+9101,L8101 ,#FFFFFF,No,None,,,0,0,0,0
+9102,L8102 ,#FFFFFF,No,None,,,0,0,0,0
+9103,L8103 ,#FFFFFF,No,None,,,0,0,0,0
+9104,L8104 ,#FFFFFF,No,None,,,0,0,0,0
+9105,L8105 ,#FFFFFF,No,None,,,0,0,0,0
+9106,L8106 ,#FFFFFF,No,None,,,0,0,0,0
+9107,L8107 ,#FFFFFF,No,None,,,0,0,0,0
+9108,L8108 ,#FFFFFF,No,None,,,0,0,0,0
+9109,L8109 ,#FFFFFF,No,None,,,0,0,0,0
+9110,L8110 ,#FFFFFF,No,None,,,0,0,0,0
+9111,L8111 ,#FFFFFF,No,None,,,0,0,0,0
+9112,C8112 ,#FFFFFF,No,None,,,0,0,0,0
+9113,C8113 ,#FFFFFF,No,None,,,0,0,0,0
+9114,C8114 ,#FFFFFF,No,None,,,0,0,0,0
+9115,C8115 ,#FFFFFF,No,None,,,0,0,0,0
+9116,C8116 ,#FFFFFF,No,None,,,0,0,0,0
+9130,H8130 Multi-Hand Comm.error(RemoteI/O),#FFFFFF,No,None,,,0,0,0,0
+9140,H8140 Electric hand1 Comm.error(RIO),#FFFFFF,No,None,,,0,0,0,0
+9141,L8141 Electric hand1 Alarm occur,#FFFFFF,No,None,,,0,0,0,0
+9142,L8142 Electric hand1 Error occur,#FFFFFF,No,None,,,0,0,0,0
+9143,L8143 Electric hand1 Unconnection,#FFFFFF,No,None,,,0,0,0,0
+9144,L8144 Electric hand1 type is not set,#FFFFFF,No,None,,,0,0,0,0
+9145,L8145 Electric hand1 origin is not set,#FFFFFF,No,None,,,0,0,0,0
+9146,L8146 Electric hand1 Response timeout,#FFFFFF,No,None,,,0,0,0,0
+9147,L8147 Electric hand1 Command double,#FFFFFF,No,None,,,0,0,0,0
+9148,L8148 Electric hand1 Point setting err,#FFFFFF,No,None,,,0,0,0,0
+9149,L8149 Electric hand1 system fault3,#FFFFFF,No,None,,,0,0,0,0
+9150,H8150 Electric hand2 Comm.error(RIO),#FFFFFF,No,None,,,0,0,0,0
+9151,L8151 Electric hand2 Alarm occur,#FFFFFF,No,None,,,0,0,0,0
+9152,L8152 Electric hand2 Error occur,#FFFFFF,No,None,,,0,0,0,0
+9153,L8153 Electric hand2 Unconnection,#FFFFFF,No,None,,,0,0,0,0
+9154,L8154 Electric hand2 type is not set,#FFFFFF,No,None,,,0,0,0,0
+9155,L8155 Electric hand2 origin is not set,#FFFFFF,No,None,,,0,0,0,0
+9156,L8156 Electric hand2 Response timeout,#FFFFFF,No,None,,,0,0,0,0
+9157,L8157 Electric hand2 Command double,#FFFFFF,No,None,,,0,0,0,0
+9158,L8158 Electric hand2 Point setting err,#FFFFFF,No,None,,,0,0,0,0
+9159,L8159 Electric hand2 system fault3,#FFFFFF,No,None,,,0,0,0,0
+9160,H8160 Electric hand3 Comm.error(RIO),#FFFFFF,No,None,,,0,0,0,0
+9161,L8161 Electric hand3 Alarm occur,#FFFFFF,No,None,,,0,0,0,0
+9162,L8162 Electric hand3 Error occur,#FFFFFF,No,None,,,0,0,0,0
+9163,L8163 Electric hand3 Unconnection,#FFFFFF,No,None,,,0,0,0,0
+9164,L8164 Electric hand3 type is not set,#FFFFFF,No,None,,,0,0,0,0
+9165,L8165 Electric hand3 origin is not set,#FFFFFF,No,None,,,0,0,0,0
+9166,L8166 Electric hand3 Response timeout,#FFFFFF,No,None,,,0,0,0,0
+9167,L8167 Electric hand3 Command double,#FFFFFF,No,None,,,0,0,0,0
+9168,L8168 Electric hand3 Point setting err,#FFFFFF,No,None,,,0,0,0,0
+9169,L8169 Electric hand3 system fault3,#FFFFFF,No,None,,,0,0,0,0
+9201,H8201 Illegal param (TPTMMG),#FFFFFF,No,None,,,0,0,0,0
+9202,H8202 Illegal param (TPERRNO),#FFFFFF,No,None,,,0,0,0,0
+9203,H8203 Illegal param (TPSIGNO),#FFFFFF,No,None,,,0,0,0,0
+9204,H8204 Illegal param (TRAP),#FFFFFF,No,None,,,0,0,0,0
+9206,H8206 failed in initialization (trap function),#FFFFFF,No,None,,,0,0,0,0
+9207,H8207 failed in writing the data(trap function),#FFFFFF,No,None,,,0,0,0,0
+9208,C8208 There is a possibility of the flash ROM breakdown,#FFFFFF,No,None,,,0,0,0,0
+9300,L8300 There are a lot of GETPOS define,#FFFFFF,No,None,,,0,0,0,0
+9310,L8310 GETPOS undefined,#FFFFFF,No,None,,,0,0,0,0
+9320,H8320 System Error (GETPOS),#FFFFFF,No,None,,,0,0,0,0
+9330,L8330 The watch condition is abnormal,#FFFFFF,No,None,,,0,0,0,0
+9331,L8331 Duplicate definition (DEF GPS),#FFFFFF,No,None,,,0,0,0,0
+9400,H8400 CTN data is illegal (PREC or M_LDM),#FFFFFF,No,None,,,0,0,0,0
+9410,H8410 DEVICENET card failure,#FFFFFF,No,None,,,0,0,0,0
+9420,H8420 DEVICENET Mode switch is outside,#FFFFFF,No,None,,,0,0,0,0
+9421,H8421 DEVICENET Unit number switch is outside,#FFFFFF,No,None,,,0,0,0,0
+9430,L8430 DEVICENET communication error,#FFFFFF,No,None,,,0,0,0,0
+9440,L8440 DEVICENET Unit number overlaps,#FFFFFF,No,None,,,0,0,0,0
+9441,L8441 DEVICENET Network power failure,#FFFFFF,No,None,,,0,0,0,0
+9442,L8442 DEVICENET Other units not found,#FFFFFF,No,None,,,0,0,0,0
+9450,H8450 DEVICENET Install more than one,#FFFFFF,No,None,,,0,0,0,0
+9451,H8451 DEVICENET Set other fieldbus,#FFFFFF,No,None,,,0,0,0,0
+9460,L8460 DEVICENET timeout,#FFFFFF,No,None,,,0,0,0,0
+9470,H8470 DEVICENET Param load write error,#FFFFFF,No,None,,,0,0,0,0
+9471,H8471 DEVICENET Send byte is outside,#FFFFFF,No,None,,,0,0,0,0
+9472,H8472 DEVICENET Receive byte outside,#FFFFFF,No,None,,,0,0,0,0
+9473,H8473 DEVICENET Send-receive are 0,#FFFFFF,No,None,,,0,0,0,0
+9490,C8490 DEVICENET Communication test mode,#FFFFFF,No,None,,,0,0,0,0
+9491,H8491 DEVICENET Comm-test unit number,#FFFFFF,No,None,,,0,0,0,0
+9492,H8492 DEVICENET Comm-test busoff,#FFFFFF,No,None,,,0,0,0,0
+9493,H8493 DEVICENET Comm-test net power,#FFFFFF,No,None,,,0,0,0,0
+9494,H8494 DEVICENET Comm-test send-receive,#FFFFFF,No,None,,,0,0,0,0
+9500,H8500 PROFIBUS Initial error,#FFFFFF,No,None,,,0,0,0,0
+9501,H8501 PROFIBUS watch dog timer error,#FFFFFF,No,None,,,0,0,0,0
+9502,H8502 Plural PROFIBUS cards are set.,#FFFFFF,No,None,,,0,0,0,0
+9503,H8503 PROFIBUS/CC-Link cards are set.,#FFFFFF,No,None,,,0,0,0,0
+9504,H8504 PROFIBUS self-check error,#FFFFFF,No,None,,,0,0,0,0
+9505,H8505 Illegal param (PBMODE),#FFFFFF,No,None,,,0,0,0,0
+9506,H8506 Exchange number cannot be set.,#FFFFFF,No,None,,,0,0,0,0
+9507,H8507 Illegal param (PBMC),#FFFFFF,No,None,,,0,0,0,0
+9510,H8510 PROFIBUS exchange NO.is wrong.,#FFFFFF,No,None,,,0,0,0,0
+9520,H8520 PROFIBUS St.number write error.,#FFFFFF,No,None,,,0,0,0,0
+9530,H8530 PROFIBUS St.number write error.,#FFFFFF,No,None,,,0,0,0,0
+9540,H8540 PROFIBUS flash ROM access error.,#FFFFFF,No,None,,,0,0,0,0
+9550,H8550 PROFIBUS master bureau's parameter is illegal,#FFFFFF,No,None,,,0,0,0,0
+9560,H8560 PROFIBUS communication chip ERR ,#FFFFFF,No,None,,,0,0,0,0
+9570,H8570 PROFIBUS communication Time-out,#FFFFFF,No,None,,,0,0,0,0
+9580,H8580 PROFIBUS I/O composition error.,#FFFFFF,No,None,,,0,0,0,0
+9590,L8590 FieldBUS card is not installed.,#FFFFFF,No,None,,,0,0,0,0
+9600,L8600 The vision is a unconnection,#FFFFFF,No,None,,,0,0,0,0
+9601,L8601 The vision can't be logged on,#FFFFFF,No,None,,,0,0,0,0
+9602,L8602 Password is abnormal,#FFFFFF,No,None,,,0,0,0,0
+9603,L8603 Parameter is abnormal,#FFFFFF,No,None,,,0,0,0,0
+9610,L8610 The communication is abnormal,#FFFFFF,No,None,,,0,0,0,0
+9620,L8620 The vision number is abnormal,#FFFFFF,No,None,,,0,0,0,0
+9621,L8621 Vision program name is abnormal,#FFFFFF,No,None,,,0,0,0,0
+9622,L8622 There is no vision program,#FFFFFF,No,None,,,0,0,0,0
+9623,L8623 SKIP number is already used,#FFFFFF,No,None,,,0,0,0,0
+9630,L8630 The recognition cell is illegal,#FFFFFF,No,None,,,0,0,0,0
+9631,L8631 The cell is outside the range,#FFFFFF,No,None,,,0,0,0,0
+9632,L8632 The vision is a time-out,#FFFFFF,No,None,,,0,0,0,0
+9633,L8633 The vision is a time-out(NVTRG),#FFFFFF,No,None,,,0,0,0,0
+9634,L8634 There is a comma within the range of the cell,#FFFFFF,No,None,,,0,0,0,0
+9635,L8635 There is no comma within the range of the cell,#FFFFFF,No,None,,,0,0,0,0
+9636,L8636 Vision Tag name abnormal,#FFFFFF,No,None,,,0,0,0,0
+9637,L8637 Failure in writing data(EBWrite),#FFFFFF,No,None,,,0,0,0,0
+9640,L8640 The image trigger is abnormal,#FFFFFF,No,None,,,0,0,0,0
+9650,L8650 Please make the vision online,#FFFFFF,No,None,,,0,0,0,0
+9660,L8660 There is no authority,#FFFFFF,No,None,,,0,0,0,0
+9670,L8670 Can not restart,#FFFFFF,No,None,,,0,0,0,0
+9680,L8680 Unknown code was received,#FFFFFF,No,None,,,0,0,0,0
+9690,L8690 Vision communication error,#FFFFFF,No,None,,,0,0,0,0
+9700,L8700 Multi CPU system self-check error,#FFFFFF,No,None,,,0,0,0,0
+9710,L8710 PC I/O module parameter%s error,#FFFFFF,No,None,,,0,0,0,0
+9720,L8720 Fuse is blown.(PC I/O module),#FFFFFF,No,None,,,0,0,0,0
+9730,L8730 I/O module remove error,#FFFFFF,No,None,,,0,0,0,0
+9740,H8740 CR800 init communication error,#FFFFFF,No,None,,,0,0,0,0
+9741,H8741 CPU unit init communication error,#FFFFFF,No,None,,,0,0,0,0
+9751,H8751 CR800 communication error,#FFFFFF,No,None,,,0,0,0,0
+9760,H8760 PLC CPU parameters are not set,#FFFFFF,No,None,,,0,0,0,0
+9770,H8770 CR800 communication error,#FFFFFF,No,None,,,0,0,0,0
+9780,H8780 CPU unit communication error,#FFFFFF,No,None,,,0,0,0,0
+9790,H8790 CR800 error reset error,#FFFFFF,No,None,,,0,0,0,0
+9800,H8800 ASIC communication error,#FFFFFF,No,None,,,0,0,0,0
+9810,H8810 Communication error,#FFFFFF,No,None,,,0,0,0,0
+9820,H8820 Communication timeout,#FFFFFF,No,None,,,0,0,0,0
+9830,H8830 Amplifier unconnection,#FFFFFF,No,None,,,0,0,0,0
+9841,H8841 Illegal number of add. axis card,#FFFFFF,No,None,,,0,0,0,0
+9860,H8860 Illegal protocol specification,#FFFFFF,No,None,,,0,0,0,0
+9870,H8870 Transient processing error,#FFFFFF,No,None,,,0,0,0,0
+9881,L8881 Transient processing error,#FFFFFF,No,None,,,0,0,0,0
+9882,L8882 Servo test unexecution,#FFFFFF,No,None,,,0,0,0,0
+9883,L8883 Servo test is incomplete,#FFFFFF,No,None,,,0,0,0,0
+9884,L8884 Command number range over,#FFFFFF,No,None,,,0,0,0,0
+9888,C8888 Normal Insert-Err Msg,#FFFFFF,No,None,,,0,0,0,0
+9889,C8889 No InsertMsg-Err Msg,#FFFFFF,No,None,,,0,0,0,0
+9893,C8893 Get Jiku No-$d-Err Msg,#FFFFFF,No,None,,,0,0,0,0
+9910,L8910 Function uncorrespondence,#FFFFFF,No,None,,,0,0,0,0
+9911,L8911 Set value is range over,#FFFFFF,No,None,,,0,0,0,0
+9912,L8912 Cannot repeat any further,#FFFFFF,No,None,,,0,0,0,0
+9913,L8913 All axes do not move,#FFFFFF,No,None,,,0,0,0,0
+9914,L8914 Execution order is wrong,#FFFFFF,No,None,,,0,0,0,0
+9915,L8915 Data number shortage,#FFFFFF,No,None,,,0,0,0,0
+9916,L8916 Identification operation error,#FFFFFF,No,None,,,0,0,0,0
+9917,L8917 The memory cannot be allocated,#FFFFFF,No,None,,,0,0,0,0
+9920,H8920 Error of sensor I/F unit,#FFFFFF,No,None,,,0,0,0,0
+9921,C8921 Caution of sensor I/F unit,#FFFFFF,No,None,,,0,0,0,0
+9930,L8930 Cannot be used (load estimation),#FFFFFF,No,None,,,0,0,0,0
+10000,H9000 Main prg setting error,#FFFFFF,No,None,,,0,0,0,0
+10001,H9001 Origin return error,#FFFFFF,No,None,,,0,0,0,0
+10002,H9002 Air pressure out of range,#FFFFFF,No,None,,,0,0,0,0
+10003,H9003 Servo on error,#FFFFFF,No,None,,,0,0,0,0
+10004,H9004 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10005,H9005 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10006,H9006 Vacuum prg mode is out of range,#FFFFFF,No,None,,,0,0,0,0
+10007,H9007 Router prg mode is out of range,#FFFFFF,No,None,,,0,0,0,0
+10008,H9008 Chuck prg mode is out of range,#FFFFFF,No,None,,,0,0,0,0
+10009,H9009 FHV7 prg mode is out of rage,#FFFFFF,No,None,,,0,0,0,0
+10010,H9010 Buffer prg mode is out of range,#FFFFFF,No,None,,,0,0,0,0
+10011,H9011 DL prg mode is out of range,#FFFFFF,No,None,,,0,0,0,0
+10012,H9012 Buffer counter is out of rrange,#FFFFFF,No,None,,,0,0,0,0
+10013,H9013 Buffer counter is out of range,#FFFFFF,No,None,,,0,0,0,0
+10014,H9014 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10015,H9015 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10016,H9016 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10017,H9017 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10018,H9018 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10019,H9019 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10020,H9020 Model isn't selected,#FFFFFF,No,None,,,0,0,0,0
+10021,H9021 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10022,H9022 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10023,H9023 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10024,H9024 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10025,H9025 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10026,H9026 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10027,H9027 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10028,H9028 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10029,H9029 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10030,H9030 Origin return errror - Vacuum tool,#FFFFFF,No,None,,,0,0,0,0
+10031,H9031 Origin return error - Chuck tool,#FFFFFF,No,None,,,0,0,0,0
+10032,H9032 Origin return error - Buffer,#FFFFFF,No,None,,,0,0,0,0
+10033,H9033 Camera port open error,#FFFFFF,No,None,,,0,0,0,0
+10034,H9034 Origin return error - Router,#FFFFFF,No,None,,,0,0,0,0
+10035,H9035 Origin return error - Transport1,#FFFFFF,No,None,,,0,0,0,0
+10036,H9036 Origin return error - Transport2,#FFFFFF,No,None,,,0,0,0,0
+10037,H9037 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10038,H9038 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10039,H9039 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10040,H9040 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10041,H9041 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10042,H9042 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10043,H9043 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10044,H9044 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10045,H9045 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10046,H9046 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10047,H9047 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10048,H9048 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10049,H9049 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10050,H9050 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10051,H9051 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10052,H9052 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10053,H9053 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10054,H9054 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10055,H9055 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10056,H9056 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10057,H9057 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10058,H9058 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10059,H9059 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10060,H9060 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10061,H9061 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10062,H9062 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10063,H9063 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10064,H9064 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10065,H9065 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10066,H9066 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10067,H9067 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10068,H9068 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10069,H9069 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10070,H9070 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10071,H9071 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10072,H9072 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10073,H9073 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10074,H9074 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10075,H9075 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10076,H9076 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10077,H9077 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10078,H9078 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10079,H9079 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10080,H9080 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10081,H9081 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10082,H9082 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10083,H9083 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10084,H9084 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10085,H9085 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10086,H9086 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10087,H9087 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10088,H9088 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10089,H9089 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10090,H9090 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10091,H9091 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10092,H9092 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10093,H9093 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10094,H9094 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10095,H9095 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10096,H9096 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10097,H9097 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10098,H9098 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10099,H9099 User High level error,#FFFFFF,No,None,,,0,0,0,0
+10100,L9100 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10101,L9101 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10102,L9102 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10103,L9103 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10104,L9104 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10105,L9105 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10106,L9106 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10107,L9107 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10108,L9108 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10109,L9109 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10110,L9110 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10111,L9111 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10112,L9112 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10113,L9113 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10114,L9114 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10115,L9115 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10116,L9116 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10117,L9117 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10118,L9118 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10119,L9119 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10120,L9120 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10121,L9121 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10122,L9122 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10123,L9123 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10124,L9124 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10125,L9125 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10126,L9126 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10127,L9127 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10128,L9128 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10129,L9129 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10130,L9130 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10131,L9131 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10132,L9132 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10133,L9133 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10134,L9134 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10135,L9135 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10136,L9136 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10137,L9137 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10138,L9138 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10139,L9139 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10140,L9140 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10141,L9141 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10142,L9142 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10143,L9143 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10144,L9144 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10145,L9145 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10146,L9146 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10147,L9147 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10148,L9148 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10149,L9149 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10150,L9150 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10151,L9151 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10152,L9152 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10153,L9153 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10154,L9154 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10155,L9155 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10156,L9156 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10157,L9157 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10158,L9158 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10159,L9159 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10160,L9160 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10161,L9161 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10162,L9162 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10163,L9163 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10164,L9164 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10165,L9165 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10166,L9166 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10167,L9167 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10168,L9168 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10169,L9169 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10170,L9170 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10171,L9171 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10172,L9172 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10173,L9173 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10174,L9174 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10175,L9175 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10176,L9176 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10177,L9177 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10178,L9178 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10179,L9179 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10180,L9180 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10181,L9181 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10182,L9182 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10183,L9183 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10184,L9184 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10185,L9185 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10186,L9186 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10187,L9187 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10188,L9188 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10189,L9189 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10190,L9190 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10191,L9191 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10192,L9192 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10193,L9193 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10194,L9194 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10195,L9195 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10196,L9196 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10197,L9197 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10198,L9198 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10199,L9199 User Low level error,#FFFFFF,No,None,,,0,0,0,0
+10200,C9200 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10201,C9201 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10202,C9202 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10203,C9203 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10204,C9204 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10205,C9205 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10206,C9206 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10207,C9207 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10208,C9208 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10209,C9209 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10210,C9210 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10211,C9211 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10212,C9212 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10213,C9213 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10214,C9214 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10215,C9215 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10216,C9216 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10217,C9217 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10218,C9218 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10219,C9219 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10220,C9220 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10221,C9221 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10222,C9222 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10223,C9223 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10224,C9224 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10225,C9225 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10226,C9226 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10227,C9227 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10228,C9228 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10229,C9229 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10230,C9230 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10231,C9231 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10232,C9232 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10233,C9233 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10234,C9234 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10235,C9235 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10236,C9236 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10237,C9237 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10238,C9238 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10239,C9239 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10240,C9240 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10241,C9241 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10242,C9242 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10243,C9243 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10244,C9244 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10245,C9245 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10246,C9246 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10247,C9247 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10248,C9248 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10249,C9249 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10250,C9250 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10251,C9251 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10252,C9252 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10253,C9253 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10254,C9254 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10255,C9255 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10256,C9256 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10257,C9257 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10258,C9258 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10259,C9259 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10260,C9260 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10261,C9261 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10262,C9262 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10263,C9263 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10264,C9264 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10265,C9265 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10266,C9266 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10267,C9267 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10268,C9268 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10269,C9269 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10270,C9270 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10271,C9271 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10272,C9272 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10273,C9273 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10274,C9274 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10275,C9275 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10276,C9276 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10277,C9277 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10278,C9278 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10279,C9279 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10280,C9280 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10281,C9281 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10282,C9282 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10283,C9283 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10284,C9284 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10285,C9285 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10286,C9286 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10287,C9287 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10288,C9288 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10289,C9289 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10290,C9290 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10291,C9291 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10292,C9292 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10293,C9293 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10294,C9294 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10295,C9295 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10296,C9296 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10297,C9297 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10298,C9298 User Caution level error,#FFFFFF,No,None,,,0,0,0,0
+10299,C9299 User Caution level error,#FFFFFF,No,None,,,0,0,0,0

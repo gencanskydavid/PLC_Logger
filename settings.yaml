@@ -8,10 +8,8 @@
 
 # For example:
 #DEVICE: "plc_omron"
-#PORT: "4050" Port where server will listen
 ############################################
-DEVICE: "plc_omron"
-PORT: 4097
+DEVICE: "robot"
 
 ############################################
 # PROCESS TEXT settings
@@ -24,18 +22,12 @@ PORT: 4097
 #  2: "Unit2_Reflector"
 ############################################
 PROCESS_TEXT_DIC:
-  1: "Unit1_Glue"
-  2: "Unit2_Reflector"
-  3: "Unit3_Lever&Spring"
-  4: "Unit4_Slider"
-  5: "Unit5_Laser"
-  6: "Unit6_ShaftAssy"
-  7: "Unit7_Screw"
-  8: "Unit8_LightGuideA"
-  9: "Unit9_LightGudieBCD"
-  10: "Unit10_Grease"
-  11: "Unit11_Rotator"
-  51: "Master PLC"
+  1: "Unit1_Buffer"
+  2: "Unit2_Camera"
+  3: "Unit3_Router"
+  4: "Unit4_Transport1"
+  5: "Unit5_Transport2"
+  6: "Unit6_Robot"
 
 ############################################
 # MODEL TEXT settings
@@ -48,41 +40,18 @@ PROCESS_TEXT_DIC:
 #  2: "SANSF6B011"
 ############################################
 MODEL_TEXT_DIC:
-  1: "SANSF6A011"
-  2: "SANSF6B011"
-  3: "SANSF6C011"
-  4: "SANSF6D011"
-  5: "SANSF6E011"
-  6: "SANSF6F011"
-  7: "SANSF6G011"
-  8: "SANSF6H011"
-  9: "SANSF6C012"
-  10: "SANSF6D012"
-  11: "SANSF6G012"
-  12: "SANSF6H012"
-  13: "SANSF6A013"
-  14: "SANSF6B013"
-  15: "SANSF6C013"
-  16: "SANSF6D013"
-  17: "SANSF6E013"
-  18: "SANSF6F013"
-  19: "SANSF6A020"
-  20: "SANSF6B020"
-  21: "SANSF6C020"
-  22: "SANSF6D020"
-  23: "SANSF6E020"
-  24: "SANSF6F020"
-  25: "SANSF6G020"
-  26: "SANSF6H020"
-  27: "SANSF6A021"
-  28: "SANSF6B021"
-  29: "SANSF6C021"
-  30: "SANSF6D021"
-  31: "SANSF6E021"
-  32: "SANSF6F021"
-  33: "SANSF6G021"
-  34: "SANSF6H021"
-
+  1: "BEL High LH"
+  2: "BEL High RH"
+  3: "BEL Basis LH"
+  4: "BEL Basis RH"
+  5: "CBF High LH"
+  6: "CBF High RH"
+  7: "CBF Basis LH"
+  8: "CBF Basis RH"
+  9: "BFS High LH"
+  10: "BFS High RH"
+  11: "BFS Basis LH"
+  12: "BFS Basis RH"
 ############################################
 # EVENT CODE DICTIONARY settings
 # Define which Events are USED and PROCESSED
