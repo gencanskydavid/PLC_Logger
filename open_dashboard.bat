@@ -1,0 +1,3 @@
+@echo off
+echo Opening PLC Logger Dashboard...
+start http://localhost:5000

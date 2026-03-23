@@ -10,11 +10,12 @@ build_exe_options = {
 }
 
 # Base for GUI applications (None for console apps)
-base = None
+# Using "Win32GUI" prevents a console window from popping up when the .exe is run
+base = "Win32GUI" if sys.platform == "win32" else None
 
 setup(
     name="PLC_Logger_System",
-    version="1.1",
+    version="2.2",
     description="PLC Logger Federated System (Server, Client, and Web Global Dashboard)",
     options={"build_exe": build_exe_options},
     executables=[
