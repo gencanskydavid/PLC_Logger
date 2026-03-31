@@ -8,9 +8,15 @@ import threading
 import logging
 import os
 import time
+import json
+import http.server
 from pathlib import Path
+from modules.core.utils import binary_string_to_tuple, binary_bytes_to_tuple, get_date, sanitize_sys_path
+
+# Immediate path isolation for frozen environment
+sanitize_sys_path()
+
 from modules.core import settings
-from modules.core.utils import binary_string_to_tuple, binary_bytes_to_tuple, get_date
 from modules import logger, notifier
 from modules.analytics import AnalyticsEngine
 
@@ -53,9 +59,6 @@ class ThreadedServer:
         Ultra-lightweight HTTP server to serve machine-level status in JSON format.
         Useful for local dashboard polling and monitoring.
         """
-        import http.server
-        import json
-
         class StatusHandler(http.server.BaseHTTPRequestHandler):
             def do_GET(self):
                 if self.path == '/status':

@@ -10,15 +10,35 @@ import time
 import logging
 from datetime import datetime, timedelta
 from flask import Flask, render_template, jsonify, abort
-from flask_cors import CORS
 import requests
+from flask_cors import CORS
+from modules.core.utils import sanitize_sys_path
 
-# Fix for imports when running from subdirectories
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# Immediate path isolation for frozen environment
+sanitize_sys_path()
+
 from modules.core import settings
 
-app = Flask(__name__)
+# Robust path resolution for frozen cx_Freeze environment
+if getattr(sys, 'frozen', False):
+    # When frozen, templates are in the same directory as the executable
+    base_dir = os.path.dirname(sys.executable)
+    template_folder = os.path.join(base_dir, 'templates')
+    static_folder = os.path.join(base_dir, 'static') # Fallback if needed
+    app = Flask(__name__, template_folder=template_folder, static_folder=static_folder)
+    # DEBUG: Print paths for console verification
+    print(f"Frozen Environment Detected.")
+    print(f"Executable Path: {sys.executable}")
+    print(f"Template Folder: {template_folder}")
+    # Add root to sys.path for modules to be found
+    sys.path.append(base_dir)
+else:
+    app = Flask(__name__)
+    # Add project root to sys.path when running from source
+    sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 CORS(app)
+from modules.core import settings
 
 # Configuration: List of machine agents to poll from settings.yaml
 AGENTS = settings.AGENTS

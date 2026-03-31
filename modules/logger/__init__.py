@@ -8,6 +8,9 @@ import logging
 import datetime
 from pathlib import Path
 from modules.core import settings
+import sys as _sys, os as _os
+print(f"[logger] sys.path before pandas import:")
+for _p in _sys.path: print(f"  -> {_p}")
 import pandas as pd
 import os
 from modules.core.utils import *

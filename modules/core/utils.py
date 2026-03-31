@@ -5,6 +5,7 @@ Provides helper functions for date handling and binary data conversion.
 import datetime
 import os
 import ctypes
+import sys
 from typing import Literal, Optional, List, Tuple
 
 # Global flag for application lifecycle management
@@ -85,7 +86,34 @@ def binary_string_to_tuple(raw: bytes, length: int, delimiter: Optional[str] = N
     return tuple(decoded_chunks)
 
 
-
-
-
-
+def sanitize_sys_path():
+    """
+    Ensures that a frozen application (via cx_Freeze) is isolated from the 
+    system's Python environment and the original source tree.
+    """
+    if getattr(sys, 'frozen', False):
+        exe_dir = os.path.dirname(sys.executable)
+        
+        # Keep only paths inside the exe directory or cx_Freeze internals
+        # Explicitly reject any system Python or site-packages paths
+        new_path = []
+        for p in sys.path:
+            abs_p = os.path.abspath(p)
+            is_in_exe_dir = abs_p.lower().startswith(exe_dir.lower())
+            is_relative = not os.path.isabs(p)
+            is_system_python = ('site-packages' in abs_p or
+                                'Python312' in abs_p or
+                                'Python311' in abs_p or
+                                'Python310' in abs_p)
+            if (is_in_exe_dir or is_relative) and not is_system_python:
+                new_path.append(p)
+        
+        seen = set()
+        sys.path[:] = [x for x in new_path if not (x in seen or seen.add(x))]
+        
+        if exe_dir not in sys.path:
+            sys.path.insert(0, exe_dir)
+        
+        print(f"Environment Sanitized. Path count: {len(sys.path)}")
+        for p in sys.path:
+            print(f"  [path] {p}")
