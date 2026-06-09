@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLC Factory Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:         #0b0f1a;
+      --surface:    rgba(255,255,255,0.04);
+      --border:     rgba(255,255,255,0.09);
+      --primary:    #3b82f6;
+      --success:    #22c55e;
+      --warning:    #f59e0b;
+      --danger:     #ef4444;
+      --muted:      #64748b;
+      --text:       #e2e8f0;
+      --text-dim:   #94a3b8;
+      --radius:     14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── Header ─────────────────────────────────────────────────── */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 32px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(11,15,26,0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo { display: flex; align-items: center; gap: 12px; }
+    .logo-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #6366f1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .logo h1 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.02em; }
+    .logo p  { font-size: 0.72rem; color: var(--text-dim); }
+
+    .header-right { display: flex; align-items: center; gap: 16px; }
+    .live-badge {
+      display: flex; align-items: center; gap: 7px;
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.25);
+      font-size: 0.75rem; color: var(--success); font-weight: 500;
+    }
+    .live-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--success);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.5; transform: scale(0.8); }
+    }
+    #last-update { font-size: 0.72rem; color: var(--muted); }
+
+    /* ── Summary Bar ─────────────────────────────────────────────── */
+    .summary-bar {
+      display: flex; gap: 1px;
+      background: var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .summary-item {
+      flex: 1; padding: 16px 24px;
+      background: var(--bg);
+      display: flex; align-items: center; gap: 14px;
+    }
+    .summary-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .summary-icon.blue   { background: rgba(59,130,246,0.15); }
+    .summary-icon.green  { background: rgba(34,197,94,0.15); }
+    .summary-icon.amber  { background: rgba(245,158,11,0.15); }
+    .summary-icon.red    { background: rgba(239,68,68,0.15); }
+    .summary-label { font-size: 0.72rem; color: var(--text-dim); }
+    .summary-value { font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
+
+    /* ── Main Grid ───────────────────────────────────────────────── */
+    main { padding: 28px 32px; }
+    .grid-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .section-title { font-size: 0.85rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+
+    .machine-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    /* ── Machine Card ────────────────────────────────────────────── */
+    .machine-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .machine-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), #6366f1);
+      opacity: 0;
+      transition: opacity 0.18s;
+    }
+    .machine-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.4); border-color: rgba(255,255,255,0.16); }
+    .machine-card:hover::before { opacity: 1; }
+
+    .card-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 18px; }
+    .card-name { font-size: 0.95rem; font-weight: 600; }
+    .card-id   { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+    .status-pill {
+      padding: 3px 10px; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .status-pill.online   { background: rgba(34,197,94,0.15);  color: var(--success); border: 1px solid rgba(34,197,94,0.3); }
+    .status-pill.offline  { background: rgba(239,68,68,0.12);  color: var(--danger);  border: 1px solid rgba(239,68,68,0.25); }
+    .status-pill.warning  { background: rgba(245,158,11,0.12); color: var(--warning); border: 1px solid rgba(245,158,11,0.25); }
+    .status-pill.api_error{ background: rgba(245,158,11,0.12); color: var(--warning); border: 1px solid rgba(245,158,11,0.25); }
+
+    .card-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .kpi { background: rgba(0,0,0,0.2); border-radius: 8px; padding: 10px 12px; }
+    .kpi-label { font-size: 0.68rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; }
+    .kpi-value { font-size: 1.3rem; font-weight: 700; line-height: 1.2; }
+    .kpi-value.yield { color: var(--success); }
+    .kpi-value.scrap { color: var(--danger); }
+
+    .yield-bar { height: 4px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
+    .yield-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--success), #16a34a); transition: width 0.6s ease; }
+
+    .card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; }
+    .card-last-seen { font-size: 0.7rem; color: var(--muted); }
+    .card-arrow { color: var(--muted); font-size: 1rem; }
+
+    /* ── Empty / Loading state ───────────────────────────────────── */
+    .loading-grid { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 80px 20px; color: var(--muted); gap: 12px; }
+    .spinner { width: 32px; height: 32px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">⚙️</div>
+    <div>
+      <h1>Factory Overview</h1>
+      <p>PLC Logger — Global Dashboard</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <span id="last-update">Fetching data…</span>
+    <div class="live-badge"><div class="live-dot"></div> LIVE</div>
+  </div>
+</header>
+
+<div class="summary-bar" id="summary-bar">
+  <div class="summary-item">
+    <div class="summary-icon blue">🏭</div>
+    <div><div class="summary-label">Machines</div><div class="summary-value" id="s-machines">—</div></div>
+  </div>
+  <div class="summary-item">
+    <div class="summary-icon green">📦</div>
+    <div><div class="summary-label">Total Produced</div><div class="summary-value" id="s-produced">—</div></div>
+  </div>
+  <div class="summary-item">
+    <div class="summary-icon amber">📊</div>
+    <div><div class="summary-label">Avg Yield</div><div class="summary-value" id="s-yield">—</div></div>
+  </div>
+  <div class="summary-item">
+    <div class="summary-icon red">⚠️</div>
+    <div><div class="summary-label">Total Scrap</div><div class="summary-value" id="s-scrap">—</div></div>
+  </div>
+</div>
+
+<main>
+  <div class="grid-header">
+    <span class="section-title">Machine Status</span>
+  </div>
+  <div class="machine-grid" id="machine-grid">
+    <div class="loading-grid" style="grid-column:1/-1">
+      <div class="spinner"></div>
+      <span>Polling machines…</span>
+    </div>
+  </div>
+</main>
+
+<script>
+  const REFRESH_MS = 10000;
+
+  async function fetchMachines() {
+    try {
+      const res = await fetch('/api/machines');
+      const machines = await res.json();
+      renderSummary(machines);
+      renderCards(machines);
+      document.getElementById('last-update').textContent = 'Updated: ' + new Date().toLocaleTimeString();
+    } catch (e) {
+      console.error('Fetch error:', e);
+    }
+  }
+
+  function renderSummary(machines) {
+    const online   = machines.filter(m => m.status === 'success' || m.status === 'warning');
+    const produced = machines.reduce((s, m) => s + (m.total_produced || 0), 0);
+    const scrap    = machines.reduce((s, m) => s + (m.total_scrap    || 0), 0);
+    const avgYield = online.length
+      ? (online.reduce((s, m) => s + (m.yield_rate || 0), 0) / online.length).toFixed(1)
+      : '—';
+
+    document.getElementById('s-machines').textContent = machines.length;
+    document.getElementById('s-produced').textContent = produced.toLocaleString();
+    document.getElementById('s-yield').textContent    = avgYield !== '—' ? avgYield + '%' : '—';
+    document.getElementById('s-scrap').textContent    = scrap.toLocaleString();
+  }
+
+  function statusClass(status) {
+    if (status === 'success' || status === 'warning') return 'online';
+    if (status === 'api_error') return 'api_error';
+    return 'offline';
+  }
+
+  function statusLabel(status) {
+    if (status === 'success' || status === 'warning') return 'Online';
+    if (status === 'api_error') return 'API Error';
+    return 'Offline';
+  }
+
+  function renderCards(machines) {
+    const grid = document.getElementById('machine-grid');
+
+    if (!machines.length) {
+      grid.innerHTML = '<div class="loading-grid" style="grid-column:1/-1"><span>No machines configured in settings.yaml</span></div>';
+      return;
+    }
+
+    grid.innerHTML = machines.map(m => {
+      const sc  = statusClass(m.status);
+      const lbl = statusLabel(m.status);
+      const yld = (m.yield_rate || 0).toFixed(1);
+      const isOnline = (sc === 'online');
+
+      return `
+      <a class="machine-card" href="/machine/${m.id}" id="card-${m.id}">
+        <div class="card-header">
+          <div>
+            <div class="card-name">${m.name}</div>
+            <div class="card-id">${m.id.toUpperCase()}</div>
+          </div>
+          <span class="status-pill ${sc}">${lbl}</span>
+        </div>
+
+        <div class="card-kpis">
+          <div class="kpi">
+            <div class="kpi-label">Produced</div>
+            <div class="kpi-value">${isOnline ? (m.total_produced||0).toLocaleString() : '—'}</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Yield</div>
+            <div class="kpi-value yield">${isOnline ? yld + '%' : '—'}</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Scrap</div>
+            <div class="kpi-value scrap">${isOnline ? (m.total_scrap||0).toLocaleString() : '—'}</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Input</div>
+            <div class="kpi-value">${isOnline ? (m.total_input||0).toLocaleString() : '—'}</div>
+          </div>
+        </div>
+
+        <div class="yield-bar">
+          <div class="yield-fill" style="width:${isOnline ? yld : 0}%"></div>
+        </div>
+
+        <div class="card-footer">
+          <span class="card-last-seen">Last seen: ${m.last_seen}</span>
+          <span class="card-arrow">›</span>
+        </div>
+      </a>`;
+    }).join('');
+  }
+
+  // Initial + interval
+  fetchMachines();
+  setInterval(fetchMachines, REFRESH_MS);
+</script>
+</body>
+</html>

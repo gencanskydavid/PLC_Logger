@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Machine Detail — PLC Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg:         #0b0f1a;
+      --surface:    rgba(255,255,255,0.04);
+      --border:     rgba(255,255,255,0.09);
+      --primary:    #3b82f6;
+      --success:    #22c55e;
+      --warning:    #f59e0b;
+      --danger:     #ef4444;
+      --muted:      #64748b;
+      --text:       #e2e8f0;
+      --text-dim:   #94a3b8;
+      --radius:     14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* ── Header ──────────────────────────────────── */
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 32px; border-bottom: 1px solid var(--border);
+      background: rgba(11,15,26,0.85); backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .back-link { text-decoration: none; color: var(--text-dim); font-size: 0.82rem; display: flex; align-items: center; gap: 6px; transition: color 0.15s; }
+    .back-link:hover { color: var(--text); }
+    #machine-title { font-size: 1.1rem; font-weight: 600; }
+    .status-pill {
+      padding: 3px 10px; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+    }
+    .status-pill.online  { background: rgba(34,197,94,0.15); color: var(--success); border: 1px solid rgba(34,197,94,0.3); }
+    .status-pill.offline { background: rgba(239,68,68,0.12); color: var(--danger);  border: 1px solid rgba(239,68,68,0.25); }
+
+    /* ── KPI Row ─────────────────────────────────── */
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border-bottom: 1px solid var(--border); }
+    .kpi-card { background: var(--bg); padding: 20px 24px; }
+    .kpi-label { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; }
+    .kpi-value { font-size: 1.8rem; font-weight: 700; line-height: 1.2; margin-top: 4px; }
+    .kpi-value.green { color: var(--success); }
+    .kpi-value.red   { color: var(--danger); }
+
+    /* ── Charts ───────────────────────────────────── */
+    main { padding: 28px 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .chart-panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+    }
+    .chart-panel.full { grid-column: 1 / -1; }
+    .chart-title { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 16px; }
+    .chart-wrap { position: relative; height: 260px; }
+
+    /* ── Error Table ──────────────────────────────── */
+    .error-table { width: 100%; border-collapse: collapse; }
+    .error-table th { text-align: left; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    .error-table td { padding: 10px; font-size: 0.82rem; border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .error-rank { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; background: rgba(239,68,68,0.12); color: var(--danger); }
+    .error-bar-cell { width: 35%; }
+    .error-bar-bg { height: 6px; background: rgba(255,255,255,0.06); border-radius: 999px; overflow: hidden; }
+    .error-bar-fill { height: 100%; background: linear-gradient(90deg, var(--danger), #f87171); border-radius: 999px; }
+
+    /* ── Loading ──────────────────────────────────── */
+    .loading { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px; color: var(--muted); gap: 12px; grid-column: 1 / -1; }
+    .spinner { width: 28px; height: 28px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 768px) {
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+      main { grid-template-columns: 1fr; padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a class="back-link" href="/">‹ All Machines</a>
+  <span id="machine-title">Loading…</span>
+  <span class="status-pill offline" id="status-pill">—</span>
+</header>
+
+<div class="kpi-row" id="kpi-row">
+  <div class="kpi-card"><div class="kpi-label">Total Produced</div><div class="kpi-value" id="k-produced">—</div></div>
+  <div class="kpi-card"><div class="kpi-label">Total Input</div><div class="kpi-value" id="k-input">—</div></div>
+  <div class="kpi-card"><div class="kpi-label">Yield Rate</div><div class="kpi-value green" id="k-yield">—</div></div>
+  <div class="kpi-card"><div class="kpi-label">Total Scrap</div><div class="kpi-value red" id="k-scrap">—</div></div>
+</div>
+
+<main id="main-content">
+  <div class="loading"><div class="spinner"></div><span>Fetching machine data…</span></div>
+</main>
+
+<script>
+  // Extract machine_id from URL: /machine/<id>
+  const MACHINE_ID = window.location.pathname.split('/').pop();
+  const REFRESH_MS = 10000;
+  let timelineChart = null;
+  let paretoChart   = null;
+
+  async function fetchDetail() {
+    try {
+      const res  = await fetch(`/api/machine/${MACHINE_ID}`);
+      if (!res.ok) throw new Error('Machine not found');
+      const data = await res.json();
+      render(data);
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  function render(d) {
+    // Header
+    document.getElementById('machine-title').textContent = d.name || MACHINE_ID;
+    const pill = document.getElementById('status-pill');
+    const isOnline = (d.status === 'success' || d.status === 'warning');
+    pill.textContent = isOnline ? 'ONLINE' : 'OFFLINE';
+    pill.className   = 'status-pill ' + (isOnline ? 'online' : 'offline');
+
+    // KPIs
+    const kpis = d.kpis || {};
+    document.getElementById('k-produced').textContent = (kpis.total_produced || 0).toLocaleString();
+    document.getElementById('k-input').textContent    = (kpis.total_input    || 0).toLocaleString();
+    document.getElementById('k-yield').textContent    = (kpis.yield_rate     || 0).toFixed(1) + '%';
+    document.getElementById('k-scrap').textContent    = (kpis.total_scrap    || 0).toLocaleString();
+
+    // Build chart panels (only once)
+    const main = document.getElementById('main-content');
+    if (!document.getElementById('timeline-panel')) {
+      main.innerHTML = `
+        <div class="chart-panel full" id="timeline-panel">
+          <div class="chart-title">Hourly Production Timeline</div>
+          <div class="chart-wrap"><canvas id="timelineCanvas"></canvas></div>
+        </div>
+        <div class="chart-panel" id="pareto-panel">
+          <div class="chart-title">Top Errors (Pareto)</div>
+          <div class="chart-wrap"><canvas id="paretoCanvas"></canvas></div>
+        </div>
+        <div class="chart-panel" id="error-table-panel">
+          <div class="chart-title">Error Details</div>
+          <div id="error-table-wrap"></div>
+        </div>
+      `;
+    }
+
+    // Timeline Chart
+    const timeline = d.timeline || [];
+    const labels = timeline.map(t => t.hour);
+    const produced = timeline.map(t => t.produced);
+    const scrap    = timeline.map(t => t.scrap);
+    const errors   = timeline.map(t => t.errors);
+
+    if (timelineChart) timelineChart.destroy();
+    timelineChart = new Chart(document.getElementById('timelineCanvas'), {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          { label: 'Produced', data: produced, backgroundColor: 'rgba(34,197,94,0.6)', borderRadius: 4, order: 2 },
+          { label: 'Scrap',    data: scrap,    backgroundColor: 'rgba(239,68,68,0.6)', borderRadius: 4, order: 2 },
+          { label: 'Errors',   data: errors,   type: 'line', borderColor: '#f59e0b', backgroundColor: 'transparent', pointBackgroundColor: '#f59e0b', tension: 0.3, borderWidth: 2, order: 1 },
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: '#94a3b8', font: { size: 11 } } } },
+        scales: {
+          x: { ticks: { color: '#64748b' }, grid: { color: 'rgba(255,255,255,0.04)' } },
+          y: { ticks: { color: '#64748b' }, grid: { color: 'rgba(255,255,255,0.04)' }, beginAtZero: true }
+        }
+      }
+    });
+
+    // Pareto Chart
+    const topErrors = d.top_errors || [];
+    const eLabels = topErrors.map((e, i) => `#${i+1}`);
+    const eCounts = topErrors.map(e => e.count);
+
+    if (paretoChart) paretoChart.destroy();
+    paretoChart = new Chart(document.getElementById('paretoCanvas'), {
+      type: 'bar',
+      data: {
+        labels: eLabels,
+        datasets: [{
+          data: eCounts,
+          backgroundColor: ['rgba(239,68,68,0.7)', 'rgba(239,68,68,0.55)', 'rgba(239,68,68,0.4)', 'rgba(239,68,68,0.3)', 'rgba(239,68,68,0.2)'],
+          borderRadius: 6,
+        }]
+      },
+      options: {
+        indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: '#64748b' }, grid: { color: 'rgba(255,255,255,0.04)' }, beginAtZero: true },
+          y: { ticks: { color: '#94a3b8' }, grid: { display: false } }
+        }
+      }
+    });
+
+    // Error Table
+    const maxErr = topErrors.length ? topErrors[0].count : 1;
+    const tableWrap = document.getElementById('error-table-wrap');
+    if (!topErrors.length) {
+      tableWrap.innerHTML = '<p style="color:var(--muted); font-size:0.82rem; padding:16px 0;">No errors recorded today.</p>';
+    } else {
+      tableWrap.innerHTML = `<table class="error-table">
+        <thead><tr><th>#</th><th>Error Description</th><th>Count</th><th class="error-bar-cell">Frequency</th></tr></thead>
+        <tbody>${topErrors.map((e, i) => `<tr>
+          <td><div class="error-rank">${i+1}</div></td>
+          <td>${e.description}</td>
+          <td style="font-weight:600; color:var(--danger)">${e.count}</td>
+          <td class="error-bar-cell"><div class="error-bar-bg"><div class="error-bar-fill" style="width:${(e.count/maxErr*100).toFixed(0)}%"></div></div></td>
+        </tr>`).join('')}</tbody>
+      </table>`;
+    }
+  }
+
+  fetchDetail();
+  setInterval(fetchDetail, REFRESH_MS);
+</script>
+</body>
+</html>

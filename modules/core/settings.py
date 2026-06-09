@@ -97,6 +97,7 @@ except KeyError as e:
     raise ConfigError("PORT setting is not defined in config file. Check the config file")
 except Exception as e:
     raise ConfigError("PORT setting could not been loaded. Check the config file")
+<<<<<<< Updated upstream:modules/core/settings.py
 
 try:
     MACHINE_NAME = config.get("MACHINE_NAME", "Unknown_PLC")
@@ -107,7 +108,17 @@ except Exception as e:
     MACHINE_NAME = "Unknown_PLC"
     NOTIFICATIONS_ENABLED = False
     AGENTS = []
+=======
+>>>>>>> Stashed changes:modules/settings.py
 
+try:
+    AGENTS = config.get("AGENTS", [])  # Optional: list of machine agents for the Global Dashboard
+except Exception:
+    AGENTS = []
+
+# Optional: API key for securing data_api.py remote endpoints.
+# None or empty string means authentication is disabled (safe for local-only deployments).
+DATA_API_KEY: str | None = config.get("DATA_API_KEY") or None
 
 print("Config has been successfully loaded.")
 print("")

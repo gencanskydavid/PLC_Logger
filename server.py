@@ -223,17 +223,11 @@ class ThreadedServer:
             return b"ERROR"
 
 if __name__ == "__main__":
-    # Oprava cesty pro cx_Freeze (použití sys.executable pro absolutní jistotu v .exe)
     import sys
-    base_path = os.path.dirname(sys.executable if getattr(sys, 'frozen', False) else __file__)
-    logger_dir = os.path.join(base_path, 'sys_log')
-    Path(logger_dir).mkdir(parents=True, exist_ok=True)
-
-    logging.basicConfig(
-        filename=os.path.join(logger_dir, get_date("file") + '.log'),
-        level=logging.DEBUG,
-        format='%(asctime)s [%(levelname)s] (%(threadName)-10s) %(message)s'
-    )
+    from modules.logging_setup import setup_logging
+    
+    # Initialize robust operational logging
+    setup_logging("server")
 
     try:
         server = ThreadedServer(HOST, settings.PORT)

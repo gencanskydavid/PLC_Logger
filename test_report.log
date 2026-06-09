@@ -1,0 +1,148 @@
+2026-05-18 08:46:51,941 [INFO] Step 2: Checking Dependencies...
+2026-05-18 08:46:52,400 [INFO]   [OK] pandas
+2026-05-18 08:46:52,525 [INFO]   [OK] flask
+2026-05-18 08:46:52,527 [INFO]   [OK] flask_cors
+2026-05-18 08:46:52,587 [INFO]   [OK] requests
+2026-05-18 08:46:52,602 [INFO]   [OK] yaml
+2026-05-18 08:46:52,602 [INFO] Step 3: Verifying Project Structure...
+2026-05-18 08:46:52,602 [INFO]   [OK] modules/analytics_engine.py
+2026-05-18 08:46:52,602 [INFO]   [OK] data_api.py
+2026-05-18 08:46:52,602 [INFO]   [OK] global_dashboard.py
+2026-05-18 08:46:52,604 [INFO]   [OK] analytics_viewer.py
+2026-05-18 08:46:52,604 [INFO]   [OK] dashboard_templates/viewer_index.html
+2026-05-18 08:46:52,604 [INFO]   [OK] tests/test_analytics_engine_batch.py
+2026-05-18 08:46:52,604 [INFO] Step 1: Running Unit & Integration Tests...
+2026-05-18 08:46:53,123 [INFO] Test suite completed successfully.
+_analytics_engine.TestAnalyticsEngineEdgeCases.test_malformed_lines_do_not_raise)
+Malformed lines should be silently skipped; file still parses. ... ok
+test_no_errors_returns_empty_top_errors (test_analytics_engine.TestAnalyticsEngineEdgeCases.test_no_errors_returns_empty_top_errors) ... ok
+test_no_produced_yields_zero_rate (test_analytics_engine.TestAnalyticsEngineEdgeCases.test_no_produced_yields_zero_rate)
+Zero E0 events → yield_rate should be 0.0, not divide-by-zero. ... ok
+test_top_errors_capped_at_5 (test_analytics_engine.TestAnalyticsEngineEdgeCases.test_top_errors_capped_at_5)
+Even with 10 distinct error types, only top 5 are returned. ... ok
+test_yield_clamped_to_zero_when_all_scrap (test_analytics_engine.TestAnalyticsEngineEdgeCases.test_yield_clamped_to_zero_when_all_scrap)
+More scrap than produced should never yield a negative rate. ... ok
+test_empty_file_has_empty_lists (test_analytics_engine.TestAnalyticsEngineEmptyFile.test_empty_file_has_empty_lists) ... ok
+test_empty_file_has_zero_kpis (test_analytics_engine.TestAnalyticsEngineEmptyFile.test_empty_file_has_zero_kpis) ... ok
+test_empty_file_returns_success (test_analytics_engine.TestAnalyticsEngineEmptyFile.test_empty_file_returns_success) ... ok
+test_missing_file_message_mentions_not_found (test_analytics_engine.TestAnalyticsEngineMissingFile.test_missing_file_message_mentions_not_found) ... ok
+test_missing_file_returns_error_status (test_analytics_engine.TestAnalyticsEngineMissingFile.test_missing_file_returns_error_status) ... ok
+test_errors_sorted_descending (test_analytics_engine.TestAnalyticsEngineNormalFile.test_errors_sorted_descending) ... ok
+test_kpi_total_input (test_analytics_engine.TestAnalyticsEngineNormalFile.test_kpi_total_input) ... ok
+test_kpi_total_produced (test_analytics_engine.TestAnalyticsEngineNormalFile.test_kpi_total_produced) ... ok
+test_kpi_total_scrap (test_analytics_engine.TestAnalyticsEngineNormalFile.test_kpi_total_scrap) ... ok
+test_kpi_yield_rate (test_analytics_engine.TestAnalyticsEngineNormalFile.test_kpi_yield_rate) ... ok
+test_timeline_has_correct_hours (test_analytics_engine.TestAnalyticsEngineNormalFile.test_timeline_has_correct_hours) ... ok
+test_timeline_hour_08_errors (test_analytics_engine.TestAnalyticsEngineNormalFile.test_timeline_hour_08_errors) ... ok
+test_timeline_hour_08_produced (test_analytics_engine.TestAnalyticsEngineNormalFile.test_timeline_hour_08_produced) ... ok
+test_timeline_hour_08_scrap (test_analytics_engine.TestAnalyticsEngineNormalFile.test_timeline_hour_08_scrap) ... ok
+test_timeline_hour_09_errors (test_analytics_engine.TestAnalyticsEngineNormalFile.test_timeline_hour_09_errors) ... ok
+test_timeline_hour_09_produced (test_analytics_engine.TestAnalyticsEngineNormalFile.test_timeline_hour_09_produced) ... ok
+test_timeline_hour_09_scrap (test_analytics_engine.TestAnalyticsEngineNormalFile.test_timeline_hour_09_scrap) ... ok
+test_top_error_1_count (test_analytics_engine.TestAnalyticsEngineNormalFile.test_top_error_1_count) ... ok
+test_top_error_1_description (test_analytics_engine.TestAnalyticsEngineNormalFile.test_top_error_1_description) ... ok
+test_top_error_2_description (test_analytics_engine.TestAnalyticsEngineNormalFile.test_top_error_2_description) ... ok
+test_top_errors_count (test_analytics_engine.TestAnalyticsEngineNormalFile.test_top_errors_count) ... ok
+test_analyze_batch_handles_empty_list (test_analytics_engine_batch.TestAnalyticsEngineBatch.test_analyze_batch_handles_empty_list) ... ok
+test_merge_calculates_correct_yield (test_analytics_engine_batch.TestAnalyticsEngineBatch.test_merge_calculates_correct_yield) ... ok
+test_merge_combines_error_counts (test_analytics_engine_batch.TestAnalyticsEngineBatch.test_merge_combines_error_counts) ... ok
+test_merge_combines_timeline_hours (test_analytics_engine_batch.TestAnalyticsEngineBatch.test_merge_combines_timeline_hours) ... ok
+test_merge_sums_produced (test_analytics_engine_batch.TestAnalyticsEngineBatch.test_merge_sums_produced) ... ok
+test_merge_sums_scrap (test_analytics_engine_batch.TestAnalyticsEngineBatch.test_merge_sums_scrap) ... ok
+test_analyze_correct_produced_kpi (test_analytics_viewer.TestAnalyticsViewerAnalyzeAPI.test_analyze_correct_produced_kpi) ... ok
+test_analyze_correct_yield_rate (test_analytics_viewer.TestAnalyticsViewerAnalyzeAPI.test_analyze_correct_yield_rate) ... ok
+test_analyze_no_path_returns_400 (test_analytics_viewer.TestAnalyticsViewerAnalyzeAPI.test_analyze_no_path_returns_400) ... ok
+test_analyze_non_csv_extension_returns_404 (test_analytics_viewer.TestAnalyticsViewerAnalyzeAPI.test_analyze_non_csv_extension_returns_404) ... ok
+test_analyze_nonexistent_returns_404 (test_analytics_viewer.TestAnalyticsViewerAnalyzeAPI.test_analyze_nonexistent_returns_404) ... ok
+test_analyze_returns_filename (test_analytics_viewer.TestAnalyticsViewerAnalyzeAPI.test_analyze_returns_filename) ... ok
+test_analyze_returns_success_status (test_analytics_viewer.TestAnalyticsViewerAnalyzeAPI.test_analyze_returns_success_status) ... ok
+test_analyze_timeline_present (test_analytics_viewer.TestAnalyticsViewerAnalyzeAPI.test_analyze_timeline_present) ... ok
+test_analyze_top_errors_present (test_analytics_viewer.TestAnalyticsViewerAnalyzeAPI.test_analyze_top_errors_present) ... ok
+test_analyze_valid_file_returns_200 (test_analytics_viewer.TestAnalyticsViewerAnalyzeAPI.test_analyze_valid_file_returns_200) ... ok
+test_batch_empty_paths_returns_400 (test_analytics_viewer.TestAnalyticsViewerBatchLocal.test_batch_empty_paths_returns_400) ... ok
+test_batch_invalid_paths_returns_404 (test_analytics_viewer.TestAnalyticsViewerBatchLocal.test_batch_invalid_paths_returns_404) ... ok
+test_batch_two_files_doubles_produced (test_analytics_viewer.TestAnalyticsViewerBatchLocal.test_batch_two_files_doubles_produced) ... ok
+test_batch_valid_returns_200 (test_analytics_viewer.TestAnalyticsViewerBatchLocal.test_batch_valid_returns_200) ... ok
+test_batch_valid_returns_success (test_analytics_viewer.TestAnalyticsViewerBatchLocal.test_batch_valid_returns_success) ... ok
+test_files_nonexistent_root_returns_200_with_error (test_analytics_viewer.TestAnalyticsViewerFilesAPI.test_files_nonexistent_root_returns_200_with_error) ... ok
+test_files_returns_list_key (test_analytics_viewer.TestAnalyticsViewerFilesAPI.test_files_returns_list_key) ... ok
+test_files_with_real_dir_returns_files (test_analytics_viewer.TestAnalyticsViewerFilesAPI.test_files_with_real_dir_returns_files)
+Scan a real temp directory containing a CSV. ... ok
+test_index_returns_200 (test_analytics_viewer.TestAnalyticsViewerPages.test_index_returns_200) ... ok
+test_index_returns_html (test_analytics_viewer.TestAnalyticsViewerPages.test_index_returns_html) ... ok
+test_analyze_get_remote_proxies_request (test_analytics_viewer.TestAnalyticsViewerRemoteMode.test_analyze_get_remote_proxies_request)
+GET /api/analyze should call the remote /api/analyze. ... ok
+test_analyze_post_remote_proxies_request (test_analytics_viewer.TestAnalyticsViewerRemoteMode.test_analyze_post_remote_proxies_request)
+POST /api/analyze should call the remote /api/analyze via POST. ... ok
+test_files_remote_proxies_request (test_analytics_viewer.TestAnalyticsViewerRemoteMode.test_files_remote_proxies_request)
+GET /api/files should call the remote /api/files, not local glob. ... ok
+test_files_remote_returns_remote_payload (test_analytics_viewer.TestAnalyticsViewerRemoteMode.test_files_remote_returns_remote_payload)
+Response payload from remote is forwarded as-is. ... ok
+test_remote_unauthorized_returns_401 (test_analytics_viewer.TestAnalyticsViewerRemoteMode.test_remote_unauthorized_returns_401)
+If remote returns 401, viewer propagates it cleanly. ... ok
+test_remote_unreachable_returns_502 (test_analytics_viewer.TestAnalyticsViewerRemoteMode.test_remote_unreachable_returns_502)
+If remote is unreachable, viewer returns 502 rather than crashing. ... ok
+test_status_no_files_has_empty_data (test_data_api.TestDataApiStatusNoFiles.test_status_no_files_has_empty_data) ... ok
+test_status_no_files_returns_200 (test_data_api.TestDataApiStatusNoFiles.test_status_no_files_returns_200) ... ok
+test_status_no_files_returns_warning (test_data_api.TestDataApiStatusNoFiles.test_status_no_files_returns_warning) ... ok
+test_status_correct_produced_kpi (test_data_api.TestDataApiStatusWithFiles.test_status_correct_produced_kpi) ... ok
+test_status_correct_yield_rate (test_data_api.TestDataApiStatusWithFiles.test_status_correct_yield_rate) ... ok
+test_status_timeline_present (test_data_api.TestDataApiStatusWithFiles.test_status_timeline_present) ... ok
+test_status_top_errors_present (test_data_api.TestDataApiStatusWithFiles.test_status_top_errors_present) ... ok
+test_status_with_file_reports_active_files (test_data_api.TestDataApiStatusWithFiles.test_status_with_file_reports_active_files) ... ok
+test_status_with_file_returns_success (test_data_api.TestDataApiStatusWithFiles.test_status_with_file_returns_success) ... ok
+test_merge_caps_top_errors_at_5 (test_data_api.TestMergeKpiData.test_merge_caps_top_errors_at_5) ... ok
+test_merge_combines_same_hour_timeline (test_data_api.TestMergeKpiData.test_merge_combines_same_hour_timeline) ... ok
+test_merge_recalculates_yield_rate (test_data_api.TestMergeKpiData.test_merge_recalculates_yield_rate) ... ok
+test_merge_skips_error_results (test_data_api.TestMergeKpiData.test_merge_skips_error_results) ... ok
+test_merge_sums_kpis_across_two_results (test_data_api.TestMergeKpiData.test_merge_sums_kpis_across_two_results) ... ok
+test_analyze_post_batch_sums_kpis (test_data_api_historical.TestDataApiAnalyzeBatchEndpoint.test_analyze_post_batch_sums_kpis)
+Sending the same file twice should double the KPIs. ... ok
+test_analyze_post_empty_paths_returns_400 (test_data_api_historical.TestDataApiAnalyzeBatchEndpoint.test_analyze_post_empty_paths_returns_400) ... ok
+test_analyze_post_invalid_paths_returns_404 (test_data_api_historical.TestDataApiAnalyzeBatchEndpoint.test_analyze_post_invalid_paths_returns_404) ... ok
+test_analyze_post_returns_active_files (test_data_api_historical.TestDataApiAnalyzeBatchEndpoint.test_analyze_post_returns_active_files) ... ok
+test_analyze_post_valid_returns_200 (test_data_api_historical.TestDataApiAnalyzeBatchEndpoint.test_analyze_post_valid_returns_200) ... ok
+test_analyze_post_valid_returns_success (test_data_api_historical.TestDataApiAnalyzeBatchEndpoint.test_analyze_post_valid_returns_success) ... ok
+test_analyze_get_correct_produced_kpi (test_data_api_historical.TestDataApiAnalyzeSingleEndpoint.test_analyze_get_correct_produced_kpi) ... ok
+test_analyze_get_correct_yield_rate (test_data_api_historical.TestDataApiAnalyzeSingleEndpoint.test_analyze_get_correct_yield_rate) ... ok
+test_analyze_get_no_path_returns_400 (test_data_api_historical.TestDataApiAnalyzeSingleEndpoint.test_analyze_get_no_path_returns_400) ... ok
+test_analyze_get_non_csv_returns_404 (test_data_api_historical.TestDataApiAnalyzeSingleEndpoint.test_analyze_get_non_csv_returns_404) ... ok
+test_analyze_get_nonexistent_returns_404 (test_data_api_historical.TestDataApiAnalyzeSingleEndpoint.test_analyze_get_nonexistent_returns_404) ... ok
+test_analyze_get_returns_filename (test_data_api_historical.TestDataApiAnalyzeSingleEndpoint.test_analyze_get_returns_filename) ... ok
+test_analyze_get_valid_returns_200 (test_data_api_historical.TestDataApiAnalyzeSingleEndpoint.test_analyze_get_valid_returns_200) ... ok
+test_analyze_get_valid_returns_success_status (test_data_api_historical.TestDataApiAnalyzeSingleEndpoint.test_analyze_get_valid_returns_success_status) ... ok
+test_files_nonexistent_root_returns_200_with_error (test_data_api_historical.TestDataApiFilesEndpoint.test_files_nonexistent_root_returns_200_with_error) ... ok
+test_files_returns_files_key (test_data_api_historical.TestDataApiFilesEndpoint.test_files_returns_files_key) ... ok
+test_files_returns_root_key (test_data_api_historical.TestDataApiFilesEndpoint.test_files_returns_root_key) ... ok
+test_files_valid_dir_returns_dict (test_data_api_historical.TestDataApiFilesEndpoint.test_files_valid_dir_returns_dict) ... ok
+test_analyze_get_correct_key_returns_200 (test_data_api_historical.TestDataApiKeyAuth.test_analyze_get_correct_key_returns_200) ... ok
+test_analyze_get_no_key_returns_401 (test_data_api_historical.TestDataApiKeyAuth.test_analyze_get_no_key_returns_401) ... ok
+test_analyze_post_correct_key_returns_200 (test_data_api_historical.TestDataApiKeyAuth.test_analyze_post_correct_key_returns_200) ... ok
+test_analyze_post_no_key_returns_401 (test_data_api_historical.TestDataApiKeyAuth.test_analyze_post_no_key_returns_401) ... ok
+test_files_correct_key_returns_200_or_error (test_data_api_historical.TestDataApiKeyAuth.test_files_correct_key_returns_200_or_error) ... ok
+test_files_no_key_returns_401 (test_data_api_historical.TestDataApiKeyAuth.test_files_no_key_returns_401) ... ok
+test_status_correct_key_returns_200 (test_data_api_historical.TestDataApiKeyAuth.test_status_correct_key_returns_200) ... ok
+test_status_no_key_returns_401 (test_data_api_historical.TestDataApiKeyAuth.test_status_no_key_returns_401) ... ok
+test_status_wrong_key_returns_401 (test_data_api_historical.TestDataApiKeyAuth.test_status_wrong_key_returns_401) ... ok
+test_api_machine_detail_404_for_unknown (test_global_dashboard.TestGlobalDashboardAPIMachineDetail.test_api_machine_detail_404_for_unknown) ... ok
+test_api_machine_detail_correct_name (test_global_dashboard.TestGlobalDashboardAPIMachineDetail.test_api_machine_detail_correct_name) ... ok
+test_api_machine_detail_correct_produced (test_global_dashboard.TestGlobalDashboardAPIMachineDetail.test_api_machine_detail_correct_produced) ... ok
+test_api_machine_detail_has_kpis (test_global_dashboard.TestGlobalDashboardAPIMachineDetail.test_api_machine_detail_has_kpis) ... ok
+test_api_machine_detail_has_timeline (test_global_dashboard.TestGlobalDashboardAPIMachineDetail.test_api_machine_detail_has_timeline) ... ok
+test_api_machine_detail_has_top_errors (test_global_dashboard.TestGlobalDashboardAPIMachineDetail.test_api_machine_detail_has_top_errors) ... ok
+test_api_machine_detail_returns_200 (test_global_dashboard.TestGlobalDashboardAPIMachineDetail.test_api_machine_detail_returns_200) ... ok
+test_api_machines_contains_required_fields (test_global_dashboard.TestGlobalDashboardAPIMachines.test_api_machines_contains_required_fields) ... ok
+test_api_machines_count (test_global_dashboard.TestGlobalDashboardAPIMachines.test_api_machines_count) ... ok
+test_api_machines_offline_has_zero_kpis (test_global_dashboard.TestGlobalDashboardAPIMachines.test_api_machines_offline_has_zero_kpis) ... ok
+test_api_machines_online_kpis (test_global_dashboard.TestGlobalDashboardAPIMachines.test_api_machines_online_kpis) ... ok
+test_api_machines_returns_200 (test_global_dashboard.TestGlobalDashboardAPIMachines.test_api_machines_returns_200) ... ok
+test_api_machines_returns_list (test_global_dashboard.TestGlobalDashboardAPIMachines.test_api_machines_returns_list) ... ok
+test_index_returns_200 (test_global_dashboard.TestGlobalDashboardPages.test_index_returns_200) ... ok
+test_index_returns_html (test_global_dashboard.TestGlobalDashboardPages.test_index_returns_html) ... ok
+test_machine_detail_page_returns_200 (test_global_dashboard.TestGlobalDashboardPages.test_machine_detail_page_returns_200) ... ok
+test_machine_detail_page_unknown_returns_404 (test_global_dashboard.TestGlobalDashboardPages.test_machine_detail_page_unknown_returns_404) ... ok
+
+----------------------------------------------------------------------
+Ran 116 tests in 0.410s
+
+OK

@@ -160,6 +160,39 @@ EVENT_TEXT_DIC:
 ############################################
 EVENT_PRINT_LIST: ["E03"]
 
+############################################
+# GLOBAL DASHBOARD settings
+# List of machine agents (data_api.py instances) to poll.
+# id   - unique machine identifier
+# name - friendly display name shown in the dashboard
+# url  - full HTTP URL to that machine's data_api /api/status endpoint
+#
+# Example for two machines:
+# AGENTS:
+#   - id: "unit1"
+#     name: "Unit 1 - Glue"
+#     url: "http://127.0.0.1:5000/api/status"
+#   - id: "unit2"
+#     name: "Unit 2 - Reflector"
+#     url: "http://192.168.1.102:5000/api/status"
+############################################
+AGENTS:
+  - id: "unit1"
+    name: "Unit 1 - Glue"
+    url: "http://127.0.0.1:5000/api/status"
+
+############################################
+# DATA API KEY settings
+# When set, data_api.py requires this key in the X-API-Key HTTP header
+# for ALL requests (/api/status, /api/files, /api/analyze).
+# Leave empty (or remove the line) to disable auth (local-only use).
+#
+# Generate a key with: python -c "import secrets; print(secrets.token_hex(32))"
+# Then pass it to the viewer:
+#   python analytics_viewer.py --remote http://EDGE-PC-IP:5000 --api-key YOUR_KEY
+############################################
+DATA_API_KEY: ""
+
 
 
 
