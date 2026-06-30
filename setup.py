@@ -9,8 +9,8 @@ build_exe_options = {"packages": ["pandas", "numpy", "sys", "os", "yaml"],
 
 
 setup(
-    name="Logger v2.1.1",
-    version="2.1.1",
+    name="Logger v2.1.2",
+    version="2.1.2",
     options={"build_exe": build_exe_options},
     executables=[Executable("server.py")]
 )

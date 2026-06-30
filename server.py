@@ -3,6 +3,7 @@ import threading
 import logging
 import os
 import time
+from logging.handlers import TimedRotatingFileHandler
 from pathlib import Path
 from modules import logger, settings
 from modules.utils import *
@@ -110,11 +111,14 @@ if __name__ == "__main__":
     logger_dir = os.path.join(base_path, 'sys_log')
     Path(logger_dir).mkdir(parents=True, exist_ok=True)
 
-    logging.basicConfig(
-        filename=os.path.join(logger_dir, get_date("file") + '.log'),
-        level=logging.DEBUG,
-        format='%(asctime)s [%(levelname)s] (%(threadName)-10s) %(message)s'
+    handler = TimedRotatingFileHandler(
+        os.path.join(logger_dir, 'app.log'),
+        when='midnight',
+        backupCount=90,
+        encoding='utf-16'
     )
+    handler.setFormatter(logging.Formatter('%(asctime)s [%(levelname)s] (%(threadName)-10s) %(message)s'))
+    logging.basicConfig(level=logging.DEBUG, handlers=[handler])
 
     try:
         server = ThreadedServer(HOST, settings.PORT)
