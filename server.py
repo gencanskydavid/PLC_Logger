@@ -25,6 +25,16 @@ class ThreadedServer:
             logging.error(f"Bind failed: {e}", exc_info=True)
             raise # If bind failed, stop right here
 
+    def stop(self):
+        """Gracefully stop the server: unblock accept() and signal threads."""
+        self.running = False
+        try:
+            # Close listening socket to unblock any accept() in progress
+            self.ServerSocket.close()
+        except Exception:
+            pass
+        logging.info("Server stop requested")
+
     def listen(self):
         self.ServerSocket.listen(10) # Increase backlog for number of clients
         logging.info(f'Server listening on {self.host}:{self.port}...')
@@ -107,6 +117,7 @@ class ThreadedServer:
 if __name__ == "__main__":
     # Oprava cesty pro cx_Freeze (použití sys.executable pro absolutní jistotu v .exe)
     import sys
+    import ctypes
     base_path = os.path.dirname(sys.executable if getattr(sys, 'frozen', False) else __file__)
     logger_dir = os.path.join(base_path, 'sys_log')
     Path(logger_dir).mkdir(parents=True, exist_ok=True)
@@ -120,8 +131,30 @@ if __name__ == "__main__":
     handler.setFormatter(logging.Formatter('%(asctime)s [%(levelname)s] (%(threadName)-10s) %(message)s'))
     logging.basicConfig(level=logging.DEBUG, handlers=[handler])
 
+    server = ThreadedServer(HOST, settings.PORT)
+
+    # Windows console control handler: catches Ctrl+C / Ctrl+Break / service stop
+    def _win_console_handler(ctrl_type):
+        # CTRL_C_EVENT = 0, CTRL_BREAK_EVENT = 1, CTRL_CLOSE_EVENT = 2,
+        # CTRL_LOGOFF_EVENT = 5, CTRL_SHUTDOWN_EVENT = 6
+        if ctrl_type in (0, 1, 2, 5, 6):
+            logging.info(f"Console control event {ctrl_type} received, stopping server...")
+            server.stop()
+            return True  # We handled it
+        return False
+
     try:
-        server = ThreadedServer(HOST, settings.PORT)
+        ctypes.windll.kernel32.SetConsoleCtrlHandler(
+            ctypes.WINFUNCTYPE(ctypes.c_int, ctypes.c_uint)(_win_console_handler),
+            True
+        )
+    except Exception as e:
+        logging.warning(f"Could not install console control handler: {e}")
+
+    try:
         server.listen()
     except KeyboardInterrupt:
-        logging.info("Server manually stopped")
+        logging.info("Server manually stopped (KeyboardInterrupt)")
+    finally:
+        server.stop()
+        logging.info("Server shutdown complete")

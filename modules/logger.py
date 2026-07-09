@@ -2,13 +2,19 @@
 import platform
 import sys
 import logging
+import time
 from pathlib import Path
 from modules import settings
 import pandas as pd
 import os
 from modules.utils import *
 
-PATH = os.path.abspath(os.path.dirname(sys.argv[0]))
+if getattr(sys, 'frozen', False):
+    # Frozen (cx_Freeze .exe): use the directory of the executable
+    PATH = os.path.dirname(sys.executable)
+else:
+    # Running from source: use the directory of this script's parent
+    PATH = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))
 
 #DEFAULT_MODEL = "1AA-SA00533A"
 ENCODING = 'utf-16'
@@ -215,15 +221,35 @@ class Logger(object):
     def _write(self):
         """
         Writes text extracted from Info object to file.
+        Retries on file lock (e.g. Excel) with backoff before giving up.
 
         :return: None
         """
         self._check_folder_path()
         log_data = self._info.text()
-        try:
-            with open(self._file_path, "a", encoding=ENCODING) as file:
-                file.write(log_data + "\n")
-        except EnvironmentError:
-            raise LoggerError(f"Could not open the file: {self._file_path}")
+
+        max_attempts = 3
+        delays = [0.5, 1.0, 2.0]  # backoff seconds between attempts
+
+        for attempt in range(max_attempts):
+            try:
+                with open(self._file_path, "a", encoding=ENCODING) as file:
+                    file.write(log_data + "\n")
+                return  # Success
+            except PermissionError:
+                # File is locked (e.g. opened in Excel). Wait and retry.
+                if attempt < max_attempts - 1:
+                    wait = delays[attempt]
+                    logging.warning(
+                        f"File locked, retrying in {wait}s "
+                        f"(attempt {attempt + 1}/{max_attempts}): {self._file_path}"
+                    )
+                    time.sleep(wait)
+                else:
+                    raise LoggerError(
+                        f"File locked after {max_attempts} attempts: {self._file_path}"
+                    )
+            except EnvironmentError as e:
+                raise LoggerError(f"Could not write to file ({e}): {self._file_path}")
 
 

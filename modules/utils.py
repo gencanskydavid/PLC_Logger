@@ -2,8 +2,6 @@ import datetime
 import os
 import ctypes
 
-global running 
-
 def get_date(mode):
     """
     Return date based on selected mode
