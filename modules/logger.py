@@ -2,6 +2,7 @@
 import platform
 import sys
 import logging
+import threading
 import time
 from pathlib import Path
 from modules import settings
@@ -9,12 +10,9 @@ import pandas as pd
 import os
 from modules.utils import *
 
-if getattr(sys, 'frozen', False):
-    # Frozen (cx_Freeze .exe): use the directory of the executable
-    PATH = os.path.dirname(sys.executable)
-else:
-    # Running from source: use the directory of this script's parent
-    PATH = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))
+PATH = app_dir()
+LIVE_DIR = os.path.join(PATH, 'sys_log')  # live_YYMMDD.log files read by monitor.py
+_write_lock = threading.Lock()  # client threads must not write CSV files concurrently
 
 #DEFAULT_MODEL = "1AA-SA00533A"
 ENCODING = 'utf-16'
@@ -27,9 +25,21 @@ if system == "Windows":
 elif system == "Darwin":  # Mac
     DEFAULT_PATH = "/Users/げんちゃん/Server"
 else:
-    print(f"This system ({system}) is not supported")
-    input("Press Enter to exit")
-    sys.exit(-1)
+    # No input() here: it would block forever when running as a service
+    sys.exit(f"This system ({system}) is not supported")
+
+
+def publish_live(message):
+    """
+    Appends an operator message to today's live file, shown by monitor.py
+    (the service has no console window). Failure here must not stop data logging.
+    """
+    try:
+        Path(LIVE_DIR).mkdir(parents=True, exist_ok=True)
+        with open(os.path.join(LIVE_DIR, f"live_{get_date('file')}.log"), "a", encoding="utf-8") as file:
+            file.write(message + "\n")
+    except OSError as e:
+        logging.warning(f"Could not write live message: {e}")
 
 
 class LoggerError(Exception):
@@ -183,6 +193,7 @@ class Info(object):
         logging.info(f"{self.process_text} had event: {self.event_text}")
         if self.event_code in settings.EVENT_PRINT_LIST:
             print(description)
+            publish_live(description)
         return text
 
 class Logger(object):
@@ -221,35 +232,49 @@ class Logger(object):
     def _write(self):
         """
         Writes text extracted from Info object to file.
-        Retries on file lock (e.g. Excel) with backoff before giving up.
+        Retries on file lock (e.g. Excel) with backoff. If the file stays locked,
+        the line is saved to <file>.pending and moved into the CSV (in original
+        order) by the next successful write to the same file.
 
         :return: None
         """
         self._check_folder_path()
         log_data = self._info.text()
+        pending_path = self._file_path + ".pending"
 
         max_attempts = 3
         delays = [0.5, 1.0, 2.0]  # backoff seconds between attempts
 
-        for attempt in range(max_attempts):
+        with _write_lock:
+            for attempt in range(max_attempts):
+                try:
+                    with open(self._file_path, "a", encoding=ENCODING) as file:
+                        pending = ""
+                        if os.path.exists(pending_path):
+                            with open(pending_path, "r", encoding=ENCODING) as pending_file:
+                                pending = pending_file.read()
+                        file.write(pending + log_data + "\n")
+                    if pending:
+                        os.remove(pending_path)
+                        logging.info(f"Pending lines flushed to: {self._file_path}")
+                    return  # Success
+                except PermissionError:
+                    # File is locked (e.g. opened in Excel). Wait and retry.
+                    if attempt < max_attempts - 1:
+                        wait = delays[attempt]
+                        logging.warning(
+                            f"File locked, retrying in {wait}s "
+                            f"(attempt {attempt + 1}/{max_attempts}): {self._file_path}"
+                        )
+                        time.sleep(wait)
+                except EnvironmentError as e:
+                    raise LoggerError(f"Could not write to file ({e}): {self._file_path}")
+
             try:
-                with open(self._file_path, "a", encoding=ENCODING) as file:
+                with open(pending_path, "a", encoding=ENCODING) as file:
                     file.write(log_data + "\n")
-                return  # Success
-            except PermissionError:
-                # File is locked (e.g. opened in Excel). Wait and retry.
-                if attempt < max_attempts - 1:
-                    wait = delays[attempt]
-                    logging.warning(
-                        f"File locked, retrying in {wait}s "
-                        f"(attempt {attempt + 1}/{max_attempts}): {self._file_path}"
-                    )
-                    time.sleep(wait)
-                else:
-                    raise LoggerError(
-                        f"File locked after {max_attempts} attempts: {self._file_path}"
-                    )
             except EnvironmentError as e:
-                raise LoggerError(f"Could not write to file ({e}): {self._file_path}")
+                raise LoggerError(f"File locked and pending write failed ({e}): {self._file_path}")
+            logging.warning(f"File locked after {max_attempts} attempts, line saved to: {pending_path}")
 
 

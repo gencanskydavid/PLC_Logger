@@ -5,14 +5,20 @@ from cx_Freeze import setup, Executable
 
 build_exe_options = {"packages": ["pandas", "numpy", "sys", "os", "yaml",
                                   "ctypes", "logging", "platform"],
+                     # win32timezone is imported lazily by win32serviceutil
+                     "includes": ["servicemanager", "win32service", "win32serviceutil",
+                                  "win32event", "win32api", "win32timezone"],
                      "excludes": ["tkinter"],
-                     "include_files": ["settings.yaml", "Errors/"]}
+                     "include_files": ["settings.yaml", "Errors/",
+                                       "install_service.bat", "uninstall_service.bat"]}
 
 
 setup(
     name="Logger v2.1.3",
     version="2.1.3",
     options={"build_exe": build_exe_options},
-    executables=[Executable("server.py")]
+    executables=[Executable("server.py"),  # console version, for debugging
+                 Executable("service.py", target_name="PLCLoggerService.exe"),
+                 Executable("monitor.py", target_name="PLCLoggerMonitor.exe")]
 )
 

@@ -1,8 +1,8 @@
 import yaml
 import os
-import sys
+from modules.utils import app_dir
 
-CONFIG_PATH = os.path.abspath(os.path.dirname(sys.argv[0]))  + "\settings.yaml"
+CONFIG_PATH = os.path.join(app_dir(), "settings.yaml")
 
 
 class ConfigError(Exception):

@@ -18,11 +18,14 @@ class ThreadedServer:
         self.running = True # Add option to stop server
 
         try:
-            self.ServerSocket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            # On Windows SO_REUSEADDR would let a second instance bind the same port
+            # and silently take over PLC connections; exclusive use makes it fail instead.
+            self.ServerSocket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
             self.ServerSocket.bind((self.host, self.port))
             logging.info(f"Socket bound to port {self.port}")
         except socket.error as e:
-            logging.error(f"Bind failed: {e}", exc_info=True)
+            self.ServerSocket.close()
+            logging.error(f"Bind failed: {e}")
             raise # If bind failed, stop right here
 
     def stop(self):
@@ -54,6 +57,8 @@ class ThreadedServer:
                 t = threading.Thread(target=self.listen_to_client, args=(client, address), daemon=True)
                 t.start()
             except Exception as e:
+                if not self.running:
+                    break  # socket closed by stop()
                 logging.error(f"Error in accept loop: {e}")
                 time.sleep(1)
 
@@ -114,12 +119,8 @@ class ThreadedServer:
             logging.error(f"Data processing failed: {e}")
             return b"ERROR"
 
-if __name__ == "__main__":
-    # Oprava cesty pro cx_Freeze (použití sys.executable pro absolutní jistotu v .exe)
-    import sys
-    import ctypes
-    base_path = os.path.dirname(sys.executable if getattr(sys, 'frozen', False) else __file__)
-    logger_dir = os.path.join(base_path, 'sys_log')
+def setup_logging():
+    logger_dir = os.path.join(app_dir(), 'sys_log')
     Path(logger_dir).mkdir(parents=True, exist_ok=True)
 
     handler = TimedRotatingFileHandler(
@@ -131,30 +132,57 @@ if __name__ == "__main__":
     handler.setFormatter(logging.Formatter('%(asctime)s [%(levelname)s] (%(threadName)-10s) %(message)s'))
     logging.basicConfig(level=logging.DEBUG, handlers=[handler])
 
-    server = ThreadedServer(HOST, settings.PORT)
 
-    # Windows console control handler: catches Ctrl+C / Ctrl+Break / service stop
+def run(stop_event):
+    """
+    Binds the port (retrying, e.g. port still busy at boot) and serves until stop_event is set.
+    Used by both the console entry point below and service.py.
+    """
+    delay = 1
+    while not stop_event.is_set():
+        try:
+            server = ThreadedServer(HOST, settings.PORT)
+            break
+        except OSError:
+            logging.warning(f"Retrying bind in {delay}s")
+            stop_event.wait(delay)
+            delay = min(delay * 2, 60)
+    else:
+        return
+
+    # stop_event may be set at any time (even before listen() starts) -> stop the server
+    threading.Thread(target=lambda: (stop_event.wait(), server.stop()), daemon=True).start()
+    try:
+        server.listen()
+    finally:
+        server.stop()
+        logging.info("Server shutdown complete")
+
+
+if __name__ == "__main__":
+    import ctypes
+    setup_logging()
+    stop_event = threading.Event()
+
+    # Windows console control handler: Ctrl+C / Ctrl+Break / window close / system shutdown.
+    # CTRL_LOGOFF_EVENT (5) is deliberately not handled: logoff must not stop the logger.
     def _win_console_handler(ctrl_type):
-        # CTRL_C_EVENT = 0, CTRL_BREAK_EVENT = 1, CTRL_CLOSE_EVENT = 2,
-        # CTRL_LOGOFF_EVENT = 5, CTRL_SHUTDOWN_EVENT = 6
-        if ctrl_type in (0, 1, 2, 5, 6):
+        # CTRL_C_EVENT = 0, CTRL_BREAK_EVENT = 1, CTRL_CLOSE_EVENT = 2, CTRL_SHUTDOWN_EVENT = 6
+        if ctrl_type in (0, 1, 2, 6):
             logging.info(f"Console control event {ctrl_type} received, stopping server...")
-            server.stop()
+            stop_event.set()
             return True  # We handled it
         return False
 
+    # Keep a reference: if the ctypes callback is garbage collected,
+    # Windows calls freed memory on Ctrl+C and the process crashes (0xC0000005).
+    _console_handler_ref = ctypes.WINFUNCTYPE(ctypes.c_int, ctypes.c_uint)(_win_console_handler)
     try:
-        ctypes.windll.kernel32.SetConsoleCtrlHandler(
-            ctypes.WINFUNCTYPE(ctypes.c_int, ctypes.c_uint)(_win_console_handler),
-            True
-        )
+        ctypes.windll.kernel32.SetConsoleCtrlHandler(_console_handler_ref, True)
     except Exception as e:
         logging.warning(f"Could not install console control handler: {e}")
 
     try:
-        server.listen()
+        run(stop_event)
     except KeyboardInterrupt:
         logging.info("Server manually stopped (KeyboardInterrupt)")
-    finally:
-        server.stop()
-        logging.info("Server shutdown complete")
