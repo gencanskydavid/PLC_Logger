@@ -11,8 +11,10 @@ import os
 from modules.utils import *
 
 PATH = app_dir()
-LIVE_DIR = os.path.join(PATH, 'sys_log')  # live_YYMMDD.log files read by monitor.py
-_write_lock = threading.Lock()  # client threads must not write CSV files concurrently
+SYS_LOG_DIR = os.path.join(PATH, 'sys_log')  # also holds live_YYMMDD.log files read by monitor.py
+PENDING_PATH = os.path.join(SYS_LOG_DIR, 'pending.txt')  # lines not yet written because the CSV was locked
+_write_lock = threading.Lock()  # guards CSV files and the pending spool (client threads write concurrently)
+_live_lock = threading.Lock()
 
 #DEFAULT_MODEL = "1AA-SA00533A"
 ENCODING = 'utf-16'
@@ -35,11 +37,74 @@ def publish_live(message):
     (the service has no console window). Failure here must not stop data logging.
     """
     try:
-        Path(LIVE_DIR).mkdir(parents=True, exist_ok=True)
-        with open(os.path.join(LIVE_DIR, f"live_{get_date('file')}.log"), "a", encoding="utf-8") as file:
-            file.write(message + "\n")
+        with _live_lock:
+            Path(SYS_LOG_DIR).mkdir(parents=True, exist_ok=True)
+            with open(os.path.join(SYS_LOG_DIR, f"live_{get_date('file')}.log"), "a", encoding="utf-8") as file:
+                file.write(message + "\n")
     except OSError as e:
         logging.warning(f"Could not write live message: {e}")
+
+
+def _read_pending():
+    """
+    Returns the pending spool as a list of (csv_path, line).
+    Spool format: one "<csv_path><TAB><line>" per row, written by _flush().
+    """
+    try:
+        with open(PENDING_PATH, "r", encoding=ENCODING) as file:
+            rows = file.read().splitlines()
+    except FileNotFoundError:
+        return []
+    except OSError as e:
+        raise LoggerError(f"Could not read pending spool ({e}): {PENDING_PATH}")
+    return [tuple(row.split("\t", 1)) for row in rows if "\t" in row]
+
+
+def _flush(target, line, keep_if_locked):
+    """
+    Writes `line` to the `target` CSV together with all pending lines (for any CSV),
+    preserving their order per CSV. Must be called with _write_lock held.
+
+    :param keep_if_locked: if the target CSV is locked, True stores the line in the
+        pending spool; False returns False without changing anything (caller retries)
+    :return: True when the line is written or stored in the spool
+    """
+    entries = _read_pending()
+    had_pending = bool(entries)
+    groups = {target: []}  # target first: if it is locked we can return before writing anything
+    for path, text in entries + [(target, line)]:
+        groups.setdefault(path, []).append(text)
+
+    remaining = []
+    for path, lines in groups.items():
+        try:
+            with open(path, "a", encoding=ENCODING) as file:
+                file.write("".join(text + "\n" for text in lines))
+        except PermissionError:
+            if path == target and not keep_if_locked:
+                return False
+            remaining += [(path, text) for text in lines]
+        except OSError as e:
+            if path == target:
+                raise LoggerError(f"Could not write to file ({e}): {path}")
+            logging.warning(f"Pending lines still not written ({e}): {path}")
+            remaining += [(path, text) for text in lines]
+
+    if had_pending or remaining:
+        try:
+            Path(SYS_LOG_DIR).mkdir(parents=True, exist_ok=True)
+            # Truncate/rewrite instead of delete: a scanner holding the file open blocks delete
+            with open(PENDING_PATH, "w", encoding=ENCODING) as file:
+                file.write("".join(f"{path}\t{text}\n" for path, text in remaining))
+        except OSError as e:
+            if any(path == target for path, _ in remaining):
+                raise LoggerError(f"File locked and pending spool not writable ({e}): {target}")
+            logging.error(f"Pending spool not updated, lines already written may be repeated ({e})")
+    if remaining:
+        logging.warning(f"{len(remaining)} line(s) waiting in {PENDING_PATH} (CSV locked)")
+    elif had_pending:
+        logging.info("Pending lines flushed")
+    return True
 
 
 class LoggerError(Exception):
@@ -232,49 +297,23 @@ class Logger(object):
     def _write(self):
         """
         Writes text extracted from Info object to file.
-        Retries on file lock (e.g. Excel) with backoff. If the file stays locked,
-        the line is saved to <file>.pending and moved into the CSV (in original
-        order) by the next successful write to the same file.
+        If the CSV is locked (e.g. opened in Excel) it retries with backoff; if it stays
+        locked, the line goes to the pending spool (sys_log/pending.txt) and is written
+        to its CSV, in original order, by any later write once that CSV is free.
 
         :return: None
         """
         self._check_folder_path()
         log_data = self._info.text()
-        pending_path = self._file_path + ".pending"
 
-        max_attempts = 3
-        delays = [0.5, 1.0, 2.0]  # backoff seconds between attempts
-
-        with _write_lock:
-            for attempt in range(max_attempts):
-                try:
-                    with open(self._file_path, "a", encoding=ENCODING) as file:
-                        pending = ""
-                        if os.path.exists(pending_path):
-                            with open(pending_path, "r", encoding=ENCODING) as pending_file:
-                                pending = pending_file.read()
-                        file.write(pending + log_data + "\n")
-                    if pending:
-                        os.remove(pending_path)
-                        logging.info(f"Pending lines flushed to: {self._file_path}")
-                    return  # Success
-                except PermissionError:
-                    # File is locked (e.g. opened in Excel). Wait and retry.
-                    if attempt < max_attempts - 1:
-                        wait = delays[attempt]
-                        logging.warning(
-                            f"File locked, retrying in {wait}s "
-                            f"(attempt {attempt + 1}/{max_attempts}): {self._file_path}"
-                        )
-                        time.sleep(wait)
-                except EnvironmentError as e:
-                    raise LoggerError(f"Could not write to file ({e}): {self._file_path}")
-
-            try:
-                with open(pending_path, "a", encoding=ENCODING) as file:
-                    file.write(log_data + "\n")
-            except EnvironmentError as e:
-                raise LoggerError(f"File locked and pending write failed ({e}): {self._file_path}")
-            logging.warning(f"File locked after {max_attempts} attempts, line saved to: {pending_path}")
+        delays = [0.5, 1.0]  # backoff before 2nd and 3rd attempt
+        for attempt in range(len(delays) + 1):
+            last_attempt = attempt == len(delays)
+            with _write_lock:
+                if _flush(self._file_path, log_data, keep_if_locked=last_attempt):
+                    return
+            # Sleep without holding the lock, so writes for other processes are not blocked
+            logging.warning(f"File locked, retrying in {delays[attempt]}s: {self._file_path}")
+            time.sleep(delays[attempt])
 
 

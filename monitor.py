@@ -4,6 +4,7 @@ Shows live messages (events in EVENT_PRINT_LIST, e.g. E03) and warns when the se
 Closing this window does not stop logging. Started at user logon by install_service.bat.
 """
 import os
+import sys
 import time
 
 import win32service
@@ -22,7 +23,22 @@ def service_running():
         return False  # not installed / no access
 
 
+def print_new_lines(path, offset):
+    """Prints complete lines added to `path` after byte `offset`; returns the new offset."""
+    try:
+        with open(path, "rb") as file:
+            file.seek(offset)
+            data = file.read()
+    except OSError:  # not created yet, or briefly locked
+        return offset
+    end = data.rfind(b"\n") + 1  # a line still being written is printed next time
+    if end:
+        print(data[:end].decode("utf-8", errors="replace"), end="", flush=True)
+    return offset + end
+
+
 def main():
+    sys.stdout.reconfigure(errors="replace")  # never crash on characters the output can't show
     os.system("title PLC Logger monitor")
     print("PLC Logger monitor - closing this window does NOT stop logging.\n")
     live_dir = os.path.join(app_dir(), 'sys_log')
@@ -31,18 +47,15 @@ def main():
     while True:
         path = os.path.join(live_dir, f"live_{get_date('file')}.log")
         if path != current_path:
-            # First start: show only new messages. New day: show the new file from the beginning.
-            offset = os.path.getsize(path) if current_path is None and os.path.exists(path) else 0
+            if current_path is None:
+                # First start: show only new messages
+                offset = os.path.getsize(path) if os.path.exists(path) else 0
+            else:
+                # New day: finish the previous day's file, then show the new one from the beginning
+                print_new_lines(current_path, offset)
+                offset = 0
             current_path = path
-        try:
-            with open(path, "r", encoding="utf-8") as file:
-                file.seek(offset)
-                text = file.read()
-                offset = file.tell()
-            if text:
-                print(text, end="", flush=True)
-        except FileNotFoundError:
-            pass
+        offset = print_new_lines(path, offset)
 
         running = service_running()
         if running != was_running:

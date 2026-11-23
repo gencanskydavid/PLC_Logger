@@ -44,6 +44,8 @@ class PLCLoggerService(win32serviceutil.ServiceFramework):
             server.setup_logging()
             server.run(self.stop_event)
         except Exception as e:
+            if self.stop_event.is_set():
+                return  # error caused by stopping (socket closed early): a normal stop, not a crash
             logging.exception("Service failed")
             logging.shutdown()
             servicemanager.LogErrorMsg(f"PLC Logger service failed: {e!r}")
@@ -58,4 +60,5 @@ if __name__ == "__main__":
         servicemanager.PrepareToHostSingle(PLCLoggerService)
         servicemanager.StartServiceCtrlDispatcher()
     else:
-        win32serviceutil.HandleCommandLine(PLCLoggerService)
+        # Exit code lets install_service.bat detect failures
+        sys.exit(win32serviceutil.HandleCommandLine(PLCLoggerService))

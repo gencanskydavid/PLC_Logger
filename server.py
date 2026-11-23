@@ -20,7 +20,10 @@ class ThreadedServer:
         try:
             # On Windows SO_REUSEADDR would let a second instance bind the same port
             # and silently take over PLC connections; exclusive use makes it fail instead.
-            self.ServerSocket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+            if hasattr(socket, 'SO_EXCLUSIVEADDRUSE'):  # Windows only
+                self.ServerSocket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+            else:
+                self.ServerSocket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
             self.ServerSocket.bind((self.host, self.port))
             logging.info(f"Socket bound to port {self.port}")
         except socket.error as e:
@@ -143,12 +146,18 @@ def run(stop_event):
         try:
             server = ThreadedServer(HOST, settings.PORT)
             break
-        except OSError:
+        except OSError as e:
+            if delay == 1:
+                # The service still shows "Running", so tell the operator via the monitor window
+                logger.publish_live(f"[WARNING] PLC Logger cannot open port {settings.PORT} ({e}) "
+                                    f"- PLC data is NOT logged. Retrying...")
             logging.warning(f"Retrying bind in {delay}s")
             stop_event.wait(delay)
             delay = min(delay * 2, 60)
     else:
         return
+    if delay > 1:
+        logger.publish_live(f"[OK] PLC Logger port {settings.PORT} is open, logging resumed.")
 
     # stop_event may be set at any time (even before listen() starts) -> stop the server
     threading.Thread(target=lambda: (stop_event.wait(), server.stop()), daemon=True).start()
