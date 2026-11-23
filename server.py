@@ -1,3 +1,13 @@
+"""
+PLC Logger TCP server.
+
+Accepts PLC/robot connections on settings.PORT, parses each received message
+(format by settings.DEVICE), writes it via modules.logger to the daily CSV and
+sends a reply. System log: sys_log/app.log (rotated at midnight, 90 days).
+
+Run directly (python server.py / server.exe) for a console session, e.g. debugging;
+in production it runs inside the Windows service, see service.py and README.md.
+"""
 import socket
 import threading
 import logging

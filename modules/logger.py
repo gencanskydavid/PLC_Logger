@@ -1,4 +1,12 @@
 # usr/bin/python3
+"""
+Turns received PLC data into CSV lines and writes them.
+
+CSV location: <DEFAULT_PATH>/Process<n>/EasyProgram/Production inf/<model>/ProdLog/<YYMM>/ProdLog_<YYMMDD>.csv
+(UTF-16). If a CSV is locked (e.g. open in Excel), lines wait in sys_log/pending.txt and
+are written by a later write. Events in EVENT_PRINT_LIST are also appended to
+sys_log/live_<YYMMDD>.log for the operator monitor (monitor.py).
+"""
 import platform
 import sys
 import logging

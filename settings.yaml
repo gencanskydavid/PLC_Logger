@@ -8,7 +8,8 @@
 
 # For example:
 #DEVICE: "plc_omron"
-#PORT: "4050" Port where server will listen
+#PORT: 4050   Port where server will listen (a number, no quotes)
+# After changing this file restart the service (as Administrator): sc stop PLCLogger & sc start PLCLogger
 ############################################
 DEVICE: "plc_omron"
 PORT: 4097

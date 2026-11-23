@@ -1,4 +1,6 @@
-#to execute in cmd: C:\Python\python.exe ./modules/setup.py build
+# Build (from the project root): python setup.py build
+# Output: build/exe.win-amd64-3.12/ with server.exe, PLCLoggerService.exe, PLCLoggerMonitor.exe
+# and the install/uninstall scripts. See README.md for deployment.
 
 from cx_Freeze import setup, Executable
 
