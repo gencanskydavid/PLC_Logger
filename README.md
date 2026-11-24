@@ -9,6 +9,25 @@ standard (non-admin) users cannot stop it, and Windows restarts it if it crashes
 > (also in the build folder). Source: `docs/user_manual.html`; after editing it run `docs\make_manual.bat`.
 > `PLC_Logger_manual.pdf` describes the old way of starting the script from cmd.
 
+## How it works
+
+```
+PLC / robot ──TCP──> PLCLoggerService.exe (server.py)
+                      │  parse message (DEVICE)  →  reply OK / ERROR
+                      ▼
+                     modules/logger.py
+                      ├─> C:\ShareData\...\ProdLog_<YYMMDD>.csv     production data
+                      ├─> sys_log\pending.txt                         only while a CSV is locked
+                      └─> sys_log\live_<YYMMDD>.log ──> PLCLoggerMonitor.exe (operator window)
+```
+
+1. Each PLC/robot connects to the server and sends one message per event: four values
+   `data, process, event, model`.
+2. The server looks up the names in `settings.yaml` and builds one CSV line.
+3. The line is appended to the CSV file for that process, model and day.
+4. Events listed in `EVENT_PRINT_LIST` (E03 errors) also go to the operator monitor.
+5. The PLC gets a reply only after the line is stored.
+
 ## Files
 
 | File | Purpose |
@@ -23,6 +42,9 @@ standard (non-admin) users cannot stop it, and Windows restarts it if it crashes
 | `Errors/error_p<n>.csv` | Error texts for event E03, one file per process number |
 | `install_service.bat` / `uninstall_service.bat` | Service install/removal (run as Administrator) |
 | `client.py` | Test client that sends a sample message every 5 s |
+| `setup.py` | cx_Freeze build script |
+| `Spec.xlsx` | Logger specification: event numbers, codes, meaning of the data value |
+| `PLC_Logger_User_Manual.pdf`, `docs/` | User manual and its HTML source + `make_manual.bat` |
 
 ## Configuration (`settings.yaml`)
 
@@ -34,6 +56,57 @@ standard (non-admin) users cannot stop it, and Windows restarts it if it crashes
 - `EVENT_PRINT_LIST`: event codes shown to the operator (console and monitor window).
 
 `settings.yaml` is read at start. Restart the service after you change it.
+
+## Message protocol
+
+Every message carries four values, in this order:
+
+| # | Value | Meaning |
+|---|---|---|
+| 0 | data | Depends on the event: error number (E03), model number (B0), 1 = Auto / 2 = Manual (B1), ... see `Spec.xlsx` |
+| 1 | process | Process (unit) number, key of `PROCESS_TEXT_DIC` |
+| 2 | event | Event number, key of `EVENT_CODE_DIC` / `EVENT_TEXT_DIC` |
+| 3 | model | Model number, key of `MODEL_TEXT_DIC` |
+
+| `DEVICE` | Message | Reply when stored |
+|---|---|---|
+| `robot` | ASCII `data,process,event,model\r` | `OK\r` |
+| `plc_omron` | 4 bytes, one per value | 6 bytes `7B 00 00 00 00 00` (123, little-endian) |
+| other | 4 × 16-bit words, little-endian (8 bytes) | 6 bytes `7B 00 00 00 00 00` |
+
+The reply is `ERROR` when the message is not stored. Causes:
+- the event number is not in `EVENT_CODE_DIC` / `EVENT_TEXT_DIC`;
+- a value is not a number;
+- for E03, the error number is missing from the error file, or appears in it twice;
+- the CSV cannot be written.
+
+The cause is in `sys_log\app.log`. An unknown process or model number is still logged, as
+`Process <n>` / `Model <n>`.
+
+## CSV output
+
+One file per process, model and day:
+`C:\ShareData\Process<n>\EasyProgram\Production inf\<model text>\ProdLog\<YYMM>\ProdLog_<YYMMDD>.csv`.
+The files are UTF-16 and have no header row. Each line is
+`YY/MM/DD HH:MM:SS,<event code>,<event text>` plus extra columns for some events:
+
+| Event code | Extra columns | Example |
+|---|---|---|
+| E03 | `,<error text>,1` | `26/11/24 08:15:02,E03,Increment arbitrary counter,Glue missing,1` |
+| B1 | `,Auto` (data = 1) or `,Manual` | `26/11/24 08:00:00,B1,Operation mode change,Auto` |
+| B0, D06, D16 | `,<data>` | `26/11/24 08:01:10,D06,1cycle operation is completed,42` |
+| others | none | `26/11/24 06:00:00,A0,Mass Production Start` |
+
+## Error texts for E03 (`Errors/error_p<n>.csv`)
+
+Each process has one file, named after its process number (`error_p1.csv` for process 1).
+- **Format:** CSV in UTF-8; the "CSV UTF-8" format from Excel works.
+- **Columns:** the first column is the error number (the data value sent with E03) and the
+  second is the text written to the CSV and shown in the monitor. Other columns are ignored.
+- **Header rows:** rows whose first column is not a number, such as a header, are skipped.
+- **Duplicates:** each error number may appear only once in a file.
+- **Changes:** the file is read for every E03 event, so a change takes effect immediately,
+  without a restart.
 
 ## Build
 
@@ -99,10 +172,28 @@ Closing the window does not stop logging.
   To debug with `server.exe` on a PC where the service runs, stop the service first.
 - **User logoff** does not affect the service.
 
-## Debugging
+## Development and debugging
 
-Stop the service and run `server.exe` (or `python server.py`) in a console. Ctrl+C stops it
-cleanly. `python client.py` sends test messages to `127.0.0.1:4097`.
+Run from source with Python 3.12:
+
+```
+pip install pyyaml pywin32 cx_Freeze
+python server.py
+```
+
+When run from source, the program folder is the project root. `settings.yaml`, `Errors\` and
+`sys_log\` are used from there, and the CSV files still go to `C:\ShareData`.
+
+On a PC where the service runs, stop the service first, then run `server.exe` (or
+`python server.py`) in a console. Ctrl+C stops it cleanly.
+
+`python client.py` sends a test message every 5 s to `127.0.0.1:4097`:
+- The port is fixed in the script, not read from `settings.yaml`.
+- Set `input_string` in the script to values that exist in `settings.yaml`. Otherwise the
+  reply is `ERROR`; the default `12 34 56 78` uses event 56, which is not defined.
+
+Only Windows is supported for production. On macOS, the logger writes to a developer path
+that is fixed in `modules/logger.py`. On other systems it exits.
 
 ## Known limitations
 
