@@ -1,0 +1,259 @@
+<!doctype html>
+<!-- Source of PLC_Logger_User_Manual.pdf. After editing, run docs\make_manual.bat to regenerate the PDF. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PLC Logger - User Manual</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  :root { --accent: #1f4e79; --muted: #5a6470; --line: #c9d2dc; --tint: #eef3f8; --warn: #fff4e0; --warnline: #e0a030; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1d232a; margin: 0; }
+  h1 { font-size: 26pt; color: var(--accent); margin: 0 0 4mm; }
+  h2 { font-size: 15pt; color: var(--accent); border-bottom: 1.5pt solid var(--accent); padding-bottom: 1.5mm; margin: 0 0 4mm; }
+  h3 { font-size: 11.5pt; color: var(--accent); margin: 5mm 0 2mm; break-after: avoid; }
+  p, ul, ol { margin: 0 0 2.5mm; }
+  li { margin-bottom: 1mm; }
+  code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: var(--tint); border-left: 3pt solid var(--accent);
+        padding: 2.5mm 4mm; margin: 0 0 3mm; white-space: pre-wrap; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 3.5mm; font-size: 9.8pt; break-inside: auto; }
+  tr { break-inside: avoid; }
+  th { background: var(--accent); color: #fff; text-align: left; padding: 1.6mm 2.4mm; font-weight: 600; }
+  td { border-bottom: 0.6pt solid var(--line); padding: 1.6mm 2.4mm; vertical-align: top; }
+  td:first-child { width: 34%; }
+  .note { background: var(--tint); border-left: 3pt solid var(--accent); padding: 2.5mm 4mm; margin: 0 0 3.5mm; break-inside: avoid; }
+  .warn { background: var(--warn); border-left: 3pt solid var(--warnline); padding: 2.5mm 4mm; margin: 0 0 3.5mm; break-inside: avoid; }
+  .chapter { break-before: page; }
+  .cover { height: 250mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover .sub { font-size: 14pt; color: var(--muted); margin-bottom: 14mm; }
+  .cover .meta { color: var(--muted); font-size: 10pt; border-top: 0.6pt solid var(--line); padding-top: 3mm; }
+  .toc { list-style: none; padding: 0; font-size: 11.5pt; }
+  .toc li { padding: 1.8mm 0; border-bottom: 0.6pt dotted var(--line); }
+  .toc .who { color: var(--muted); font-size: 9.5pt; margin-left: 3mm; }
+  .screen { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #0c0c0c; color: #cccccc;
+            padding: 3mm 4mm; margin: 0 0 3.5mm; white-space: pre-wrap; break-inside: avoid; border-radius: 1.5mm; }
+  .screen .w { color: #f9c74f; } .screen .ok { color: #90be6d; }
+  .key { display: inline-block; border: 0.6pt solid var(--muted); border-radius: 1mm; padding: 0 1.5mm; font-size: 9pt; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div>
+    <h1>PLC Logger</h1>
+    <div class="sub">User Manual &ndash; Windows service edition</div>
+    <ul class="toc">
+      <li>1. What PLC Logger does</li>
+      <li>2. Operator guide <span class="who">monitor window, finding E03 errors, what to do when a warning appears</span></li>
+      <li>3. Installation <span class="who">administrator</span></li>
+      <li>4. Stopping, starting and updating <span class="who">administrator</span></li>
+      <li>5. Configuration <span class="who">administrator</span></li>
+      <li>6. Where to find information <span class="who">maintenance</span></li>
+      <li>7. Troubleshooting <span class="who">maintenance</span></li>
+    </ul>
+  </div>
+  <div class="meta">
+    Covers PLCLoggerService.exe, PLCLoggerMonitor.exe and server.exe.<br>
+    Replaces the procedure in PLC_Logger_manual.pdf (manual start from the command prompt).<br>
+    November 2026
+  </div>
+</section>
+
+<section class="chapter">
+<h2>1. What PLC Logger does</h2>
+<p>PLC Logger receives production events from the PLCs and robots on the line over the network (TCP)
+and writes them to daily CSV files under <code>C:\ShareData</code>. Typical events are cycle start and end,
+model change, production counters and machine errors (event <b>E03</b>).</p>
+<p>It consists of three programs:</p>
+<table>
+  <tr><th>Program</th><th>Purpose</th></tr>
+  <tr><td><code>PLCLoggerService.exe</code></td><td>The logger itself. Runs as a Windows service in the background: starts with the PC,
+      runs without anybody logged on, has no window. Operators cannot stop it; if it crashes, Windows restarts it.</td></tr>
+  <tr><td><code>PLCLoggerMonitor.exe</code></td><td>Window for the operator. Opens automatically after logon, shows E03 errors and warns
+      when the logger is not running. Closing it does <b>not</b> stop logging.</td></tr>
+  <tr><td><code>server.exe</code></td><td>The same logger as a normal console program, for troubleshooting only.
+      Never run it while the service is running.</td></tr>
+</table>
+</section>
+
+<section class="chapter">
+<h2>2. Operator guide</h2>
+
+<h3>2.1 The monitor window</h3>
+<p>After you log on to the line PC, the window <b>PLC Logger monitor</b> opens. It shows all of today's error
+messages from midnight on, and every new one as it arrives:</p>
+<div class="screen">PLC Logger monitor - closing this window does NOT stop logging.
+
+26/11/24 06:12:40 : Unit3_Lever&amp;Spring had error: Spring missing, SANSF6A011
+26/11/24 09:47:03 : Unit7_Screw had error: Screw torque NG, SANSF6B011
+<span class="ok">[OK] PLC Logger service is running.</span></div>
+<p>Each error line contains the date and time, the station (process), the error text and the model.</p>
+<div class="note">You can close or minimise the window at any time; the data is still logged. To open it again,
+run <code>PLCLoggerMonitor.exe</code> from the PLC Logger folder (normally <code>C:\Program Files\PLC_Logger</code>)
+or log off and on again.</div>
+
+<h3>2.2 Warnings in the monitor</h3>
+<table>
+  <tr><th>Message</th><th>Meaning and what to do</th></tr>
+  <tr><td><span class="mono">[WARNING] PLC Logger service is NOT running - PLC data is not being logged!</span></td>
+      <td>Production data is <b>not</b> being recorded. Call maintenance. The production itself is not affected.</td></tr>
+  <tr><td><span class="mono">[WARNING] PLC Logger cannot open port ...</span></td>
+      <td>Another program blocks the logger, data is <b>not</b> being recorded. Call maintenance.</td></tr>
+  <tr><td><span class="mono">[OK] PLC Logger service is running.</span><br>
+          <span class="mono">[OK] PLC Logger port ... is open, logging resumed.</span></td>
+      <td>Everything is fine again. No action needed.</td></tr>
+</table>
+
+<h3>2.3 Looking up E03 errors later</h3>
+<p><b>Quick view:</b> open in Notepad <code>C:\Program Files\PLC_Logger\sys_log\live_YYMMDD.log</code>
+(e.g. <code>live_261124.log</code> for 24 Nov 2026) &ndash; the same lines as in the monitor, one file per day.</p>
+<p><b>All production data:</b> the CSV files in
+<code>C:\ShareData\Process&lt;n&gt;\EasyProgram\Production inf\&lt;model&gt;\ProdLog\&lt;YYMM&gt;\ProdLog_&lt;YYMMDD&gt;.csv</code>.
+Errors are the lines with code <code>E03</code>, e.g.
+<code>26/11/24 09:47:03,E03,Increment arbitrary counter,Screw torque NG,1</code></p>
+<div class="warn"><b>Do not open today's CSV directly in Excel</b> while the line is running. Excel locks the file and new
+events have to wait until you close it (they are not lost, but they are written late). Copy the file first
+and open the copy, or look at files from previous days.</div>
+</section>
+
+<section class="chapter">
+<h2>3. Installation (administrator)</h2>
+<p>Requirements: Windows 10/11, an account with administrator rights. Python is <b>not</b> needed on the line PC.</p>
+<ol>
+  <li>Copy the whole PLC Logger build folder to <code>C:\Program Files\PLC_Logger</code>.</li>
+  <li>Check <code>settings.yaml</code> and the <code>Errors</code> folder for this line (see chapter 5).</li>
+  <li>Right-click <code>install_service.bat</code> &gt; <b>Run as administrator</b>.</li>
+  <li>Wait for <i>PLC Logger service installed and started.</i> and press any key.</li>
+</ol>
+<p>The script does the following:</p>
+<ul>
+  <li>registers the service <b>PLC Logger</b> (name <code>PLCLogger</code>): automatic start at boot, runs as LocalSystem;</li>
+  <li>sets recovery: restart after 5 s, 5 s, then every 30 s if the service crashes or is killed;</li>
+  <li>sets folder permissions: only Administrators and SYSTEM can change files, users can only read;</li>
+  <li>adds the Windows Firewall rule <b>PLC_Logger</b> for the service (no manual firewall setup needed);</li>
+  <li>sets the monitor window to start at every user logon;</li>
+  <li>starts the service.</li>
+</ul>
+<p>Running the script again is safe (e.g. after an update).</p>
+
+<h3>3.1 Check after installation</h3>
+<ol>
+  <li>Press <span class="key">Win</span>+<span class="key">R</span>, type <code>services.msc</code>, Enter.
+      <b>PLC Logger</b> shows status <i>Running</i> and startup type <i>Automatic</i>.</li>
+  <li>The monitor window shows <span class="mono">[OK] PLC Logger service is running.</span> (it opens at the next logon,
+      or start <code>PLCLoggerMonitor.exe</code> now).</li>
+  <li>Optional: end <code>PLCLoggerService.exe</code> in Task Manager &ndash; within about 5 seconds it runs again.</li>
+  <li>Optional: as a standard user run <code>sc stop PLCLogger</code> &ndash; the result is <i>Access is denied</i>.</li>
+  <li>Let the PLC send an event and check that today's CSV file appears under <code>C:\ShareData</code>.</li>
+</ol>
+</section>
+
+<section class="chapter">
+<h2>4. Stopping, starting and updating (administrator)</h2>
+<p>Only an administrator can stop the service. Run the commands in a <b>Command Prompt started as administrator</b>
+(or use <code>services.msc</code>: right-click PLC Logger &gt; Stop / Start).</p>
+<table>
+  <tr><th>Task</th><th>Command</th></tr>
+  <tr><td>Show status</td><td><code>sc query PLCLogger</code></td></tr>
+  <tr><td>Stop until the next restart of the PC</td><td><code>sc stop PLCLogger</code></td></tr>
+  <tr><td>Start</td><td><code>sc start PLCLogger</code></td></tr>
+  <tr><td>Keep stopped also after a PC restart (maintenance, line shutdown)</td>
+      <td><code>sc stop PLCLogger</code><br><code>sc config PLCLogger start= disabled</code></td></tr>
+  <tr><td>Back to normal operation</td><td><code>sc config PLCLogger start= auto</code><br><code>sc start PLCLogger</code></td></tr>
+  <tr><td>Remove completely</td><td>Right-click <code>uninstall_service.bat</code> &gt; Run as administrator</td></tr>
+</table>
+<div class="note">The space after <code>start=</code> is required. A stop requested this way is <b>not</b> undone by the automatic
+restart; only a crash or a killed process is. Ending the process in Task Manager does not stop the logger &ndash;
+Windows restarts it.</div>
+<p>While the service is stopped, the monitor window shows the <i>NOT running</i> warning.</p>
+
+<h3>4.1 Updating to a new version</h3>
+<ol>
+  <li>Back up <code>settings.yaml</code> and the <code>Errors</code> folder from <code>C:\Program Files\PLC_Logger</code>
+      &ndash; the new build contains default versions that would overwrite the line settings.</li>
+  <li>Run <code>uninstall_service.bat</code> as administrator.</li>
+  <li>Copy the new files into the folder, then put back your <code>settings.yaml</code> and <code>Errors</code>.</li>
+  <li>Run <code>install_service.bat</code> as administrator and do the check from 3.1.</li>
+</ol>
+</section>
+
+<section class="chapter">
+<h2>5. Configuration (administrator)</h2>
+<p>All settings are in <code>settings.yaml</code> in the PLC Logger folder. Edit it with Notepad started as administrator.
+<b>After every change restart the service</b> (<code>sc stop PLCLogger</code>, then <code>sc start PLCLogger</code>).</p>
+<table>
+  <tr><th>Setting</th><th>Meaning</th></tr>
+  <tr><td><code>DEVICE</code></td><td><code>robot</code> &ndash; Denso robot (ASCII text);
+      <code>plc_omron</code> &ndash; Omron PLC (4 bytes); any other value &ndash; Panasonic / Mitsubishi PLC (4 words).</td></tr>
+  <tr><td><code>PORT</code></td><td>TCP port the logger listens on, as a number without quotes (e.g. <code>4097</code>).
+      Must match the PLC program.</td></tr>
+  <tr><td><code>PROCESS_TEXT_DIC</code></td><td>Station names by process number (used in texts).</td></tr>
+  <tr><td><code>MODEL_TEXT_DIC</code></td><td>Model names by model number (used in the CSV folder name).</td></tr>
+  <tr><td><code>EVENT_CODE_DIC</code>, <code>EVENT_TEXT_DIC</code></td><td>Event codes and texts by event number. Events that are not listed
+      are rejected and not written.</td></tr>
+  <tr><td><code>EVENT_PRINT_LIST</code></td><td>Event codes shown to the operator in the monitor window, e.g. <code>["E03"]</code>.</td></tr>
+</table>
+
+<h3>5.1 Error texts for E03</h3>
+<p>The error texts are in <code>Errors\error_p&lt;n&gt;.csv</code>, one file per process number <code>&lt;n&gt;</code>
+(e.g. <code>error_p7.csv</code> for process 7). Each line: error number, English text, Czech text, further columns are optional.
+Save as CSV UTF-8; a header line is allowed.</p>
+<pre>12,Screw torque NG,Moment sroubu NG
+13,Screw missing,Chybi sroub</pre>
+<p>The English text (second column) is written to the CSV and shown in the monitor. Changes to these files apply
+immediately, no restart needed.</p>
+</section>
+
+<section class="chapter">
+<h2>6. Where to find information (maintenance)</h2>
+<table>
+  <tr><th>What</th><th>Where</th></tr>
+  <tr><td>Production data</td><td><code>C:\ShareData\Process&lt;n&gt;\...\ProdLog\&lt;YYMM&gt;\ProdLog_&lt;YYMMDD&gt;.csv</code></td></tr>
+  <tr><td>Operator messages (as in monitor)</td><td><code>sys_log\live_&lt;YYMMDD&gt;.log</code> in the PLC Logger folder</td></tr>
+  <tr><td>Technical log: connections, rejected events, locked files</td>
+      <td><code>sys_log\app.log</code> (new file every midnight, 90 days kept; open with Notepad)</td></tr>
+  <tr><td>Events waiting for a locked CSV</td><td><code>sys_log\pending.txt</code> (normally empty)</td></tr>
+  <tr><td>Service start failures and crashes</td><td>Event Viewer &gt; Windows Logs &gt; Application, source <b>PLCLogger</b></td></tr>
+  <tr><td>Is the service running?</td><td><code>services.msc</code> &gt; PLC Logger, or <code>sc query PLCLogger</code></td></tr>
+</table>
+
+<h3>6.1 When a CSV file is locked</h3>
+<p>If somebody has today's CSV open in Excel, the logger retries for about 1.5 s. If the file is still locked, the event is stored in
+<code>sys_log\pending.txt</code> and the PLC still gets a positive reply. As soon as the file is closed, the next logged event
+writes all waiting events into their CSV files in the original order.</p>
+</section>
+
+<section class="chapter">
+<h2>7. Troubleshooting (maintenance)</h2>
+<table>
+  <tr><th>Symptom</th><th>Cause and solution</th></tr>
+  <tr><td>Monitor: <i>service is NOT running</i></td>
+      <td>Start it: <code>sc start PLCLogger</code> (as administrator). If it stops again, check Event Viewer (source PLCLogger)
+          and <code>sys_log\app.log</code>. Typical cause: an error in <code>settings.yaml</code> or a missing file.</td></tr>
+  <tr><td>Monitor: <i>cannot open port</i></td>
+      <td>Another program uses the port &ndash; often <code>server.exe</code> left running from troubleshooting. Close it.
+          Otherwise check that <code>PORT</code> in <code>settings.yaml</code> is correct. The logger retries by itself.</td></tr>
+  <tr><td>No new lines in the CSV, service is running</td>
+      <td>Check in <code>app.log</code> whether the PLC connects (<i>New connection from ...</i>). If not: PLC IP/port settings,
+          network cable, firewall rule PLC_Logger. If yes: look for <i>is not defined</i> errors (next row).</td></tr>
+  <tr><td><code>app.log</code>: <i>Event info with number (N) is not defined</i></td>
+      <td>The PLC sends event number N that is not in <code>EVENT_CODE_DIC</code> / <code>EVENT_TEXT_DIC</code>.
+          Add it to <code>settings.yaml</code> and restart the service.</td></tr>
+  <tr><td><code>app.log</code>: <i>There is no error with code (N) in csv file</i></td>
+      <td>E03 with error number N is missing in <code>Errors\error_p&lt;n&gt;.csv</code>. Add the line; no restart needed.</td></tr>
+  <tr><td>E03 shown as <i>Error N</i></td>
+      <td>The line for error N exists, but its English text is empty. Fill in the second column.</td></tr>
+  <tr><td>Events arrive late, <code>pending.txt</code> not empty</td>
+      <td>A CSV file is open in Excel. Close it; the waiting events are written with the next event.</td></tr>
+  <tr><td>Monitor window does not open at logon</td>
+      <td>Start <code>PLCLoggerMonitor.exe</code> manually. If it never opens, run <code>install_service.bat</code> again as administrator.</td></tr>
+</table>
+
+<h3>7.1 Running the logger in a console</h3>
+<p>For detailed troubleshooting stop the service (<code>sc stop PLCLogger</code>) and start <code>server.exe</code> from the
+PLC Logger folder in a Command Prompt. Stop it with <span class="key">Ctrl</span>+<span class="key">C</span> and start the
+service again (<code>sc start PLCLogger</code>).</p>
+</section>
+
+</body>
+</html>

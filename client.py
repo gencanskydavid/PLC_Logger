@@ -1,9 +1,10 @@
 import socket
+import threading
 from modules import settings
 
 ClientSocket = socket.socket()
 host = '127.0.0.1'
-port = 50000
+port = 4097
 
 print('Waiting for connection')
 try:
@@ -12,11 +13,12 @@ except socket.error as e:
     print(str(e))
 
 
-while True:
-    input_string = input("Enter a list of elements separated by space [first: data, second: process, third: event "
-                         "no., fourth: model no.]:")
+def send_periodic_message():
+    # Define the message you want to send periodically
+    input_string = "12 34 56 78"  # Example data
     userList = input_string.split()
     data = [int(i) for i in userList]
+
     if settings.DEVICE == "robot":
         Cmd = ",".join(str(d) for d in data)
         Cmd += '\r'
@@ -38,3 +40,14 @@ while True:
     ClientSocket.send(Cmd)
     Response = ClientSocket.recv(6)
     print("Response: ", Response)
+
+    # Reschedule the function for periodic calling
+    threading.Timer(5.0, send_periodic_message).start()  # Interval in seconds
+
+
+# Start sending periodic messages
+send_periodic_message()
+
+# Keep the program active to maintain the connection
+while True:
+    pass

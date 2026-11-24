@@ -1,5 +1,18 @@
 import datetime
+import os
+import sys
+import ctypes
 
+
+def app_dir():
+    """
+    Folder with settings.yaml, Errors/ and sys_log/.
+    Frozen (.exe): folder of the executable. From source: project root.
+    Does not depend on the working directory, which is System32 for a service.
+    """
+    if getattr(sys, 'frozen', False):
+        return os.path.dirname(sys.executable)
+    return os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def get_date(mode):
     """
@@ -47,3 +60,9 @@ def binary_string_to_tuple(raw, length, delimiter=None, encoding='ascii'):
     chunks = [chunk.decode(encoding=encoding) for chunk in chunks]
     chunks += [0] * (length - len(chunks))  # Fill data to fit specified length with zeros
     return tuple(chunks)
+
+
+
+
+
+

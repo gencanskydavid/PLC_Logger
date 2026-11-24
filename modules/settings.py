@@ -1,8 +1,8 @@
 import yaml
 import os
-import sys
+from modules.utils import app_dir
 
-CONFIG_PATH = os.path.abspath(os.path.dirname(sys.argv[0]))  + "\settings.yaml"
+CONFIG_PATH = os.path.join(app_dir(), "settings.yaml")
 
 
 class ConfigError(Exception):
@@ -63,7 +63,7 @@ try:
 except KeyError as e:
     raise ConfigError("PORT setting is not defined in config file. Check the config file")
 except Exception as e:
-    raise ConfigError("PORT setting could not been loaded. Check the config file")    
+    raise ConfigError("PORT setting could not been loaded. Check the config file")      
 
 
 print("Config has been successfully loaded.")
