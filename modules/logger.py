@@ -14,7 +14,7 @@ import threading
 import time
 from pathlib import Path
 from modules import settings
-import pandas as pd
+import csv
 import os
 from modules.utils import *
 
@@ -218,10 +218,10 @@ class Info(object):
         """
         path = f"{PATH}/Errors/error_p{self.process}.csv"
 
-        header = ['Index', 'ErrorEng', 'ErrorCz', 'Data4', 'Data5', 'Data6', 'Data7', 'Data8', 'Data9', 'Data10',
-                  'Data11']
+        # Columns: Index, ErrorEng, ErrorCz, Data4..Data11 (no header row needed)
         try:
-            err_df = pd.read_csv(path, names=header)
+            with open(path, newline="", encoding="utf-8-sig") as file:  # -sig: Excel "CSV UTF-8" BOM
+                csv_rows = list(csv.reader(file))
         except Exception:
             raise LoggerError(f"Could not extract specified csv file: {path}")
 
@@ -229,10 +229,16 @@ class Info(object):
             error_no = int(self.data)
         except ValueError as e:
             raise LoggerError(f"Error number could not been converted to int: {e}")
-        
-        rows = err_df.loc[err_df['Index'] == error_no]['ErrorEng']
+
+        def index_of(row):
+            try:
+                return int(row[0])
+            except (IndexError, ValueError):
+                return None  # empty or non-numeric row, e.g. a header
+
+        rows = [row[1] if len(row) > 1 else "" for row in csv_rows if index_of(row) == error_no]
         if len(rows) == 1:
-            return rows.fillna(f"Error {self.data}").iat[0]
+            return rows[0] or f"Error {self.data}"
 
         if len(rows) == 0:
             raise LoggerError(f"There is no error with code ({self.data}) in csv file: {path}")

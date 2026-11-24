@@ -5,7 +5,7 @@
 from cx_Freeze import setup, Executable
 
 
-build_exe_options = {"packages": ["pandas", "numpy", "sys", "os", "yaml",
+build_exe_options = {"packages": ["sys", "os", "yaml",
                                   "ctypes", "logging", "platform"],
                      # win32timezone is imported lazily by win32serviceutil
                      "includes": ["servicemanager", "win32service", "win32serviceutil",

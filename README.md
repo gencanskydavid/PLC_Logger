@@ -36,7 +36,7 @@ standard (non-admin) users cannot stop it, and Windows restarts it if it crashes
 
 ## Build
 
-Requirements: Python 3.12 with `cx_Freeze`, `pandas`, `pyyaml`, `pywin32`.
+Requirements: Python 3.12 with `cx_Freeze`, `pyyaml`, `pywin32`. The build is about 22 MB.
 
 ```
 python setup.py build
