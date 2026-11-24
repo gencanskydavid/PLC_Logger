@@ -1,6 +1,7 @@
 """
 Operator console for the PLC Logger service (built as PLCLoggerMonitor.exe).
-Shows live messages (events in EVENT_PRINT_LIST, e.g. E03) and warns when the service is not running.
+Shows today's messages (events in EVENT_PRINT_LIST, e.g. E03) from midnight on, then new ones
+as they arrive, and warns when the service is not running.
 Closing this window does not stop logging. Started at user logon by install_service.bat.
 """
 import os
@@ -47,13 +48,11 @@ def main():
     while True:
         path = os.path.join(live_dir, f"live_{get_date('file')}.log")
         if path != current_path:
-            if current_path is None:
-                # First start: show only new messages
-                offset = os.path.getsize(path) if os.path.exists(path) else 0
-            else:
-                # New day: finish the previous day's file, then show the new one from the beginning
+            # First start: show all of today's messages. New day: finish the previous
+            # day's file first. Either way the current file is shown from the beginning.
+            if current_path is not None:
                 print_new_lines(current_path, offset)
-                offset = 0
+            offset = 0
             current_path = path
         offset = print_new_lines(path, offset)
 

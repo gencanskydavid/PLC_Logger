@@ -71,7 +71,7 @@ sc start PLCLogger          start
 ## Operator monitor
 
 `PLCLoggerMonitor.exe` opens at logon and shows:
-- events from `EVENT_PRINT_LIST` (e.g. E03 errors) as they arrive
+- events from `EVENT_PRINT_LIST` (e.g. E03 errors): all of today's on start, then new ones as they arrive
 - `[WARNING] PLC Logger service is NOT running` if the service is stopped
 - `[WARNING] PLC Logger cannot open port ...` if the port is taken by another program
 
