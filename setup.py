@@ -12,7 +12,8 @@ build_exe_options = {"packages": ["sys", "os", "yaml",
                                   "win32event", "win32api", "win32timezone"],
                      "excludes": ["tkinter"],
                      "include_files": ["settings.yaml", "Errors/",
-                                       "install_service.bat", "uninstall_service.bat"]}
+                                       "install_service.bat", "uninstall_service.bat",
+                                       "PLC_Logger_User_Manual.pdf"]}  # regenerate: docs\make_manual.bat
 
 
 setup(

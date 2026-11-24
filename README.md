@@ -5,8 +5,9 @@ and writes them to daily CSV files under `C:\ShareData`. In production it runs a
 Windows service: it starts at boot without anyone logging on, has no window to close,
 standard (non-admin) users cannot stop it, and Windows restarts it if it crashes or is killed.
 
+> **User manual** for operators, administrators and maintenance: `PLC_Logger_User_Manual.pdf`
+> (also in the build folder). Source: `docs/user_manual.html`; after editing it run `docs\make_manual.bat`.
 > `PLC_Logger_manual.pdf` describes the old way of starting the script from cmd.
-> For new installations use the service described below.
 
 ## Files
 
