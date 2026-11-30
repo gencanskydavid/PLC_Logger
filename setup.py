@@ -11,6 +11,9 @@ build_exe_options = {"packages": ["sys", "os", "yaml",
                      "includes": ["servicemanager", "win32service", "win32serviceutil",
                                   "win32event", "win32api", "win32timezone"],
                      "excludes": ["tkinter"],
+                     # Ship vcruntime140*.dll: pywin32 .pyd files need VCRUNTIME140_1.dll,
+                     # which line PCs without the VC++ Redistributable do not have
+                     "include_msvcr": True,
                      "include_files": ["settings.yaml", "Errors/",
                                        "install_service.bat", "uninstall_service.bat",
                                        "PLC_Logger_User_Manual.pdf"]}  # regenerate: docs\make_manual.bat
